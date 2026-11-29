@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vai de Boa - Voz do Dudu</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#00C853">
+<style>
+body{font-family:Arial;text-align:center;background:#f0f0f0;margin:0;padding:20px}
+h1{color:#00C853}
+button{background:#00C853;color:#fff;border:0;padding:14px 20px;margin:6px;border-radius:12px;font-size:16px;width:90%}
+.card{background:#fff;padding:15px;border-radius:15px;margin-top:15px}
+</style>
+</head>
+<body>
+<h1>🚗 Vai de Boa</h1>
+<p><b>Voz do Dudu - Ativada</b></p>
+<div class="card">
+<button onclick="falar('Bem-vindo ao Vai de Boa')">▶ Bem-vindo ao Vai de Boa</button>
+<button onclick="falar('Iniciando navegação')">▶ Iniciando navegação</button>
+<button onclick="falar('Vire à direita')">▶ Vire à direita</button>
+<button onclick="falar('Vire à esquerda')">▶ Vire à esquerda</button>
+<button onclick="falar('Siga em frente')">▶ Siga em frente</button>
+<button onclick="falar('Seu destino está próximo')">▶ Seu destino está próximo</button>
+<button onclick="falar('Atenção radar à frente')">▶ Atenção radar à frente</button>
+<button onclick="falar('Atenção lombada à frente, reduza a velocidade')">▶ Atenção lombada</button>
+<button onclick="falar('Você está acima da velocidade')">▶ Acima da velocidade</button>
+<button onclick="falar('Recalculando a rota')">▶ Recalculando</button>
+<button onclick="falar('Chegamos, boa viagem, meu parceiro')">▶ Chegamos</button>
+<button onclick="falar('Vai de Boa')">▶ Vai de Boa</button>
+</div>
+<script>
+function falar(texto){
+  const v = new SpeechSynthesisUtterance(texto);
+  v.lang = 'pt-BR'; v.rate = 0.95;
+  speechSynthesis.speak(v);
+}
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js'); }
+</script>
+</body>
+</html>
