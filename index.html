@@ -5,38 +5,63 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Vai de Boa - Voz do Dudu</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#00C853">
+<meta name="theme-color" content="#00b33c">
 <style>
-body{font-family:Arial;text-align:center;background:#f0f0f0;margin:0;padding:20px}
-h1{color:#00C853}
-button{background:#00C853;color:#fff;border:0;padding:14px 20px;margin:6px;border-radius:12px;font-size:16px;width:90%}
-.card{background:#fff;padding:15px;border-radius:15px;margin-top:15px}
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+  body { margin: 0; background: #f2f2f2; padding: 15px; }
+  .container { max-width: 420px; margin: 0 auto; background: white; border-radius: 20px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+  h1 { text-align: center; color: #00b33c; margin: 5px 0 0; font-size: 28px; }
+  p { text-align: center; margin: 5px 0 20px; font-weight: bold; }
+  button {
+    display: block; width: 100%; background: #00b33c; color: white;
+    border: none; padding: 15px; margin-bottom: 10px; border-radius: 12px;
+    font-size: 16px; font-weight: bold; cursor: pointer;
+  }
+  button:active { background: #009133; transform: scale(0.98); }
 </style>
 </head>
 <body>
-<h1>🚗 Vai de Boa</h1>
-<p><b>Voz do Dudu - Ativada</b></p>
-<div class="card">
-<button onclick="falar('Bem-vindo ao Vai de Boa')">▶ Bem-vindo ao Vai de Boa</button>
-<button onclick="falar('Iniciando navegação')">▶ Iniciando navegação</button>
-<button onclick="falar('Vire à direita')">▶ Vire à direita</button>
-<button onclick="falar('Vire à esquerda')">▶ Vire à esquerda</button>
-<button onclick="falar('Siga em frente')">▶ Siga em frente</button>
-<button onclick="falar('Seu destino está próximo')">▶ Seu destino está próximo</button>
-<button onclick="falar('Atenção radar à frente')">▶ Atenção radar à frente</button>
-<button onclick="falar('Atenção lombada à frente, reduza a velocidade')">▶ Atenção lombada</button>
-<button onclick="falar('Você está acima da velocidade')">▶ Acima da velocidade</button>
-<button onclick="falar('Recalculando a rota')">▶ Recalculando</button>
-<button onclick="falar('Chegamos, boa viagem, meu parceiro')">▶ Chegamos</button>
-<button onclick="falar('Vai de Boa')">▶ Vai de Boa</button>
+<div class="container">
+  <h1>🚗 Vai de Boa</h1>
+  <p>Voz do Dudu - Ativada</p>
+
+  <button onclick="falar('Bem-vindo ao Vai de Boa')">▶ Bem-vindo ao Vai de Boa</button>
+  <button onclick="falar('Iniciando navegação, vai de boa meu parceiro')">▶ Iniciando navegação</button>
+  <button onclick="falar('Vire à direita')">▶ Vire à direita</button>
+  <button onclick="falar('Vire à esquerda')">▶ Vire à esquerda</button>
+  <button onclick="falar('Siga em frente, vai de boa')">▶ Siga em frente</button>
+  <button onclick="falar('Seu destino está próximo')">▶ Seu destino está próximo</button>
+  <button onclick="falar('Atenção, radar à frente')">▶ Atenção radar à frente</button>
+  <button onclick="falar('Atenção, lombada à frente')">▶ Atenção lombada</button>
+  <button onclick="falar('Atenção, você está acima da velocidade, vai de boa')">▶ Acima da velocidade</button>
+  <button onclick="falar('Recalculando rota, vai de boa')">▶ Recalculando</button>
+  <button onclick="falar('Chegamos, boa viagem meu parceiro, vai de boa')">▶ Chegamos</button>
+  <button onclick="falar('Vai de Boa')">▶ Vai de Boa</button>
 </div>
+
 <script>
-function falar(texto){
-  const v = new SpeechSynthesisUtterance(texto);
-  v.lang = 'pt-BR'; v.rate = 0.95;
-  speechSynthesis.speak(v);
+let ultimoClique = 0;
+
+function falar(texto) {
+  const agora = Date.now();
+  // Trava clique duplo - se clicar 2x em menos de 1 segundo, ignora
+  if (agora - ultimoClique < 1000) return;
+  ultimoClique = agora;
+
+  // CORREÇÃO: Cancela qualquer voz que esteja falando antes
+  window.speechSynthesis.cancel();
+
+  const msg = new SpeechSynthesisUtterance(texto);
+  msg.lang = 'pt-BR';
+  msg.rate = 0.95;
+  msg.pitch = 1;
+  window.speechSynthesis.speak(msg);
 }
-if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js'); }
+
+// Registra o Service Worker se existir
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
 </script>
 </body>
 </html>
