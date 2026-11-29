@@ -36,7 +36,6 @@
   .controles .play{width:58px;height:58px;background:#00a88f;border-radius:50%;font-size:24px}
   .volume{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px}
   .volume input{flex:1;accent-color:#00a88f}
-  .volume small{display:block;text-align:center;font-size:11px;margin-top:4px}
   .menu{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee;max-width:430px;margin:0 auto}
   .menu button{background:none;border:none;font-size:12px;font-weight:bold;color:#777;cursor:pointer}
   .menu button.ativo{color:#00a88f}
@@ -46,7 +45,6 @@
   .voz-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .voz-grid button{background:#00b33c;color:#fff;border:none;padding:13px;border-radius:12px;font-weight:bold;cursor:pointer}
   .voz-grid button:active{transform:scale(.97)}
-  .hidden{display:none}
 </style>
 </head>
 <body>
@@ -71,11 +69,11 @@
     <h3>Agora tocando</h3>
     <div class="player-info">
       <div class="capa">🌃</div>
-      <div><b id="nomeTocando">Lo-Fi para dirigir</b><p id="descTocando">Mix relaxante • 92.5 FM • Qualidade 128kbps</p></div>
+      <div><b id="nomeTocando">Lo-Fi para dirigir</b><p id="descTocando">Mix relaxante • 92.5 FM • 128kbps</p></div>
     </div>
     <div class="controles">
       <button onclick="anterior()">⏮️</button>
-      <button class="play" id="btnPlay" onclick="togglePlay()">⏸️</button>
+      <button class="play" id="btnPlay" onclick="togglePlay()">▶️</button>
       <button onclick="proxima()">⏭️</button>
     </div>
     <div class="volume">
@@ -102,12 +100,12 @@
 </div>
 
 <div class="menu">
-  <button class="ativo" onclick="mostrarInicio(this)"> <span>🏠</span>Início</button>
-  <button onclick="alert('Seus favoritos vão aparecer aqui')"> <span>♡</span>Favoritos</button>
-  <button onclick="alert('Configurações em breve')"> <span>⚙️</span>Configurações</button>
+  <button class="ativo" onclick="mostrarInicio(this)"><span>🏠</span>Início</button>
+  <button onclick="alert('Seus favoritos vão aparecer aqui')"><span>♡</span>Favoritos</button>
+  <button onclick="alert('Configurações em breve')"><span>⚙️</span>Configurações</button>
 </div>
 
-<audio id="audio" src="https://streams.ilovemusic.de/ilovechillhop-mp3-128-https://streams.ilovemusic.de/ilovechillhop-mp3-128-" preload="none"></audio>
+<audio id="audio" preload="none"></audio>
 
 <script>
 const radios = [
@@ -136,13 +134,15 @@ function tocar(i){
   document.getElementById('nomeTocando').innerText = radios[i].nome;
   document.getElementById('descTocando').innerText = radios[i].desc;
   audio.src = radios[i].url;
-  audio.play();
+  audio.play().catch(()=>{});
   document.getElementById('btnPlay').innerText = '⏸️';
   renderRadios();
 }
 function togglePlay(){
-  if(audio.paused){ audio.play(); document.getElementById('btnPlay').innerText='⏸️'; }
-  else { audio.pause(); document.getElementById('btnPlay').innerText='▶️'; }
+  if(audio.paused){
+    if(!audio.src){ tocar(indice); return; }
+    audio.play(); document.getElementById('btnPlay').innerText='⏸️';
+  } else { audio.pause(); document.getElementById('btnPlay').innerText='▶️'; }
 }
 function proxima(){ tocar((indice+1)%radios.length); }
 function anterior(){ tocar((indice-1+radios.length)%radios.length); }
@@ -167,6 +167,9 @@ function compartilhar(){ if(navigator.share){navigator.share({title:'Vai de Boa'
 
 renderRadios();
 audio.volume = 0.7;
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
 </script>
 </body>
 </html>
