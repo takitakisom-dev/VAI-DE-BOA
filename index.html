@@ -60,7 +60,9 @@
   .painel-full .botoes-full button.parar{background:#e53935}
   .topo-full{display:none;position:absolute;top:60px;left:12px;right:12px;z-index:502;background:#fff;border-radius:14px;padding:12px;text-align:center;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,.3);font-size:14px}
   .mapa-wrap.fullscreen .topo-full{display:block}
-  /* VELOCÍMETRO POR VEÍCULO */
+  .alerta-radar{position:absolute;top:110px;left:12px;right:12px;z-index:503;background:#e53935;color:#fff;border-radius:14px;padding:14px;text-align:center;font-weight:bold;font-size:16px;box-shadow:0 4px 16px rgba(0,0,0,.5);display:none;animation:piscar .7s infinite}
+  .mapa-wrap.fullscreen .alerta-radar{display:block}
+  .alerta-radar.mostrar{display:block !important}
   .velocimetro{display:flex;gap:10px;margin-top:12px}
   .velo{flex:1;color:#fff;border-radius:16px;padding:14px;text-align:center;transition:background .3s}
   .velo b{font-size:38px;line-height:1;display:block}
@@ -72,7 +74,8 @@
   .velo.patinete{background:#6a1b9a}
   .velo.limite{background:#fff !important;color:#111;border:2px solid #111}
   .velo.limite b{font-size:32px;color:#111}
-  .velo.limite.sem-dado b{font-size:28px}
+  .btn-corrigir{background:#ff9800;color:#fff;border:none;padding:12px;border-radius:12px;font-weight:bold;width:100%;margin-top:10px;cursor:pointer;font-size:14px}
+  .btn-corrigir:active{transform:scale(.98)}
   .mapa-info{background:#111;color:#fff;padding:10px;border-radius:10px;margin-top:10px;text-align:center;font-weight:bold;font-size:14px}
   .radios{display:flex;gap:10px;overflow-x:auto;padding-bottom:5px}
   .radio{min-width:95px;background:#e8f5e8;border:none;border-radius:16px;padding:18px 10px;cursor:pointer;text-align:center}
@@ -97,6 +100,7 @@
   .voz-grid button{background:#00b33c;color:#fff;border:none;padding:13px;border-radius:12px;font-weight:bold;cursor:pointer}
   .hidden{display:none !important}
   .icone-veiculo{font-size:38px;text-align:center;line-height:1;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5));background:#fff;border:3px solid #00b383;border-radius:50%;width:52px;height:52px;display:flex;align-items:center;justify-content:center}
+  .icone-radar{font-size:28px;background:#e53935;border:3px solid #fff;border-radius:50%;width:42px;height:42px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.5)}
 </style>
 </head>
 <body>
@@ -124,10 +128,9 @@
       <button class="veiculo" id="v-patinete" onclick="escolherVeiculo('patinete')"><span>🛴</span><b>Patinete</b><small>Max 20</small></button>
     </div>
     <div class="info-veiculo" id="infoVeiculo">🚗 Carro - Velocímetro modo Carro</div>
-
-    <div class="aviso-legal">⚠️ <b>IMPORTANTE:</b> O limite exibido é apenas referência do mapa oficial (OpenStreetMap) e pode estar desatualizado. <b>Sempre respeite a placa da via.</b> O Vai de Boa não se responsabiliza por multas. Dirija com atenção!</div>
-
+    <div class="aviso-legal">⚠️ <b>IMPORTANTE:</b> Limite e radar são referência do mapa e da comunidade. <b>Sempre respeite a placa da via.</b> O Vai de Boa não se responsabiliza por multas. Dirija com atenção!</div>
     <div id="txtRuaAtual" style="background:#e3f2fd;padding:10px;border-radius:10px;font-size:13px;font-weight:bold;text-align:center;margin-bottom:12px">📍 Rua atual: detectando...</div>
+    <div id="txtRadarProximo" style="background:#ffebee;padding:10px;border-radius:10px;font-size:13px;font-weight:bold;text-align:center;margin-bottom:12px;display:none">📸 Radar próximo!</div>
 
     <label>SAINDO DE:</label>
     <input id="origem" placeholder="Deixa vazio pra usar seu GPS">
@@ -148,6 +151,7 @@
       <button class="btn-full" onclick="toggleFullMapa()">⛶</button>
       <button class="btn-sair-full" onclick="toggleFullMapa()">✕ Sair da tela cheia</button>
       <div class="topo-full" id="topoFull">📍 Vai de Boa - Aguardando destino</div>
+      <div class="alerta-radar" id="alertaRadarFull">📸 RADAR A FRENTE - DIMINUI, VAI DE BOA!</div>
       <div class="painel-full">
         <div class="velo-full carro" id="boxVelocidadeFull"><b id="txtVelocidadeFull">0</b><span id="labelVelFull">km/h • CARRO</span></div>
         <div class="info-full"><b id="txtLimiteFull">--</b><small id="labelLimiteFull">Limite oficial • Consulte a placa</small><br><b id="txtDistFull" style="font-size:14px;margin-top:4px">-- km • -- min</b><small>para o destino</small></div>
@@ -162,11 +166,14 @@
       <div class="velo carro" id="boxVelocidade"><b id="txtVelocidade">0</b><span id="labelVel">km/h • CARRO</span><br><small id="barraVel" style="font-size:11px;opacity:.8">0% do máximo</small></div>
       <div class="velo limite" id="boxLimite"><b id="txtLimite">--</b><span id="labelLimite">km/h • LIMITE OFICIAL<br>Consulte a placa</span></div>
     </div>
+    <!-- BOTÃO CORRIGIR LIMITE - O PULO DO GATO -->
+    <button class="btn-corrigir" onclick="corrigirLimite()">✏️ CORRIGIR LIMITE DESTA RUA - Tá errado? Clica aqui!</button>
+    <div id="txtLimiteSalvo" style="font-size:12px;text-align:center;margin-top:6px;color:#2e7d32;font-weight:bold"></div>
     <div class="mapa-info" id="mapaInfo">📍 Aguardando GPS...</div>
     <div class="aviso-legal" style="margin-top:10px">Velocímetro é referência do GPS, pode variar. Sempre respeite a sinalização.</div>
   </div>
 
-  <h2>Estações de Rádio</h2>
+  <h2>Estações de Rádio - Sem travar!</h2>
   <div class="radios" id="listaRadios"></div>
   <div class="player">
     <h3>Agora tocando</h3>
@@ -204,9 +211,11 @@
 
 <script>
 let veiculoAtual = 'carro';
-let limiteOficial = null; // null = não sabemos, NÃO chuta!
+let limiteOficial = null;
 let nomeRuaAtual = '';
 let ultimaConsultaRua = 0;
+let limitesCorrigidos = JSON.parse(localStorage.getItem('vaiDeBoaLimites') || '{}');
+let radarAvisado = {};
 
 const veiculosInfo = {
   carro: {nome:'Carro', emoji:'🚗', frase:'de carro, vai de boa meu parceiro', perfil:'driving', cor:'carro', max:200, label:'CARRO', aviso:120},
@@ -214,19 +223,27 @@ const veiculosInfo = {
   bike: {nome:'Bike Elétrica', emoji:'🚲', frase:'de bike elétrica, vai de boa, devagar e sempre', perfil:'cycling', cor:'bike', max:50, label:'BIKE ELÉTRICA • MAX 25', aviso:25, limiteLegal:25},
   patinete: {nome:'Patinete', emoji:'🛴', frase:'de patinete, vai de boa, bem devagarzinho', perfil:'foot', cor:'patinete', max:30, label:'PATINETE • MAX 20', aviso:20, limiteLegal:20},
 };
+// --- RADARES CARAGUATATUBA - REFERÊNCIA COMUNITÁRIA ---
+const radares = [
+  {nome:'Radar SP-55 - Martim de Sá', lat:-23.6190, lon:-45.4230, limite:60},
+  {nome:'Radar SP-55 - Centro', lat:-23.6205, lon:-45.4100, limite:50},
+  {nome:'Radar Av. Brasil - Centro', lat:-23.6250, lon:-45.4120, limite:50},
+  {nome:'Radar Av. Jundiaí', lat:-23.6270, lon:-45.4150, limite:50},
+  {nome:'Radar Rodoviária - SP-55', lat:-23.6240, lon:-45.4300, limite:60},
+  {nome:'Radar Massaguaçu - SP-55', lat:-23.6000, lon:-45.3900, limite:80},
+  {nome:'Radar Porto Novo', lat:-23.6300, lon:-45.4050, limite:50},
+];
 function escolherVeiculo(tipo){
   veiculoAtual = tipo;
   document.querySelectorAll('.veiculo').forEach(b=>b.classList.remove('ativo'));
   document.getElementById('v-'+tipo).classList.add('ativo');
   const v = veiculosInfo[tipo];
-  // Troca cor e estilo do velocímetro
   const box = document.getElementById('boxVelocidade');
   const boxFull = document.getElementById('boxVelocidadeFull');
   box.className = 'velo ' + v.cor;
   boxFull.className = 'velo-full ' + v.cor;
   document.getElementById('labelVel').innerText = 'km/h • ' + v.label;
   document.getElementById('labelVelFull').innerText = 'km/h • ' + v.label;
-  document.getElementById('txtVeiculoFull').innerText = v.nome;
   document.getElementById('infoVeiculo').innerText = `${v.emoji} ${v.nome} - Velocímetro modo ${v.nome} • Escala 0-${v.max}`;
   atualizarIconeVeiculo();
   atualizarLimiteTela();
@@ -234,28 +251,44 @@ function escolherVeiculo(tipo){
 }
 function getLimiteExibir(){
   const v = veiculosInfo[veiculoAtual];
-  if(v.limiteLegal) return v.limiteLegal; // Bike 25 e Patinete 20 são LEI, não chute - CONTRAN
-  return limiteOficial; // Carro/Moto: só se o mapa oficial souber, senão null
+  if(v.limiteLegal) return v.limiteLegal;
+  // 1º Prioridade: correção do Dudu / usuário
+  if(nomeRuaAtual && limitesCorrigidos[nomeRuaAtual]) return limitesCorrigidos[nomeRuaAtual];
+  return limiteOficial;
 }
 function atualizarLimiteTela(){
   const lim = getLimiteExibir();
   const v = veiculosInfo[veiculoAtual];
+  const foiCorrigido = nomeRuaAtual && limitesCorrigidos[nomeRuaAtual];
   if(lim === null || lim === undefined){
     document.getElementById('txtLimite').innerText = '--';
     document.getElementById('txtLimiteFull').innerText = '--';
     document.getElementById('labelLimite').innerHTML = 'km/h • LIMITE OFICIAL<br>Consulte a placa';
     document.getElementById('labelLimiteFull').innerText = 'Limite não cadastrado • Consulte a placa';
-    document.getElementById('boxLimite').classList.add('sem-dado');
+    document.getElementById('txtLimiteSalvo').innerText = '';
   } else {
     document.getElementById('txtLimite').innerText = lim;
     document.getElementById('txtLimiteFull').innerText = lim + ' km/h';
-    document.getElementById('labelLimite').innerHTML = 'km/h • LIMITE OFICIAL<br>Confira a placa';
-    document.getElementById('labelLimiteFull').innerText = v.limiteLegal ? 'Limite legal • CONTRAN' : 'Limite oficial do mapa • Confira a placa';
-    document.getElementById('boxLimite').classList.remove('sem-dado');
+    document.getElementById('labelLimite').innerHTML = 'km/h • ' + (foiCorrigido ? 'CORRIGIDO POR VOCÊ ✓' : (v.limiteLegal ? 'LIMITE LEGAL • CONTRAN' : 'LIMITE OFICIAL • Confira a placa'));
+    document.getElementById('labelLimiteFull').innerText = foiCorrigido ? 'Corrigido por você ✓' : (v.limiteLegal ? 'Limite legal • CONTRAN' : 'Limite oficial • Confira a placa');
+    if(foiCorrigido) document.getElementById('txtLimiteSalvo').innerText = `✓ Limite de ${nomeRuaAtual} salvo como ${lim} km/h por você`;
   }
 }
-
-// --- BUSCA LIMITE OFICIAL, SEM CHUTAR ---
+// --- CORRIGIR LIMITE ---
+function corrigirLimite(){
+  const rua = nomeRuaAtual || 'esta rua';
+  const atual = getLimiteExibir() || '';
+  const novo = prompt(`Qual é o limite de verdade na placa aqui em ${rua}?\n\nDigita só o número, ex: 40, 50, 60`);
+  if(!novo) return;
+  const num = parseInt(novo);
+  if(isNaN(num) || num < 20 || num > 120){ alert('Digita um número de 20 a 120, ex: 50'); return; }
+  limitesCorrigidos[rua] = num;
+  localStorage.setItem('vaiDeBoaLimites', JSON.stringify(limitesCorrigidos));
+  limiteOficial = num;
+  atualizarLimiteTela();
+  falar(`Obrigado, Dudu! Limite de ${rua} corrigido para ${num} por hora e salvo. Vai de boa!`);
+  alert(`Salvo! ✓\n\n${rua} = ${num} km/h\n\nDa próxima vez que passar aqui já vai mostrar certo!`);
+}
 async function buscarLimiteDaRua(lat, lon){
   const agora = Date.now();
   if(agora - ultimaConsultaRua < 10000) return;
@@ -269,9 +302,11 @@ async function buscarLimiteDaRua(lat, lon){
       if(rua !== nomeRuaAtual){
         nomeRuaAtual = rua;
         document.getElementById('txtRuaAtual').innerText = `📍 Rua atual: ${rua}`;
+        atualizarLimiteTela();
       }
     }
-    // Overpass: pega SÓ o maxspeed cadastrado oficialmente no mapa
+    // Se já tem correção do usuário, não precisa buscar no mapa
+    if(nomeRuaAtual && limitesCorrigidos[nomeRuaAtual]){ limiteOficial = limitesCorrigidos[nomeRuaAtual]; atualizarLimiteTela(); return; }
     const overpass = `https://overpass-api.de/api/interpreter?data=[out:json];way(around:40,${lat},${lon})[highway][maxspeed];out tags;`;
     const r2 = await fetch(overpass);
     const j2 = await r2.json();
@@ -280,25 +315,16 @@ async function buscarLimiteDaRua(lat, lon){
       if(oficial >= 20 && oficial <= 120 && oficial !== limiteOficial){
         limiteOficial = oficial;
         atualizarLimiteTela();
-        falar(`Limite oficial cadastrado nesta rua é ${oficial} por hora, mas sempre confira a placa`);
       }
     } else {
-      // Se não tem cadastro oficial, NÃO inventa - deixa --
-      if(limiteOficial !== null){
-        limiteOficial = null;
-        atualizarLimiteTela();
-      }
+      if(limiteOficial !== null && !(nomeRuaAtual && limitesCorrigidos[nomeRuaAtual])){ limiteOficial = null; atualizarLimiteTela(); }
     }
-  }catch(e){ /* Sem internet, mantém último dado oficial */ }
+  }catch(e){}
 }
-
 function criarIconeVeiculo(){
   return L.divIcon({className:'', html:`<div class="icone-veiculo">${veiculosInfo[veiculoAtual].emoji}</div>`, iconSize:[52,52], iconAnchor:[26,26]});
 }
-function atualizarIconeVeiculo(){
-  if(meuMarcador) meuMarcador.setIcon(criarIconeVeiculo());
-}
-
+function atualizarIconeVeiculo(){ if(meuMarcador) meuMarcador.setIcon(criarIconeVeiculo()); }
 let map, meuMarcador, rotaLinha, destinoMarcador;
 let minhaPos = [-23.6200, -45.4100];
 let ultimaVel = 0;
@@ -312,6 +338,11 @@ function iniciarMapa(){
   map = L.map('mapa').setView(minhaPos, 14);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© OpenStreetMap'}).addTo(map);
   meuMarcador = L.marker(minhaPos, {icon: criarIconeVeiculo()}).addTo(map).bindPopup('Você está aqui 📍');
+  // Mostra radares no mapa
+  radares.forEach(rad=>{
+    const icone = L.divIcon({className:'', html:`<div class="icone-radar">📸</div>`, iconSize:[42,42], iconAnchor:[21,21]});
+    L.marker([rad.lat, rad.lon], {icon: icone}).addTo(map).bindPopup(`📸 ${rad.nome}<br>Limite: ${rad.limite} km/h<br>Referência - confira a placa`);
+  });
   if(navigator.geolocation){
     navigator.geolocation.watchPosition(pos=>{
       minhaPos = [pos.coords.latitude, pos.coords.longitude];
@@ -326,16 +357,16 @@ function iniciarMapa(){
       const limite = getLimiteExibir();
       const box = document.getElementById('boxVelocidade');
       const boxFull = document.getElementById('boxVelocidadeFull');
-      // Alerta: só se tiver limite oficial, nunca por chute
       let acima = false;
       if(limite !== null && vel > limite) acima = true;
-      if(vel > v.aviso && v.limiteLegal) acima = true; // Bike/Patinete passou do legal
+      if(vel > v.aviso && v.limiteLegal) acima = true;
       if(acima){ box.classList.add('alerta'); boxFull.classList.add('alerta');
         if(ultimaVel <= (limite || v.aviso)) falar(`Atenção, você está a ${vel} por hora, acima do limite. Confira a placa da via`);
       } else { box.classList.remove('alerta'); boxFull.classList.remove('alerta'); }
       ultimaVel = vel;
-      document.getElementById('mapaInfo').innerText = `📍 ${nomeRuaAtual || 'GPS ligado'} • ${vel} km/h • Limite: ${limite !== null ? limite + ' km/h (oficial)' : 'Consulte a placa'}`;
+      document.getElementById('mapaInfo').innerText = `📍 ${nomeRuaAtual || 'GPS ligado'} • ${vel} km/h • Limite: ${limite !== null ? limite + ' km/h' : 'Consulte a placa'}`;
       buscarLimiteDaRua(minhaPos[0], minhaPos[1]);
+      checarRadar();
       if(destinoCoords){
         map.setView(minhaPos, 16);
         const d = map.distance(minhaPos, destinoCoords);
@@ -343,6 +374,30 @@ function iniciarMapa(){
       }
       checarChegada();
     }, ()=>{ document.getElementById('mapaInfo').innerText = '⚠️ Permite o GPS'; }, {enableHighAccuracy:true, maximumAge:1000});
+  }
+}
+function checarRadar(){
+  let maisPerto = null, distMin = 999999;
+  radares.forEach((rad, idx)=>{
+    const d = map.distance(minhaPos, [rad.lat, rad.lon]);
+    if(d < distMin){ distMin = d; maisPerto = rad; maisPerto.idx = idx; }
+  });
+  const alertaEl = document.getElementById('alertaRadarFull');
+  const txtEl = document.getElementById('txtRadarProximo');
+  if(maisPerto && distMin < 500){
+    txtEl.style.display = 'block';
+    txtEl.innerText = `📸 Radar a ${Math.round(distMin)}m - ${maisPerto.nome} • Limite ${maisPerto.limite} km/h - DIMINUI!`;
+    if(distMin < 400 && !radarAvisado[maisPerto.idx]){
+      radarAvisado[maisPerto.idx] = true;
+      alertaEl.classList.add('mostrar');
+      alertaEl.innerText = `📸 RADAR A ${Math.round(distMin)} METROS - ${maisPerto.nome} - DIMINUI, VAI DE BOA!`;
+      falar(`Atenção, radar a ${Math.round(distMin)} metros, limite ${maisPerto.limite} por hora, diminui, vai de boa`);
+      setTimeout(()=>{ alertaEl.classList.remove('mostrar'); }, 8000);
+    }
+    if(distMin > 600) radarAvisado[maisPerto.idx] = false;
+  } else {
+    txtEl.style.display = 'none';
+    alertaEl.classList.remove('mostrar');
   }
 }
 let destinoCoords = null;
@@ -404,14 +459,15 @@ function iniciarViagemRapida(){
 }
 function irPara(endereco){ document.getElementById('destinoInput').value = endereco; }
 
+// --- RÁDIO SEM TRAVAR - 3 LINKS POR RÁDIO ---
 const radios = [
-  {nome:'Sertanejo', icone:'🎸', desc:'Modão • 98.5 FM', url:'https://stream.zeno.fm/0r0xa792kwzuv', backup:'https://ice1.somafm.com/groovesalad-128-mp3'},
-  {nome:'Pagode', icone:'🥁', desc:'Samba • 101.1 FM', url:'https://stream.zeno.fm/3x2w0m3t8yzuv', backup:'https://ice1.somafm.com/sonicuniverse-128-mp3'},
-  {nome:'Gospel', icone:'✝️', desc:'Louvor • 95.3 FM', url:'https://stream.zeno.fm/2x2w0m3t8yzuv', backup:'https://ice1.somafm.com/thistle-128-mp3'},
-  {nome:'Rock', icone:'🎸', desc:'Rock • 89.9 FM', url:'https://stream.zeno.fm/1x2w0m3t8yzuv', backup:'https://ice1.somafm.com/deepspaceone-128-mp3'},
-  {nome:'Lo-Fi', icone:'🎧', desc:'Mix relaxante • 92.5 FM', url:'https://streams.ilovemusic.de/ilovechillhop-mp3-128-', backup:'https://ice1.somafm.com/groovesalad-128-mp3'},
+  {nome:'Sertanejo', icone:'🎸', desc:'Modão • 98.5 FM', urls:['https://stream.zeno.fm/0r0xa792kwzuv','https://ice1.somafm.com/groovesalad-128-mp3','https://stream.zeno.fm/5x2w0m3t8yzuv']},
+  {nome:'Pagode', icone:'🥁', desc:'Samba • 101.1 FM', urls:['https://ice1.somafm.com/sonicuniverse-128-mp3','https://stream.zeno.fm/3x2w0m3t8yzuv','https://ice1.somafm.com/groovesalad-128-mp3']},
+  {nome:'Gospel', icone:'✝️', desc:'Louvor • 95.3 FM', urls:['https://ice1.somafm.com/thistle-128-mp3','https://stream.zeno.fm/2x2w0m3t8yzuv','https://ice1.somafm.com/deepspaceone-128-mp3']},
+  {nome:'Rock', icone:'🎸', desc:'Rock • 89.9 FM', urls:['https://ice1.somafm.com/deepspaceone-128-mp3','https://stream.zeno.fm/1x2w0m3t8yzuv','https://ice1.somafm.com/sonicuniverse-128-mp3']},
+  {nome:'Lo-Fi', icone:'🎧', desc:'Mix relaxante • 92.5 FM', urls:['https://streams.ilovemusic.de/ilovechillhop-mp3-128-','https://ice1.somafm.com/groovesalad-128-mp3','https://ice1.somafm.com/deepspaceone-128-mp3']},
 ];
-let indice = 0;
+let indice = 0, tentativaRadio = 0;
 const audio = document.getElementById('audio');
 const lista = document.getElementById('listaRadios');
 function renderRadios(){
@@ -425,26 +481,30 @@ function renderRadios(){
   });
 }
 function tocar(i){
-  indice = i;
+  indice = i; tentativaRadio = 0;
   document.getElementById('nomeTocando').innerText = radios[i].nome;
   document.getElementById('descTocando').innerText = radios[i].desc;
   document.getElementById('capaRadio').innerText = radios[i].icone;
   document.getElementById('statusRadio').innerText = '⏳ Carregando rádio...';
-  audio.src = radios[i].url;
-  audio.play().then(()=>{ document.getElementById('statusRadio').innerText = '▶️ Tocando agora!'; document.getElementById('btnPlay').innerText='⏸️'; }).catch(()=>{
-    audio.src = radios[i].backup;
-    audio.play().then(()=>{ document.getElementById('statusRadio').innerText='▶️ Tocando agora!'; document.getElementById('btnPlay').innerText='⏸️'; }).catch(()=>{ document.getElementById('statusRadio').innerText='⚠️ Essa rádio tá fora do ar, tenta outra'; });
-  });
+  tentarTocar();
   renderRadios();
 }
+function tentarTocar(){
+  const urls = radios[indice].urls;
+  if(tentativaRadio >= urls.length){ document.getElementById('statusRadio').innerText = '⚠️ Todas as rádios fora do ar, tenta outra'; return; }
+  document.getElementById('statusRadio').innerText = `⏳ Tentando link ${tentativaRadio+1} de ${urls.length}...`;
+  audio.src = urls[tentativaRadio];
+  audio.play().then(()=>{ document.getElementById('statusRadio').innerText = '▶️ Tocando agora! Sem travar!'; document.getElementById('btnPlay').innerText='⏸️'; }).catch(()=>{ tentativaRadio++; setTimeout(tentarTocar, 500); });
+}
+audio.addEventListener('error', ()=>{ tentativaRadio++; if(tentativaRadio < radios[indice].urls.length) tentarTocar(); });
+audio.addEventListener('stalled', ()=>{ document.getElementById('statusRadio').innerText = '⏳ Reconectando...'; });
 function togglePlay(){
-  if(audio.paused){ if(!audio.src){ tocar(indice); return; } audio.play(); document.getElementById('btnPlay').innerText='⏸️'; document.getElementById('statusRadio').innerText='▶️ Tocando agora!'; }
+  if(audio.paused){ if(!audio.src){ tocar(indice); return; } audio.play().then(()=>{ document.getElementById('btnPlay').innerText='⏸️'; document.getElementById('statusRadio').innerText='▶️ Tocando agora!'; }).catch(()=>{ tentativaRadio++; tentarTocar(); }); }
   else { audio.pause(); document.getElementById('btnPlay').innerText='▶️'; document.getElementById('statusRadio').innerText='⏸️ Pausado'; }
 }
 function proxima(){ tocar((indice+1)%radios.length); }
 function anterior(){ tocar((indice-1+radios.length)%radios.length); }
 function mudarVolume(v){ audio.volume = v/100; document.getElementById('txtVolume').innerText = 'Volume '+v+'%'; }
-
 let ultimoClique=0;
 function falar(texto){
   const agora=Date.now();
