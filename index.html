@@ -10,7 +10,7 @@
   *{box-sizing:border-box;font-family:Arial,sans-serif}
   body{margin:0;background:#f4f8f8;padding:0;padding-bottom:90px}
   .topo{display:flex;justify-content:space-between;align-items:center;padding:20px 18px 10px;max-width:430px;margin:0 auto}
-  .logo{display:flex;align-items:center;gap:8px}
+  .logo{display:flex;align-items:center;gap:8px;cursor:pointer}
   .logo-ico{font-size:42px}
   .logo h1{margin:0;font-size:32px;line-height:0.9;color:#0088a3}
   .logo h1 span{color:#00b383}
@@ -20,6 +20,24 @@
   .acao span{display:block;font-size:22px;margin-bottom:6px}
   .secao{max-width:430px;margin:0 auto;padding:10px 18px}
   .secao h2{font-size:22px;margin:5px 0 12px}
+  .destino{background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 12px rgba(0,0,0,.08);margin-bottom:16px}
+  .destino h2{margin:0 0 12px;font-size:20px}
+  .destino label{font-size:12px;font-weight:bold;color:#555}
+  .destino input{width:100%;padding:14px;border:2px solid #e0e0e0;border-radius:12px;font-size:16px;margin:5px 0 12px;outline:none}
+  .destino input:focus{border-color:#00b383}
+  /* SELEÇÃO DE VEÍCULO */
+  .veiculos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 14px}
+  .veiculo{background:#f0f0f0;border:2px solid transparent;border-radius:14px;padding:12px 4px;cursor:pointer;text-align:center}
+  .veiculo span{font-size:28px;display:block}
+  .veiculo b{font-size:11px;display:block;margin-top:4px}
+  .veiculo small{font-size:10px;color:#777}
+  .veiculo.ativo{background:#e8f5e8;border-color:#00b383}
+  .info-veiculo{background:#e8f5e8;padding:10px;border-radius:10px;font-size:13px;font-weight:bold;text-align:center;margin-bottom:12px}
+  .btn-navegar{width:100%;background:#111;color:#fff;border:none;padding:18px;border-radius:14px;font-size:18px;font-weight:bold;cursor:pointer}
+  .btn-parar{width:100%;background:#e53935;color:#fff;border:none;padding:14px;border-radius:14px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:10px;display:none}
+  .status{background:#e8f5e8;padding:12px;border-radius:12px;margin-top:12px;font-size:14px;font-weight:bold;text-align:center;display:none}
+  .favoritos{display:flex;gap:8px;overflow-x:auto;margin-top:12px;padding-bottom:4px}
+  .favoritos button{background:#f0f0f0;border:none;padding:10px 14px;border-radius:20px;font-size:13px;font-weight:bold;white-space:nowrap;cursor:pointer}
   .radios{display:flex;gap:10px;overflow-x:auto;padding-bottom:5px}
   .radio{min-width:95px;background:#e8f5e8;border:none;border-radius:16px;padding:18px 10px;cursor:pointer;text-align:center}
   .radio span{font-size:28px;display:block;margin-bottom:8px}
@@ -29,29 +47,26 @@
   .player h3{margin:0 0 10px;font-size:18px;color:#0b2f3a}
   .player-info{display:flex;gap:12px;align-items:center}
   .capa{width:90px;height:70px;background:#222;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:35px}
-  .player-info b{font-size:17px}
-  .player-info p{margin:4px 0 0;font-size:12px;opacity:.9}
   .controles{display:flex;justify-content:space-around;align-items:center;margin-top:14px}
   .controles button{background:none;border:none;color:#fff;font-size:24px;cursor:pointer}
   .controles .play{width:58px;height:58px;background:#00a88f;border-radius:50%;font-size:24px}
-  .volume{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px}
+  .volume{display:flex;align-items:center;gap:8px;margin-top:12px}
   .volume input{flex:1;accent-color:#00a88f}
   .menu{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee;max-width:430px;margin:0 auto}
   .menu button{background:none;border:none;font-size:12px;font-weight:bold;color:#777;cursor:pointer}
   .menu button.ativo{color:#00a88f}
   .menu span{display:block;font-size:22px}
-  .voz{margin-top:18px;background:#fff;border-radius:18px;padding:15px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
-  .voz h3{margin:0 0 10px}
-  .voz-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .voz{background:#fff;border-radius:18px;padding:15px;box-shadow:0 2px 10px rgba(0,0,0,.08);margin-top:18px;border:2px dashed #ff9800}
+  .voz-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
   .voz-grid button{background:#00b33c;color:#fff;border:none;padding:13px;border-radius:12px;font-weight:bold;cursor:pointer}
-  .voz-grid button:active{transform:scale(.97)}
+  .hidden{display:none !important}
 </style>
 </head>
 <body>
 
 <div class="topo">
-  <div class="logo"><div class="logo-ico">🛣️</div><h1>Vai de<br><span>Boa</span></h1></div>
-  <button class="modo" onclick="mostrarVoz()">🎡 Modo<br>Direção</button>
+  <div class="logo" onclick="tocarLogo()"><div class="logo-ico">🛣️</div><h1>Vai de<br><span>Boa</span></h1></div>
+  <button class="modo" onclick="iniciarViagemRapida()">🎡 Modo<br>Direção</button>
 </div>
 
 <div class="acoes">
@@ -62,6 +77,33 @@
 </div>
 
 <div class="secao">
+  <div class="destino">
+    <h2>📍 Para onde vamos?</h2>
+    
+    <label>COMO VOCÊ VAI?</label>
+    <div class="veiculos">
+      <button class="veiculo ativo" id="v-carro" onclick="escolherVeiculo('carro')"><span>🚗</span><b>Carro</b><small>Até 80km/h</small></button>
+      <button class="veiculo" id="v-moto" onclick="escolherVeiculo('moto')"><span>🏍️</span><b>Moto</b><small>Até 90km/h</small></button>
+      <button class="veiculo" id="v-bike" onclick="escolherVeiculo('bike')"><span>🚲</span><b>Bike Elétrica</b><small>Até 25km/h</small></button>
+      <button class="veiculo" id="v-patinete" onclick="escolherVeiculo('patinete')"><span>🛴</span><b>Patinete</b><small>Até 20km/h</small></button>
+    </div>
+    <div class="info-veiculo" id="infoVeiculo">🚗 Carro selecionado - Vai de Boa, meu parceiro!</div>
+
+    <label>SAINDO DE:</label>
+    <input id="origem" placeholder="Ex: Caraguatatuba, Centro">
+    <label>INDO PARA:</label>
+    <input id="destinoInput" placeholder="Ex: Praia Martim de Sá">
+    <div class="favoritos">
+      <button onclick="irPara('Martim de Sá, Caraguatatuba')">🏖️ Martim de Sá</button>
+      <button onclick="irPara('Centro, Caraguatatuba')">🏪 Centro</button>
+      <button onclick="irPara('Rodoviária Caraguatatuba')">🚌 Rodoviária</button>
+      <button onclick="irPara('Hospital Regional Caraguatatuba')">🏥 Hospital</button>
+    </div>
+    <button class="btn-navegar" onclick="iniciarNavegacao()">▶ INICIAR NAVEGAÇÃO</button>
+    <button class="btn-parar" id="btnParar" onclick="pararNavegacao()">⏹️ PARAR NAVEGAÇÃO</button>
+    <div class="status" id="statusNav"></div>
+  </div>
+
   <h2>Estações de Rádio</h2>
   <div class="radios" id="listaRadios"></div>
 
@@ -69,21 +111,20 @@
     <h3>Agora tocando</h3>
     <div class="player-info">
       <div class="capa">🌃</div>
-      <div><b id="nomeTocando">Lo-Fi para dirigir</b><p id="descTocando">Mix relaxante • 92.5 FM • 128kbps</p></div>
+      <div><b id="nomeTocando">Lo-Fi para dirigir</b><p id="descTocando" style="margin:4px 0 0;font-size:12px;opacity:.9">Mix relaxante • 92.5 FM</p></div>
     </div>
     <div class="controles">
       <button onclick="anterior()">⏮️</button>
       <button class="play" id="btnPlay" onclick="togglePlay()">▶️</button>
       <button onclick="proxima()">⏭️</button>
     </div>
-    <div class="volume">
-      <span>🔊</span><input type="range" min="0" max="100" value="70" oninput="mudarVolume(this.value)"><span>🔊</span>
-    </div>
+    <div class="volume"><span>🔊</span><input type="range" min="0" max="100" value="70" oninput="mudarVolume(this.value)"><span>🔊</span></div>
     <small id="txtVolume" style="display:block;text-align:center">Volume 70%</small>
   </div>
 
-  <div class="voz" id="boxVoz">
-    <h3>🎙️ Voz do Dudu - Navegação</h3>
+  <div class="voz hidden" id="boxVoz">
+    <h3>🔧 Painel Secreto do Dudu</h3>
+    <small>Toque 5x no logo pra abrir / fechar</small>
     <div class="voz-grid">
       <button onclick="falar('Iniciando navegação, vai de boa meu parceiro')">▶ Iniciar Viagem</button>
       <button onclick="falar('Bem-vindo ao Vai de Boa')">👋 Bem-vindo</button>
@@ -100,25 +141,40 @@
 </div>
 
 <div class="menu">
-  <button class="ativo" onclick="mostrarInicio(this)"><span>🏠</span>Início</button>
-  <button onclick="alert('Seus favoritos vão aparecer aqui')"><span>♡</span>Favoritos</button>
+  <button class="ativo"><span>🏠</span>Início</button>
+  <button onclick="alert('Favoritos em breve')"><span>♡</span>Favoritos</button>
   <button onclick="alert('Configurações em breve')"><span>⚙️</span>Configurações</button>
 </div>
 
 <audio id="audio" preload="none"></audio>
 
 <script>
+let veiculoAtual = 'carro';
+const veiculosInfo = {
+  carro: {nome:'Carro', emoji:'🚗', modo:'driving', frase:'de carro, vai de boa meu parceiro', limite:'Até 80km/h'},
+  moto: {nome:'Moto', emoji:'🏍️', modo:'driving', frase:'de moto, cuidado nas curvas, vai de boa', limite:'Até 90km/h'},
+  bike: {nome:'Bike Elétrica', emoji:'🚲', modo:'bicycling', frase:'de bike elétrica, vai de boa, devagar e sempre', limite:'Até 25km/h'},
+  patinete: {nome:'Patinete', emoji:'🛴', modo:'walking', frase:'de patinete, vai de boa, bem devagarzinho', limite:'Até 20km/h'},
+};
+function escolherVeiculo(tipo){
+  veiculoAtual = tipo;
+  document.querySelectorAll('.veiculo').forEach(b=>b.classList.remove('ativo'));
+  document.getElementById('v-'+tipo).classList.add('ativo');
+  const v = veiculosInfo[tipo];
+  document.getElementById('infoVeiculo').innerText = `${v.emoji} ${v.nome} selecionado - ${v.limite}`;
+  falar(`Você escolheu ir ${v.frase}`);
+}
+
 const radios = [
-  {nome:'Sertanejo', icone:'🎸', desc:'Modão • 98.5 FM • 128kbps', url:'https://stream.zeno.fm/8q6v0m3t8yzuv'},
-  {nome:'Pagode', icone:'🥁', desc:'Samba • 101.1 FM • 128kbps', url:'https://stream.zeno.fm/5x2w0m3t8yzuv'},
-  {nome:'Gospel', icone:'✝️', desc:'Louvor • 95.3 FM • 128kbps', url:'https://stream.zeno.fm/2x2w0m3t8yzuv'},
-  {nome:'Rock', icone:'🎸', desc:'Rock • 89.9 FM • 128kbps', url:'https://stream.zeno.fm/1x2w0m3t8yzuv'},
-  {nome:'Lo-Fi para dirigir', icone:'🎧', desc:'Mix relaxante • 92.5 FM • 128kbps', url:'https://streams.ilovemusic.de/ilovechillhop-mp3-128-'},
+  {nome:'Sertanejo', icone:'🎸', desc:'Modão • 98.5 FM', url:'https://stream.zeno.fm/8q6v0m3t8yzuv'},
+  {nome:'Pagode', icone:'🥁', desc:'Samba • 101.1 FM', url:'https://stream.zeno.fm/5x2w0m3t8yzuv'},
+  {nome:'Gospel', icone:'✝️', desc:'Louvor • 95.3 FM', url:'https://stream.zeno.fm/2x2w0m3t8yzuv'},
+  {nome:'Rock', icone:'🎸', desc:'Rock • 89.9 FM', url:'https://stream.zeno.fm/1x2w0m3t8yzuv'},
+  {nome:'Lo-Fi para dirigir', icone:'🎧', desc:'Mix relaxante • 92.5 FM', url:'https://streams.ilovemusic.de/ilovechillhop-mp3-128-'},
 ];
 let indice = 4;
 const audio = document.getElementById('audio');
 const lista = document.getElementById('listaRadios');
-
 function renderRadios(){
   lista.innerHTML = '';
   radios.forEach((r,i)=>{
@@ -139,37 +195,73 @@ function tocar(i){
   renderRadios();
 }
 function togglePlay(){
-  if(audio.paused){
-    if(!audio.src){ tocar(indice); return; }
-    audio.play(); document.getElementById('btnPlay').innerText='⏸️';
-  } else { audio.pause(); document.getElementById('btnPlay').innerText='▶️'; }
+  if(audio.paused){ if(!audio.src){ tocar(indice); return; } audio.play(); document.getElementById('btnPlay').innerText='⏸️'; }
+  else { audio.pause(); document.getElementById('btnPlay').innerText='▶️'; }
 }
 function proxima(){ tocar((indice+1)%radios.length); }
 function anterior(){ tocar((indice-1+radios.length)%radios.length); }
 function mudarVolume(v){ audio.volume = v/100; document.getElementById('txtVolume').innerText = 'Volume '+v+'%'; }
-function mostrarVoz(){ document.getElementById('boxVoz').scrollIntoView({behavior:'smooth'}); falar('Modo direção ativado, vai de boa meu parceiro'); }
-function mostrarInicio(btn){ document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('ativo')); btn.classList.add('ativo'); window.scrollTo({top:0,behavior:'smooth'}); }
 
 let ultimoClique=0;
 function falar(texto){
   const agora=Date.now();
-  if(agora-ultimoClique<1000) return;
+  if(agora-ultimoClique<800) return;
   ultimoClique=agora;
   window.speechSynthesis.cancel();
   const msg=new SpeechSynthesisUtterance(texto);
   msg.lang='pt-BR'; msg.rate=0.95;
   window.speechSynthesis.speak(msg);
 }
+function irPara(endereco){
+  document.getElementById('destinoInput').value = endereco;
+  document.getElementById('destinoInput').scrollIntoView({behavior:'smooth'});
+}
+function iniciarNavegacao(){
+  const destino = document.getElementById('destinoInput').value.trim();
+  const origem = document.getElementById('origem').value.trim();
+  if(!destino){ alert('Dudu, digita pra onde você vai primeiro!'); document.getElementById('destinoInput').focus(); return; }
+  const v = veiculosInfo[veiculoAtual];
+  falar(`Iniciando navegação ${v.frase} para ${destino}`);
+  const status = document.getElementById('statusNav');
+  status.style.display='block';
+  status.innerText = `${v.emoji} Navegando ${v.nome} para: ${destino} • Limite ${v.limite}`;
+  document.getElementById('btnParar').style.display='block';
+  setTimeout(()=>{
+    const url = 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(origem || 'Minha localização') + '&destination=' + encodeURIComponent(destino) + '&travelmode=' + v.modo;
+    window.open(url, '_blank');
+  }, 1200);
+}
+function pararNavegacao(){
+  window.speechSynthesis.cancel();
+  falar('Navegação encerrada, vai de boa');
+  document.getElementById('statusNav').style.display='none';
+  document.getElementById('btnParar').style.display='none';
+}
+function iniciarViagemRapida(){
+  const d = document.getElementById('destinoInput').value.trim();
+  if(!d){ document.getElementById('destinoInput').focus(); falar('Pra onde vamos, meu parceiro? Digita o endereço ali em cima'); return; }
+  iniciarNavegacao();
+}
+let toquesLogo=0, ultimoToqueLogo=0;
+function tocarLogo(){
+  const agora=Date.now();
+  if(agora-ultimoToqueLogo>1500) toquesLogo=0;
+  ultimoToqueLogo=agora;
+  toquesLogo++;
+  if(toquesLogo>=5){
+    toquesLogo=0;
+    const box=document.getElementById('boxVoz');
+    box.classList.toggle('hidden');
+    if(!box.classList.contains('hidden')){ falar('Painel secreto ativado, Dudu'); box.scrollIntoView({behavior:'smooth'}); }
+  }
+}
 let deferredPrompt;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
 function instalar(){ if(deferredPrompt){deferredPrompt.prompt();} else {alert('No Chrome, clica nos 3 pontinhos > Adicionar à tela inicial');} }
-function compartilhar(){ if(navigator.share){navigator.share({title:'Vai de Boa',text:'Baixa o Vai de Boa, voz do Dudu!',url:location.href});} else {alert('Copia o link: '+location.href);} }
-
+function compartilhar(){ if(navigator.share){navigator.share({title:'Vai de Boa',text:'Baixa o Vai de Boa!',url:location.href});} else {alert('Copia o link: '+location.href);} }
 renderRadios();
 audio.volume = 0.7;
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js').catch(()=>{});
-}
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(()=>{}); }
 </script>
 </body>
 </html>
