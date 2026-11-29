@@ -6,6 +6,8 @@
 <title>Vai de Boa</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#00b3a6">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
   *{box-sizing:border-box;font-family:Arial,sans-serif}
   body{margin:0;background:#f4f8f8;padding:0;padding-bottom:90px}
@@ -19,13 +21,10 @@
   .acao{background:#d9f2ef;border:none;border-radius:14px;padding:14px 5px;font-size:11px;font-weight:bold;cursor:pointer;color:#111}
   .acao span{display:block;font-size:22px;margin-bottom:6px}
   .secao{max-width:430px;margin:0 auto;padding:10px 18px}
-  .secao h2{font-size:22px;margin:5px 0 12px}
   .destino{background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 12px rgba(0,0,0,.08);margin-bottom:16px}
   .destino h2{margin:0 0 12px;font-size:20px}
   .destino label{font-size:12px;font-weight:bold;color:#555}
   .destino input{width:100%;padding:14px;border:2px solid #e0e0e0;border-radius:12px;font-size:16px;margin:5px 0 12px;outline:none}
-  .destino input:focus{border-color:#00b383}
-  /* SELEÇÃO DE VEÍCULO */
   .veiculos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 14px}
   .veiculo{background:#f0f0f0;border:2px solid transparent;border-radius:14px;padding:12px 4px;cursor:pointer;text-align:center}
   .veiculo span{font-size:28px;display:block}
@@ -38,6 +37,9 @@
   .status{background:#e8f5e8;padding:12px;border-radius:12px;margin-top:12px;font-size:14px;font-weight:bold;text-align:center;display:none}
   .favoritos{display:flex;gap:8px;overflow-x:auto;margin-top:12px;padding-bottom:4px}
   .favoritos button{background:#f0f0f0;border:none;padding:10px 14px;border-radius:20px;font-size:13px;font-weight:bold;white-space:nowrap;cursor:pointer}
+  /* MAPA DENTRO DO APP */
+  #mapa{width:100%;height:320px;border-radius:16px;margin-top:14px;border:2px solid #00b383;z-index:1}
+  .mapa-info{background:#111;color:#fff;padding:10px;border-radius:10px;margin-top:10px;text-align:center;font-weight:bold;font-size:14px;display:none}
   .radios{display:flex;gap:10px;overflow-x:auto;padding-bottom:5px}
   .radio{min-width:95px;background:#e8f5e8;border:none;border-radius:16px;padding:18px 10px;cursor:pointer;text-align:center}
   .radio span{font-size:28px;display:block;margin-bottom:8px}
@@ -52,11 +54,11 @@
   .controles .play{width:58px;height:58px;background:#00a88f;border-radius:50%;font-size:24px}
   .volume{display:flex;align-items:center;gap:8px;margin-top:12px}
   .volume input{flex:1;accent-color:#00a88f}
-  .menu{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee;max-width:430px;margin:0 auto}
+  .menu{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee;max-width:430px;margin:0 auto;z-index:1000}
   .menu button{background:none;border:none;font-size:12px;font-weight:bold;color:#777;cursor:pointer}
   .menu button.ativo{color:#00a88f}
   .menu span{display:block;font-size:22px}
-  .voz{background:#fff;border-radius:18px;padding:15px;box-shadow:0 2px 10px rgba(0,0,0,.08);margin-top:18px;border:2px dashed #ff9800}
+  .voz{background:#fff;border-radius:18px;padding:15px;margin-top:18px;border:2px dashed #ff9800}
   .voz-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
   .voz-grid button{background:#00b33c;color:#fff;border:none;padding:13px;border-radius:12px;font-weight:bold;cursor:pointer}
   .hidden{display:none !important}
@@ -79,34 +81,35 @@
 <div class="secao">
   <div class="destino">
     <h2>📍 Para onde vamos?</h2>
-    
     <label>COMO VOCÊ VAI?</label>
     <div class="veiculos">
-      <button class="veiculo ativo" id="v-carro" onclick="escolherVeiculo('carro')"><span>🚗</span><b>Carro</b><small>Até 80km/h</small></button>
-      <button class="veiculo" id="v-moto" onclick="escolherVeiculo('moto')"><span>🏍️</span><b>Moto</b><small>Até 90km/h</small></button>
-      <button class="veiculo" id="v-bike" onclick="escolherVeiculo('bike')"><span>🚲</span><b>Bike Elétrica</b><small>Até 25km/h</small></button>
-      <button class="veiculo" id="v-patinete" onclick="escolherVeiculo('patinete')"><span>🛴</span><b>Patinete</b><small>Até 20km/h</small></button>
+      <button class="veiculo ativo" id="v-carro" onclick="escolherVeiculo('carro')"><span>🚗</span><b>Carro</b><small>80km/h</small></button>
+      <button class="veiculo" id="v-moto" onclick="escolherVeiculo('moto')"><span>🏍️</span><b>Moto</b><small>90km/h</small></button>
+      <button class="veiculo" id="v-bike" onclick="escolherVeiculo('bike')"><span>🚲</span><b>Bike</b><small>25km/h</small></button>
+      <button class="veiculo" id="v-patinete" onclick="escolherVeiculo('patinete')"><span>🛴</span><b>Patinete</b><small>20km/h</small></button>
     </div>
-    <div class="info-veiculo" id="infoVeiculo">🚗 Carro selecionado - Vai de Boa, meu parceiro!</div>
-
+    <div class="info-veiculo" id="infoVeiculo">🚗 Carro selecionado - Vai de Boa!</div>
     <label>SAINDO DE:</label>
-    <input id="origem" placeholder="Ex: Caraguatatuba, Centro">
+    <input id="origem" placeholder="Deixa vazio pra usar seu GPS">
     <label>INDO PARA:</label>
-    <input id="destinoInput" placeholder="Ex: Praia Martim de Sá">
+    <input id="destinoInput" placeholder="Ex: Martim de Sá, Caraguatatuba">
     <div class="favoritos">
       <button onclick="irPara('Martim de Sá, Caraguatatuba')">🏖️ Martim de Sá</button>
       <button onclick="irPara('Centro, Caraguatatuba')">🏪 Centro</button>
       <button onclick="irPara('Rodoviária Caraguatatuba')">🚌 Rodoviária</button>
       <button onclick="irPara('Hospital Regional Caraguatatuba')">🏥 Hospital</button>
     </div>
-    <button class="btn-navegar" onclick="iniciarNavegacao()">▶ INICIAR NAVEGAÇÃO</button>
+    <button class="btn-navegar" onclick="iniciarNavegacao()">▶ INICIAR NAVEGAÇÃO NO MAPA</button>
     <button class="btn-parar" id="btnParar" onclick="pararNavegacao()">⏹️ PARAR NAVEGAÇÃO</button>
     <div class="status" id="statusNav"></div>
+
+    <!-- MAPA AQUI DENTRO -->
+    <div id="mapa"></div>
+    <div class="mapa-info" id="mapaInfo">📍 Sua localização</div>
   </div>
 
   <h2>Estações de Rádio</h2>
   <div class="radios" id="listaRadios"></div>
-
   <div class="player">
     <h3>Agora tocando</h3>
     <div class="player-info">
@@ -124,18 +127,11 @@
 
   <div class="voz hidden" id="boxVoz">
     <h3>🔧 Painel Secreto do Dudu</h3>
-    <small>Toque 5x no logo pra abrir / fechar</small>
     <div class="voz-grid">
-      <button onclick="falar('Iniciando navegação, vai de boa meu parceiro')">▶ Iniciar Viagem</button>
-      <button onclick="falar('Bem-vindo ao Vai de Boa')">👋 Bem-vindo</button>
       <button onclick="falar('Vire à direita')">➡️ Direita</button>
       <button onclick="falar('Vire à esquerda')">⬅️ Esquerda</button>
       <button onclick="falar('Siga em frente, vai de boa')">⬆️ Siga em frente</button>
-      <button onclick="falar('Seu destino está próximo')">📍 Destino próximo</button>
-      <button onclick="falar('Atenção, radar à frente')">📷 Radar</button>
-      <button onclick="falar('Atenção, lombada à frente')">⚠️ Lombada</button>
       <button onclick="falar('Chegamos, boa viagem meu parceiro, vai de boa')">🏁 Chegamos</button>
-      <button onclick="falar('Vai de Boa')">😎 Vai de Boa</button>
     </div>
   </div>
 </div>
@@ -151,20 +147,101 @@
 <script>
 let veiculoAtual = 'carro';
 const veiculosInfo = {
-  carro: {nome:'Carro', emoji:'🚗', modo:'driving', frase:'de carro, vai de boa meu parceiro', limite:'Até 80km/h'},
-  moto: {nome:'Moto', emoji:'🏍️', modo:'driving', frase:'de moto, cuidado nas curvas, vai de boa', limite:'Até 90km/h'},
-  bike: {nome:'Bike Elétrica', emoji:'🚲', modo:'bicycling', frase:'de bike elétrica, vai de boa, devagar e sempre', limite:'Até 25km/h'},
-  patinete: {nome:'Patinete', emoji:'🛴', modo:'walking', frase:'de patinete, vai de boa, bem devagarzinho', limite:'Até 20km/h'},
+  carro: {nome:'Carro', emoji:'🚗', modo:'driving', frase:'de carro, vai de boa meu parceiro', limite:'80km/h', perfil:'driving'},
+  moto: {nome:'Moto', emoji:'🏍️', modo:'driving', frase:'de moto, cuidado nas curvas, vai de boa', limite:'90km/h', perfil:'driving'},
+  bike: {nome:'Bike Elétrica', emoji:'🚲', modo:'bicycling', frase:'de bike elétrica, vai de boa, devagar e sempre', limite:'25km/h', perfil:'cycling'},
+  patinete: {nome:'Patinete', emoji:'🛴', modo:'walking', frase:'de patinete, vai de boa, bem devagarzinho', limite:'20km/h', perfil:'foot'},
 };
 function escolherVeiculo(tipo){
   veiculoAtual = tipo;
   document.querySelectorAll('.veiculo').forEach(b=>b.classList.remove('ativo'));
   document.getElementById('v-'+tipo).classList.add('ativo');
   const v = veiculosInfo[tipo];
-  document.getElementById('infoVeiculo').innerText = `${v.emoji} ${v.nome} selecionado - ${v.limite}`;
+  document.getElementById('infoVeiculo').innerText = `${v.emoji} ${v.nome} - ${v.limite}`;
   falar(`Você escolheu ir ${v.frase}`);
 }
 
+// --- MAPA DENTRO DO APP ---
+let map, meuMarcador, rotaLinha, destinoMarcador;
+let minhaPos = [-23.6200, -45.4100]; // Caraguatatuba centro como padrão
+function iniciarMapa(){
+  map = L.map('mapa').setView(minhaPos, 14);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© OpenStreetMap'}).addTo(map);
+  meuMarcador = L.marker(minhaPos).addTo(map).bindPopup('Você está aqui 📍').openPopup();
+  // Pega GPS real
+  if(navigator.geolocation){
+    navigator.geolocation.watchPosition(pos=>{
+      minhaPos = [pos.coords.latitude, pos.coords.longitude];
+      meuMarcador.setLatLng(minhaPos);
+      map.setView(minhaPos, 15);
+      document.getElementById('mapaInfo').style.display='block';
+      document.getElementById('mapaInfo').innerText = `📍 Você está aqui • ${pos.coords.speed ? Math.round(pos.coords.speed*3.6)+' km/h' : 'GPS ligado'}`;
+      checarChegada();
+    }, ()=>{}, {enableHighAccuracy:true});
+  }
+}
+let destinoCoords = null;
+async function buscarEndereco(texto){
+  const r = await fetch('https://nominatim.openstreetmap.org/search?format=json&q='+encodeURIComponent(texto+', Caraguatatuba, SP'));
+  const j = await r.json();
+  if(j.length>0) return [parseFloat(j[0].lat), parseFloat(j[0].lon)];
+  return null;
+}
+async function iniciarNavegacao(){
+  const destinoTexto = document.getElementById('destinoInput').value.trim();
+  if(!destinoTexto){ alert('Digita pra onde você vai!'); document.getElementById('destinoInput').focus(); return; }
+  const v = veiculosInfo[veiculoAtual];
+  falar(`Iniciando navegação ${v.frase} para ${destinoTexto}`);
+  document.getElementById('statusNav').style.display='block';
+  document.getElementById('statusNav').innerText = `🔍 Buscando ${destinoTexto}...`;
+  document.getElementById('btnParar').style.display='block';
+  destinoCoords = await buscarEndereco(destinoTexto);
+  if(!destinoCoords){ document.getElementById('statusNav').innerText = 'Não achei esse endereço, tenta de novo com nome da rua'; return; }
+  if(destinoMarcador) map.removeLayer(destinoMarcador);
+  destinoMarcador = L.marker(destinoCoords).addTo(map).bindPopup('Destino: '+destinoTexto+' 🏁').openPopup();
+  // Desenha rota de verdade usando OSRM (grátis)
+  const url = `https://router.project-osrm.org/route/v1/${v.perfil}/${minhaPos[1]},${minhaPos[0]};${destinoCoords[1]},${destinoCoords[0]}?overview=full&geometries=geojson&steps=true`;
+  const res = await fetch(url);
+  const data = await res.json();
+  if(data.routes && data.routes.length>0){
+    const rota = data.routes[0];
+    const coords = rota.geometry.coordinates.map(c=>[c[1], c[0]]);
+    if(rotaLinha) map.removeLayer(rotaLinha);
+    rotaLinha = L.polyline(coords, {color:'#00b383', weight:6}).addTo(map);
+    map.fitBounds(rotaLinha.getBounds(), {padding:[20,20]});
+    const km = (rota.distance/1000).toFixed(1);
+    const min = Math.round(rota.duration/60);
+    document.getElementById('statusNav').innerText = `${v.emoji} ${v.nome} • ${km} km • ${min} min • Vai de Boa!`;
+    // Fala a primeira instrução
+    if(rota.legs[0].steps[1]) falar('Siga em frente, vai de boa, sua rota está no mapa');
+    document.getElementById('mapa').scrollIntoView({behavior:'smooth'});
+  }
+}
+function checarChegada(){
+  if(!destinoCoords) return;
+  const d = map.distance(minhaPos, destinoCoords);
+  if(d < 80){
+    falar('Chegamos, boa viagem meu parceiro, vai de boa');
+    document.getElementById('statusNav').innerText = '🏁 CHEGAMOS! Vai de Boa!';
+    destinoCoords = null;
+  }
+}
+function pararNavegacao(){
+  window.speechSynthesis.cancel();
+  falar('Navegação encerrada, vai de boa');
+  document.getElementById('statusNav').style.display='none';
+  document.getElementById('btnParar').style.display='none';
+  if(rotaLinha) map.removeLayer(rotaLinha);
+  destinoCoords = null;
+}
+function iniciarViagemRapida(){
+  const d = document.getElementById('destinoInput').value.trim();
+  if(!d){ document.getElementById('destinoInput').focus(); falar('Pra onde vamos, meu parceiro?'); return; }
+  iniciarNavegacao();
+}
+function irPara(endereco){ document.getElementById('destinoInput').value = endereco; }
+
+// RÁDIO
 const radios = [
   {nome:'Sertanejo', icone:'🎸', desc:'Modão • 98.5 FM', url:'https://stream.zeno.fm/8q6v0m3t8yzuv'},
   {nome:'Pagode', icone:'🥁', desc:'Samba • 101.1 FM', url:'https://stream.zeno.fm/5x2w0m3t8yzuv'},
@@ -212,47 +289,16 @@ function falar(texto){
   msg.lang='pt-BR'; msg.rate=0.95;
   window.speechSynthesis.speak(msg);
 }
-function irPara(endereco){
-  document.getElementById('destinoInput').value = endereco;
-  document.getElementById('destinoInput').scrollIntoView({behavior:'smooth'});
-}
-function iniciarNavegacao(){
-  const destino = document.getElementById('destinoInput').value.trim();
-  const origem = document.getElementById('origem').value.trim();
-  if(!destino){ alert('Dudu, digita pra onde você vai primeiro!'); document.getElementById('destinoInput').focus(); return; }
-  const v = veiculosInfo[veiculoAtual];
-  falar(`Iniciando navegação ${v.frase} para ${destino}`);
-  const status = document.getElementById('statusNav');
-  status.style.display='block';
-  status.innerText = `${v.emoji} Navegando ${v.nome} para: ${destino} • Limite ${v.limite}`;
-  document.getElementById('btnParar').style.display='block';
-  setTimeout(()=>{
-    const url = 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(origem || 'Minha localização') + '&destination=' + encodeURIComponent(destino) + '&travelmode=' + v.modo;
-    window.open(url, '_blank');
-  }, 1200);
-}
-function pararNavegacao(){
-  window.speechSynthesis.cancel();
-  falar('Navegação encerrada, vai de boa');
-  document.getElementById('statusNav').style.display='none';
-  document.getElementById('btnParar').style.display='none';
-}
-function iniciarViagemRapida(){
-  const d = document.getElementById('destinoInput').value.trim();
-  if(!d){ document.getElementById('destinoInput').focus(); falar('Pra onde vamos, meu parceiro? Digita o endereço ali em cima'); return; }
-  iniciarNavegacao();
-}
 let toquesLogo=0, ultimoToqueLogo=0;
 function tocarLogo(){
   const agora=Date.now();
   if(agora-ultimoToqueLogo>1500) toquesLogo=0;
-  ultimoToqueLogo=agora;
-  toquesLogo++;
+  ultimoToqueLogo=agora; toquesLogo++;
   if(toquesLogo>=5){
     toquesLogo=0;
     const box=document.getElementById('boxVoz');
     box.classList.toggle('hidden');
-    if(!box.classList.contains('hidden')){ falar('Painel secreto ativado, Dudu'); box.scrollIntoView({behavior:'smooth'}); }
+    if(!box.classList.contains('hidden')){ falar('Painel secreto ativado, Dudu'); }
   }
 }
 let deferredPrompt;
@@ -261,6 +307,7 @@ function instalar(){ if(deferredPrompt){deferredPrompt.prompt();} else {alert('N
 function compartilhar(){ if(navigator.share){navigator.share({title:'Vai de Boa',text:'Baixa o Vai de Boa!',url:location.href});} else {alert('Copia o link: '+location.href);} }
 renderRadios();
 audio.volume = 0.7;
+iniciarMapa();
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(()=>{}); }
 </script>
 </body>
