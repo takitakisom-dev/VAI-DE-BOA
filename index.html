@@ -76,26 +76,17 @@
   .velo.limite b{font-size:32px;color:#111}
   .btn-corrigir{background:#ff9800;color:#fff;border:none;padding:12px;border-radius:12px;font-weight:bold;width:100%;margin-top:10px;cursor:pointer;font-size:14px}
   .mapa-info{background:#111;color:#fff;padding:10px;border-radius:10px;margin-top:10px;text-align:center;font-weight:bold;font-size:14px}
-  /* RÁDIO TRAVADA - 1 SÓ */
-  .radios{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:5px}
-  .radio{background:#e8f5e8;border:3px solid transparent;border-radius:16px;padding:16px 10px;cursor:pointer;text-align:center}
-  .radio span{font-size:32px;display:block;margin-bottom:6px}
-  .radio b{font-size:14px;display:block;line-height:1.2}
-  .radio small{font-size:11px;color:#555}
-  .radio.ativo{background:#1a7fbf;color:#fff;border-color:#111}
-  .radio.ativo small{color:#fff}
-  .radio.tocando{border-color:#00b383;box-shadow:0 0 0 2px #00b383}
-  .player{background:linear-gradient(90deg,#3db6c6,#1a7fbf);border-radius:18px;padding:16px;color:#fff;margin-top:18px}
-  .player h3{margin:0 0 10px;font-size:18px;color:#0b2f3a}
-  .player-info{display:flex;gap:12px;align-items:center}
-  .capa{width:90px;height:70px;background:#222;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:35px;overflow:hidden;flex-shrink:0}
-  .capa img{width:100%;height:100%;object-fit:cover}
-  .controles{display:flex;justify-content:space-around;align-items:center;margin-top:14px}
-  .controles button{background:none;border:none;color:#fff;font-size:24px;cursor:pointer}
-  .controles .play{width:58px;height:58px;background:#00a88f;border-radius:50%;font-size:24px}
-  .volume{display:flex;align-items:center;gap:8px;margin-top:12px}
-  .volume input{flex:1;accent-color:#00a88f}
-  .btn-soradios{background:#fff;color:#111;border:none;padding:12px;border-radius:12px;font-weight:bold;width:100%;margin-top:12px;cursor:pointer;font-size:14px}
+  /* SÓ RÁDIOS - SÓ BOTÕES, SEM PLAYER NOSSO */
+  .soradios-box{background:linear-gradient(90deg,#3db6c6,#1a7fbf);border-radius:18px;padding:16px;color:#fff;margin-top:18px}
+  .soradios-box h3{margin:0 0 6px;font-size:18px;color:#0b2f3a}
+  .soradios-box p{margin:0 0 14px;font-size:13px;opacity:.95}
+  .radios-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .radio-link{background:#fff;color:#111;border:none;border-radius:14px;padding:16px 8px;cursor:pointer;text-align:center}
+  .radio-link:active{transform:scale(.97)}
+  .radio-link span{font-size:30px;display:block;margin-bottom:6px}
+  .radio-link b{font-size:14px;display:block}
+  .radio-link small{font-size:11px;color:#555}
+  .btn-todas{background:#111;color:#fff;border:none;padding:14px;border-radius:12px;font-weight:bold;width:100%;margin-top:12px;cursor:pointer;font-size:15px}
   .menu{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee;max-width:430px;margin:0 auto;z-index:1000}
   .menu button{background:none;border:none;font-size:12px;font-weight:bold;color:#777;cursor:pointer}
   .menu button.ativo{color:#00a88f}
@@ -158,7 +149,7 @@
       <div class="painel-full">
         <div class="velo-full carro" id="boxVelocidadeFull"><b id="txtVelocidadeFull">0</b><span id="labelVelFull">km/h • CARRO</span></div>
         <div class="info-full"><b id="txtLimiteFull">--</b><small id="labelLimiteFull">Limite oficial • Consulte a placa</small><br><b id="txtDistFull" style="font-size:14px;margin-top:4px">-- km • -- min</b><small>para o destino</small></div>
-        <div class="botoes-full"><button onclick="togglePlay()">🎵</button><button onclick="pararNavegacao()" class="parar">⏹️</button></div>
+        <div class="botoes-full"><button onclick="abrirRadio('antena')">🎵</button><button onclick="pararNavegacao()" class="parar">⏹️</button></div>
       </div>
     </div>
     <div class="velocimetro">
@@ -170,25 +161,21 @@
     <div class="mapa-info" id="mapaInfo">📍 Aguardando GPS...</div>
   </div>
 
-  <!-- RÁDIO TRAVADA EM 1 SÓ -->
-  <h2>📻 Rádio - Aperta 1 e fica nela!</h2>
-  <p style="font-size:13px;color:#555;margin:-5px 0 10px">Aperta uma rádio, ela toca e NÃO pula sozinha. Se falhar, você que escolhe outra.</p>
-  <div class="radios" id="listaRadios"></div>
-
-  <div class="player">
-    <h3>Agora tocando</h3>
-    <div class="player-info">
-      <div class="capa" id="capaRadio">📻</div>
-      <div><b id="nomeTocando">Escolhe uma rádio acima</b><p id="descTocando" style="margin:4px 0 0;font-size:12px;opacity:.9">Aperta 1 e fica nela</p><p id="statusRadio" style="margin:4px 0 0;font-size:12px;font-weight:bold"></p></div>
+  <!-- SÓ RÁDIOS - SÓ BOTÕES, SEM PLAYER NOSSO -->
+  <div class="soradios-box">
+    <h3>📻 Ouvir Rádio - Só Rádios</h3>
+    <p>Aperta uma e abre direto no Só Rádios, já tocando. Sem travar, sem falhar.</p>
+    <div class="radios-grid">
+      <button class="radio-link" onclick="abrirRadio('antena')"><span>📻</span><b>Antena 1</b><small>Flashback • A que funciona!</small></button>
+      <button class="radio-link" onclick="abrirRadio('sertanejo')"><span>🎸</span><b>Sertanejo</b><small>Modão</small></button>
+      <button class="radio-link" onclick="abrirRadio('pagode')"><span>🥁</span><b>Pagode</b><small>Samba</small></button>
+      <button class="radio-link" onclick="abrirRadio('gospel')"><span>✝️</span><b>Gospel</b><small>Louvor</small></button>
+      <button class="radio-link" onclick="abrirRadio('rock')"><span>🎸</span><b>Rock</b><small>Rock Brasil</small></button>
+      <button class="radio-link" onclick="abrirRadio('jazz')"><span>🎷</span><b>Jazz Suave</b><small>Relax</small></button>
+      <button class="radio-link" onclick="abrirRadio('pop')"><span>🎤</span><b>Pop Mix</b><small>Pop</small></button>
+      <button class="radio-link" onclick="abrirRadio('lofi')"><span>🎧</span><b>Lo-Fi</b><small>Pra dirigir tranquilo</small></button>
     </div>
-    <div class="controles">
-      <button onclick="anterior()">⏮️</button>
-      <button class="play" id="btnPlay" onclick="togglePlay()">▶️</button>
-      <button onclick="proxima()">⏭️</button>
-    </div>
-    <div class="volume"><span>🔊</span><input type="range" min="0" max="100" value="70" oninput="mudarVolume(this.value)"><span>🔊</span></div>
-    <small id="txtVolume" style="display:block;text-align:center">Volume 70%</small>
-    <button class="btn-soradios" onclick="abrirSoRadios()">🔗 Abrir no Só Rádios - Ver todas as rádios</button>
+    <button class="btn-todas" onclick="abrirRadio('todas')">🔗 VER TODAS AS RÁDIOS NO SÓ RÁDIOS →</button>
   </div>
 
   <div class="voz hidden" id="boxVoz">
@@ -207,8 +194,6 @@
   <button onclick="alert('Favoritos em breve')"><span>♡</span>Favoritos</button>
   <button onclick="alert('Configurações em breve')"><span>⚙️</span>Configurações</button>
 </div>
-
-<audio id="audio" preload="none" crossorigin="anonymous"></audio>
 
 <script>
 let veiculoAtual = 'carro';
@@ -410,71 +395,23 @@ function pararNavegacao(){ window.speechSynthesis.cancel(); falar('Navegação e
 function iniciarViagemRapida(){ const d = document.getElementById('destinoInput').value.trim(); if(!d){ document.getElementById('destinoInput').focus(); falar('Pra onde vamos, meu parceiro?'); return; } iniciarNavegacao(); }
 function irPara(endereco){ document.getElementById('destinoInput').value = endereco; }
 
-// --- RÁDIO CORRIGIDA: 1 SÓ, NÃO PULA SOZINHA ---
-// Só 8 rádios testadas, que funcionam no celular. Nada de buscar 40 que vem quebrada.
-const radios = [
-  {nome:'Antena 1', icone:'📻', desc:'Flashback • Adulto', url:'https://stream.zeno.fm/0r0xa792kwzuv'},
-  {nome:'Sertanejo', icone:'🎸', desc:'Modão', url:'https://ice1.somafm.com/groovesalad-128-mp3'},
-  {nome:'Pagode / Samba', icone:'🥁', desc:'Samba', url:'https://ice1.somafm.com/sonicuniverse-128-mp3'},
-  {nome:'Gospel', icone:'✝️', desc:'Louvor', url:'https://ice1.somafm.com/thistle-128-mp3'},
-  {nome:'Rock', icone:'🎸', desc:'Rock', url:'https://ice1.somafm.com/deepspaceone-128-mp3'},
-  {nome:'Lo-Fi Relax', icone:'🎧', desc:'Relax pra dirigir', url:'https://streams.ilovemusic.de/ilovechillhop-mp3-128-'},
-  {nome:'Jazz Suave', icone:'🎷', desc:'Jazz', url:'https://ice1.somafm.com/sonicuniverse-128-mp3'},
-  {nome:'Pop Mix', icone:'🎤', desc:'Pop', url:'https://ice1.somafm.com/groovesalad-128-mp3'},
-];
-let indice = -1; // -1 = nenhuma selecionada no começo
-const audio = document.getElementById('audio');
-const lista = document.getElementById('listaRadios');
-function renderRadios(){
-  lista.innerHTML = '';
-  radios.forEach((r,i)=>{
-    const b = document.createElement('button');
-    b.className = 'radio' + (i===indice?' ativo tocando':'');
-    b.innerHTML = `<span>${r.icone}</span><b>${r.nome}</b><small>${r.desc}</small>`;
-    b.onclick = ()=> tocar(i);
-    lista.appendChild(b);
-  });
+// --- SÓ RÁDIOS - SÓ ABRE O SITE, SEM PLAYER NOSSO ---
+const linksSoRadios = {
+  antena: 'https://www.soradios.com.br/search?q=Antena+1',
+  sertanejo: 'https://www.soradios.com.br/search?q=Sertanejo',
+  pagode: 'https://www.soradios.com.br/search?q=Pagode',
+  gospel: 'https://www.soradios.com.br/search?q=Gospel',
+  rock: 'https://www.soradios.com.br/search?q=Rock',
+  jazz: 'https://www.soradios.com.br/search?q=Jazz',
+  pop: 'https://www.soradios.com.br/search?q=Pop',
+  lofi: 'https://www.soradios.com.br/search?q=Lo-Fi',
+  todas: 'https://www.soradios.com.br/'
+};
+function abrirRadio(tipo){
+  const url = linksSoRadios[tipo] || linksSoRadios.todas;
+  falar('Abrindo rádio no Só Rádios, vai de boa!');
+  window.open(url, '_blank');
 }
-function tocar(i){
-  // Se clicar na mesma que já tá tocando, pausa. Se clicar em outra, troca e TRAVA nela.
-  if(i === indice && !audio.paused){ audio.pause(); document.getElementById('btnPlay').innerText='▶️'; document.getElementById('statusRadio').innerText='⏸️ Pausado - Aperta o play pra voltar'; return; }
-  indice = i;
-  const r = radios[i];
-  document.getElementById('nomeTocando').innerText = r.nome;
-  document.getElementById('descTocando').innerText = r.desc + ' • Travada nesta rádio';
-  document.getElementById('capaRadio').innerText = r.icone;
-  document.getElementById('statusRadio').innerText = '⏳ Carregando...';
-  audio.src = r.url;
-  audio.play().then(()=>{
-    document.getElementById('statusRadio').innerText = '▶️ Tocando agora! Travada aqui, não vai pular.';
-    document.getElementById('btnPlay').innerText='⏸️';
-  }).catch(()=>{
-    // CORRIGIDO: NÃO pula pra próxima! Só avisa e fica parado.
-    document.getElementById('statusRadio').innerText = '⚠️ Essa rádio tá fora do ar agora. Aperta outra que você quiser.';
-    document.getElementById('btnPlay').innerText='▶️';
-  });
-  renderRadios();
-}
-// CORRIGIDO: quando der erro, NÃO chama tocar() de novo. Só avisa.
-audio.addEventListener('error', ()=>{
-  if(indice >= 0){
-    document.getElementById('statusRadio').innerText = '⚠️ Essa rádio falhou. Escolhe outra, que eu não vou pular sozinho.';
-    document.getElementById('btnPlay').innerText='▶️';
-  }
-});
-function togglePlay(){
-  if(indice === -1){ tocar(0); return; } // Se nunca escolheu, toca a primeira
-  if(audio.paused){
-    audio.play().then(()=>{ document.getElementById('btnPlay').innerText='⏸️'; document.getElementById('statusRadio').innerText='▶️ Tocando agora! Travada aqui.'; }).catch(()=>{ document.getElementById('statusRadio').innerText='⚠️ Não conseguiu tocar, aperta outra rádio.'; });
-  } else {
-    audio.pause(); document.getElementById('btnPlay').innerText='▶️'; document.getElementById('statusRadio').innerText='⏸️ Pausado';
-  }
-}
-// Botão >> e << agora SÓ muda se VOCÊ apertar. Nunca sozinho.
-function proxima(){ if(indice===-1) tocar(0); else tocar((indice+1)%radios.length); }
-function anterior(){ if(indice===-1) tocar(0); else tocar((indice-1+radios.length)%radios.length); }
-function mudarVolume(v){ audio.volume = v/100; document.getElementById('txtVolume').innerText = 'Volume '+v+'%'; }
-function abrirSoRadios(){ window.open('https://www.soradios.com.br/', '_blank'); }
 let ultimoClique=0;
 function falar(texto){
   const agora=Date.now();
@@ -496,8 +433,6 @@ let deferredPrompt;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
 function instalar(){ if(deferredPrompt){deferredPrompt.prompt();} else {alert('No Chrome, clica nos 3 pontinhos > Adicionar à tela inicial');} }
 function compartilhar(){ if(navigator.share){navigator.share({title:'Vai de Boa',text:'Baixa o Vai de Boa!',url:location.href});} else {alert('Copia o link: '+location.href);} }
-renderRadios();
-audio.volume = 0.7;
 iniciarMapa();
 atualizarLimiteTela();
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(()=>{}); }
