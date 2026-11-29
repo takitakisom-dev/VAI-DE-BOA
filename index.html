@@ -5,144 +5,231 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Vai de Boa</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#00b3a6">
+<meta name="theme-color" content="#1a2333">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
   *{box-sizing:border-box;font-family:Arial,sans-serif}
-  body{margin:0;background:#f4f8f8;padding:0;padding-bottom:90px}
-  .topo{display:flex;justify-content:space-between;align-items:center;padding:20px 18px 10px;max-width:430px;margin:0 auto}
-  .logo{display:flex;align-items:center;gap:8px;cursor:pointer}
-  .logo-ico{font-size:42px}
-  .logo h1{margin:0;font-size:32px;line-height:0.9;color:#0088a3}
-  .logo h1 span{color:#00b383}
-  .modo{background:#00b383;color:#fff;border:none;padding:8px 12px;border-radius:20px;font-weight:bold;font-size:12px;cursor:pointer}
-  .acoes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:12px 18px;max-width:430px;margin:0 auto}
-  .acao{background:#d9f2ef;border:none;border-radius:14px;padding:14px 5px;font-size:11px;font-weight:bold;cursor:pointer;color:#111}
-  .acao span{display:block;font-size:22px;margin-bottom:6px}
-  .secao{max-width:430px;margin:0 auto;padding:10px 18px}
-  .destino{background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 12px rgba(0,0,0,.08);margin-bottom:16px}
-  .destino h2{margin:0 0 12px;font-size:20px}
-  .destino label{font-size:12px;font-weight:bold;color:#555}
-  .destino input{width:100%;padding:14px;border:2px solid #e0e0e0;border-radius:12px;font-size:16px;margin:5px 0 12px;outline:none}
-  .veiculos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 14px}
-  .veiculo{background:#f0f0f0;border:2px solid transparent;border-radius:14px;padding:12px 4px;cursor:pointer;text-align:center}
-  .veiculo span{font-size:28px;display:block}
+  body{margin:0;background:#1a2333;color:#fff;padding:0;padding-bottom:0}
+  /* TOPO ESTILO WAZE */
+  .topo-waze{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#1a2333;position:sticky;top:0;z-index:1000}
+  .logo-waze{display:flex;align-items:center;gap:8px;cursor:pointer}
+  .logo-waze .ico{font-size:32px}
+  .logo-waze h1{margin:0;font-size:24px;line-height:0.9;color:#fff}
+  .logo-waze h1 span{color:#00d084}
+  .btn-menu{background:#2a3446;border:none;color:#fff;width:42px;height:42px;border-radius:10px;font-size:20px;cursor:pointer}
+  .btn-music{background:#2a3446;border:none;color:#fff;width:42px;height:42px;border-radius:10px;font-size:18px;cursor:pointer}
+  /* MENU LATERAL ESTILO WAZE */
+  .menu-lateral{position:fixed;top:0;left:-300px;width:280px;height:100%;background:#1e2738;z-index:2000;transition:left .3s;padding:20px;box-shadow:4px 0 20px rgba(0,0,0,.5)}
+  .menu-lateral.aberto{left:0}
+  .menu-lateral .fechar{position:absolute;top:14px;right:14px;background:none;border:none;color:#fff;font-size:22px;cursor:pointer}
+  .perfil{display:flex;gap:12px;align-items:center;padding-bottom:16px;border-bottom:1px solid #333}
+  .perfil .avatar{width:56px;height:56px;background:#ff6d00;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px}
+  .perfil b{font-size:18px;display:block}
+  .perfil a{color:#00bfff;font-size:12px;text-decoration:none}
+  .menu-lateral button.item{display:flex;gap:12px;align-items:center;width:100%;background:none;border:none;color:#fff;padding:14px 4px;text-align:left;font-size:15px;cursor:pointer;border-bottom:1px solid #2a3446}
+  .menu-lateral button.item span{font-size:20px}
+  .overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);z-index:1999;display:none}
+  .overlay.mostrar{display:block}
+  /* MAPA ESCURO ESTILO WAZE */
+  .mapa-wrap{position:relative;height:52vh;min-height:340px;background:#1a2333}
+  #mapa{width:100%;height:100%;z-index:1;background:#1a2333}
+  .btn-full{position:absolute;top:10px;right:10px;z-index:500;background:#2a3446;color:#fff;border:none;width:44px;height:44px;border-radius:10px;font-size:20px;cursor:pointer}
+  .mapa-wrap.fullscreen{position:fixed !important;top:0;left:0;right:0;bottom:0;z-index:9999;height:100vh !important}
+  .btn-sair-full{position:absolute;top:12px;left:12px;z-index:501;background:#111;color:#fff;border:none;padding:12px 16px;border-radius:20px;font-weight:bold;display:none;cursor:pointer}
+  .mapa-wrap.fullscreen .btn-sair-full{display:block}
+  /* VELOCIMETRO ESTILO WAZE - REDONDO */
+  .velo-waze{position:absolute;left:12px;bottom:12px;z-index:502;display:flex;align-items:center;gap:8px}
+  .velo-circulo{width:72px;height:72px;background:#111;border:4px solid #fff;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.6)}
+  .velo-circulo b{font-size:24px;line-height:1}
+  .velo-circulo small{font-size:10px}
+  .velo-circulo.alerta{background:#e53935;animation:piscar .7s infinite}
+  @keyframes piscar{50%{opacity:.7}}
+  .limite-circulo{width:44px;height:44px;background:#fff;color:#111;border:4px solid #e53935;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+  .alerta-radar{position:absolute;top:12px;left:12px;right:60px;z-index:503;background:#e53935;color:#fff;border-radius:12px;padding:12px;text-align:center;font-weight:bold;font-size:14px;display:none;animation:piscar .7s infinite}
+  .alerta-radar.mostrar{display:block !important}
+  .topo-full{display:none;position:absolute;top:60px;left:12px;right:12px;z-index:502;background:#fff;color:#111;border-radius:12px;padding:10px;text-align:center;font-weight:bold;font-size:13px}
+  .mapa-wrap.fullscreen .topo-full{display:block}
+  .painel-full{display:none;position:absolute;left:12px;right:12px;bottom:14px;z-index:502;gap:10px}
+  .mapa-wrap.fullscreen .painel-full{display:flex}
+  .painel-full .info-full{flex:1;background:#fff;color:#111;border-radius:14px;padding:10px;text-align:center}
+  .painel-full .botoes-full{display:flex;flex-direction:column;gap:8px}
+  .painel-full .botoes-full button{background:#00b383;color:#fff;border:none;width:52px;height:52px;border-radius:50%;font-size:22px;cursor:pointer}
+  .painel-full .botoes-full button.parar{background:#e53935}
+  /* PAINEL INFERIOR ESTILO WAZE */
+  .painel-baixo{background:#1e2738;border-radius:22px 22px 0 0;padding:16px 16px 90px;margin-top:-18px;position:relative;z-index:600}
+  .busca-waze{display:flex;gap:10px;align-items:center;background:#2a3446;border-radius:14px;padding:12px 14px;margin-bottom:14px}
+  .busca-waze input{flex:1;background:none;border:none;color:#fff;font-size:16px;outline:none}
+  .busca-waze input::placeholder{color:#aaa}
+  .busca-waze button{background:none;border:none;font-size:18px;cursor:pointer;color:#fff}
+  .atalhos{display:flex;gap:8px;margin-bottom:14px}
+  .atalhos button{flex:1;background:#2a3446;border:none;color:#fff;padding:12px;border-radius:12px;font-weight:bold;cursor:pointer;font-size:13px}
+  .atalhos button.plus{color:#00d084}
+  .recentes h4{margin:0 0 10px;font-size:13px;color:#aaa}
+  .recente{display:flex;gap:12px;align-items:center;background:none;border:none;color:#fff;width:100%;text-align:left;padding:10px 0;border-bottom:1px solid #2a3446;cursor:pointer}
+  .recente span{font-size:20px}
+  .recente b{font-size:14px;display:block}
+  .recente small{font-size:12px;color:#aaa}
+  /* VEICULOS */
+  .secao{max-width:430px;margin:0 auto;padding:0}
+  .card{background:#fff;color:#111;border-radius:18px;padding:16px;margin:14px;box-shadow:0 2px 12px rgba(0,0,0,.2)}
+  .card h2{margin:0 0 12px;font-size:18px}
+  .card label{font-size:12px;font-weight:bold;color:#555}
+  .card input{width:100%;padding:13px;border:2px solid #e0e0e0;border-radius:12px;font-size:15px;margin:5px 0 10px;outline:none}
+  .veiculos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 12px}
+  .veiculo{background:#f0f0f0;border:2px solid transparent;border-radius:14px;padding:10px 4px;cursor:pointer;text-align:center}
+  .veiculo span{font-size:26px;display:block}
   .veiculo b{font-size:11px;display:block;margin-top:4px}
   .veiculo small{font-size:10px;color:#777}
   .veiculo.ativo{background:#e8f5e8;border-color:#00b383}
-  .info-veiculo{background:#e8f5e8;padding:10px;border-radius:10px;font-size:13px;font-weight:bold;text-align:center;margin-bottom:12px}
-  .aviso-legal{background:#fff3cd;border:1px solid #ffca28;border-radius:10px;padding:10px;font-size:11px;line-height:1.4;color:#5d4037;margin:10px 0;text-align:center}
-  .btn-navegar{width:100%;background:#111;color:#fff;border:none;padding:18px;border-radius:14px;font-size:18px;font-weight:bold;cursor:pointer}
-  .btn-parar{width:100%;background:#e53935;color:#fff;border:none;padding:14px;border-radius:14px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:10px;display:none}
-  .status{background:#e8f5e8;padding:12px;border-radius:12px;margin-top:12px;font-size:14px;font-weight:bold;text-align:center;display:none}
-  .favoritos{display:flex;gap:8px;overflow-x:auto;margin-top:12px;padding-bottom:4px}
-  .favoritos button{background:#f0f0f0;border:none;padding:10px 14px;border-radius:20px;font-size:13px;font-weight:bold;white-space:nowrap;cursor:pointer}
-  .mapa-wrap{position:relative;margin-top:14px}
-  #mapa{width:100%;height:320px;border-radius:16px;border:2px solid #00b383;z-index:1}
-  .btn-full{position:absolute;top:10px;right:10px;z-index:500;background:#fff;border:none;width:44px;height:44px;border-radius:10px;font-size:20px;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer}
-  .mapa-wrap.fullscreen{position:fixed !important;top:0;left:0;right:0;bottom:0;z-index:9999;margin:0;background:#fff}
-  .mapa-wrap.fullscreen #mapa{height:100vh;border-radius:0;border:none}
-  .btn-sair-full{position:absolute;top:12px;left:12px;z-index:501;background:#111;color:#fff;border:none;padding:12px 16px;border-radius:20px;font-weight:bold;display:none;cursor:pointer}
-  .mapa-wrap.fullscreen .btn-sair-full{display:block}
-  .painel-full{display:none;position:absolute;left:12px;right:12px;bottom:18px;z-index:502;gap:10px}
-  .mapa-wrap.fullscreen .painel-full{display:flex}
-  .painel-full .velo-full{flex:1;border-radius:18px;padding:14px 10px;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.4);color:#fff}
-  .painel-full .velo-full b{font-size:44px;line-height:1;display:block}
-  .painel-full .velo-full span{font-size:11px;opacity:.9}
-  .painel-full .velo-full.alerta{background:#e53935 !important;animation:piscar .7s infinite}
-  @keyframes piscar{50%{opacity:.7}}
-  .painel-full .info-full{flex:1;background:#fff;border-radius:18px;padding:12px;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.4)}
-  .painel-full .info-full b{font-size:18px;display:block}
-  .painel-full .info-full small{font-size:11px;color:#555}
-  .painel-full .botoes-full{display:flex;flex-direction:column;gap:8px}
-  .painel-full .botoes-full button{background:#00b383;color:#fff;border:none;width:52px;height:52px;border-radius:50%;font-size:22px;box-shadow:0 4px 12px rgba(0,0,0,.4);cursor:pointer}
-  .painel-full .botoes-full button.parar{background:#e53935}
-  .topo-full{display:none;position:absolute;top:60px;left:12px;right:12px;z-index:502;background:#fff;border-radius:14px;padding:12px;text-align:center;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,.3);font-size:14px}
-  .mapa-wrap.fullscreen .topo-full{display:block}
-  .alerta-radar{position:absolute;top:110px;left:12px;right:12px;z-index:503;background:#e53935;color:#fff;border-radius:14px;padding:14px;text-align:center;font-weight:bold;font-size:16px;box-shadow:0 4px 16px rgba(0,0,0,.5);display:none;animation:piscar .7s infinite}
-  .mapa-wrap.fullscreen .alerta-radar{display:block}
-  .alerta-radar.mostrar{display:block !important}
+  .info-veiculo{background:#e8f5e8;padding:10px;border-radius:10px;font-size:13px;font-weight:bold;text-align:center;margin-bottom:10px}
+  .aviso-legal{background:#fff3cd;border:1px solid #ffca28;border-radius:10px;padding:10px;font-size:11px;color:#5d4037;margin:10px 0;text-align:center}
+  .btn-navegar{width:100%;background:#111;color:#fff;border:none;padding:16px;border-radius:14px;font-size:17px;font-weight:bold;cursor:pointer}
+  .btn-parar{width:100%;background:#e53935;color:#fff;border:none;padding:13px;border-radius:14px;font-size:15px;font-weight:bold;cursor:pointer;margin-top:10px;display:none}
+  .status{background:#e8f5e8;padding:12px;border-radius:12px;margin-top:10px;font-size:14px;font-weight:bold;text-align:center;display:none;color:#111}
+  .favoritos{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:4px}
+  .favoritos button{background:#f0f0f0;border:none;padding:9px 12px;border-radius:20px;font-size:12px;font-weight:bold;white-space:nowrap;cursor:pointer}
   .velocimetro{display:flex;gap:10px;margin-top:12px}
-  .velo{flex:1;color:#fff;border-radius:16px;padding:14px;text-align:center}
-  .velo b{font-size:38px;line-height:1;display:block}
-  .velo span{font-size:12px;opacity:.9}
-  .velo.alerta{background:#e53935 !important;animation:piscar 0.7s infinite}
+  .velo{flex:1;color:#fff;border-radius:16px;padding:12px;text-align:center}
+  .velo b{font-size:32px;line-height:1;display:block}
+  .velo span{font-size:11px;opacity:.9}
+  .velo.alerta{background:#e53935 !important;animation:piscar .7s infinite}
   .velo.carro{background:#111}
   .velo.moto{background:#ff6d00}
   .velo.bike{background:#2e7d32}
   .velo.patinete{background:#6a1b9a}
   .velo.limite{background:#fff !important;color:#111;border:2px solid #111}
-  .velo.limite b{font-size:32px;color:#111}
-  .btn-corrigir{background:#ff9800;color:#fff;border:none;padding:12px;border-radius:12px;font-weight:bold;width:100%;margin-top:10px;cursor:pointer;font-size:14px}
-  .mapa-info{background:#111;color:#fff;padding:10px;border-radius:10px;margin-top:10px;text-align:center;font-weight:bold;font-size:14px}
-  /* RÁDIO - ANTENA 1 + TODAS DO BRASIL */
-  .player-antena{background:linear-gradient(90deg,#3db6c6,#1a7fbf);border-radius:18px;padding:18px;color:#fff;margin-top:18px;text-align:center}
+  .velo.limite b{font-size:28px;color:#111}
+  .btn-corrigir{background:#ff9800;color:#fff;border:none;padding:12px;border-radius:12px;font-weight:bold;width:100%;margin-top:10px;cursor:pointer}
+  .mapa-info{background:#111;color:#fff;padding:10px;border-radius:10px;margin-top:10px;text-align:center;font-weight:bold;font-size:13px}
+  .box-gasto{background:#fff3cd;border:2px solid #ffca28;border-radius:16px;padding:14px;margin-top:14px;color:#111}
+  .box-gasto h3{margin:0 0 10px;font-size:16px}
+  .box-gasto label{font-size:12px;font-weight:bold;color:#555}
+  .box-gasto input{width:100%;padding:12px;border:2px solid #e0e0e0;border-radius:12px;margin:5px 0 10px;outline:none}
+  .btn-calcular{width:100%;background:#111;color:#fff;border:none;padding:13px;border-radius:12px;font-weight:bold;cursor:pointer}
+  .resultado-gasto{background:#fff;padding:12px;border-radius:10px;margin-top:10px;font-size:14px;font-weight:bold;text-align:center;display:none;color:#111}
+  /* RÁDIO */
+  .player-antena{background:linear-gradient(90deg,#3db6c6,#1a7fbf);border-radius:18px;padding:18px;color:#fff;margin:14px;text-align:center}
   .player-antena h3{margin:0 0 6px;font-size:20px;color:#0b2f3a}
-  .player-antena p{margin:0 0 14px;font-size:13px;opacity:.95}
-  .capa-antena{width:100px;height:100px;background:#fff;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:48px;overflow:hidden}
+  .capa-antena{width:90px;height:90px;background:#fff;border-radius:50%;margin:10px auto;display:flex;align-items:center;justify-content:center;font-size:42px;overflow:hidden;color:#111}
   .capa-antena img{width:100%;height:100%;object-fit:cover}
-  .btn-play-grande{background:#00a88f;color:#fff;border:none;width:72px;height:72px;border-radius:50%;font-size:32px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3)}
-  .btn-play-grande:active{transform:scale(.95)}
-  .volume-antena{display:flex;align-items:center;gap:8px;margin-top:14px}
+  .btn-play-grande{background:#00a88f;color:#fff;border:none;width:68px;height:68px;border-radius:50%;font-size:30px;cursor:pointer}
+  .volume-antena{display:flex;align-items:center;gap:8px;margin-top:12px}
   .volume-antena input{flex:1;accent-color:#00a88f}
-  .busca-radio{display:flex;gap:8px;margin:16px 0 12px}
-  .busca-radio input{flex:1;padding:12px;border:2px solid #e0e0e0;border-radius:12px;font-size:15px;outline:none}
-  .busca-radio button{background:#111;color:#fff;border:none;padding:12px 16px;border-radius:12px;font-weight:bold;cursor:pointer}
-  .cats-radio{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px}
-  .cats-radio button{background:#f0f0f0;border:none;padding:9px 14px;border-radius:20px;font-size:13px;font-weight:bold;white-space:nowrap;cursor:pointer}
-  .cats-radio button.ativo{background:#111;color:#fff}
-  .lista-radios{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .radio-item{background:#fff;border:2px solid #e0e0e0;border-radius:14px;padding:12px 8px;cursor:pointer;text-align:center}
-  .radio-item.ativo{background:#e8f5e8;border-color:#00b383;box-shadow:0 0 0 2px #00b383}
+  .busca-radio{display:flex;gap:8px;margin:0 14px 10px}
+  .busca-radio input{flex:1;padding:12px;border:2px solid #e0e0e0;border-radius:12px;font-size:15px;outline:none;color:#111}
+  .busca-radio button{background:#111;color:#fff;border:none;padding:12px 14px;border-radius:12px;font-weight:bold;cursor:pointer}
+  .cats-radio{display:flex;gap:8px;overflow-x:auto;padding:0 14px 8px;margin-bottom:8px}
+  .cats-radio button{background:#2a3446;color:#fff;border:none;padding:9px 14px;border-radius:20px;font-size:13px;font-weight:bold;white-space:nowrap;cursor:pointer}
+  .cats-radio button.ativo{background:#fff;color:#111}
+  .lista-radios{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px}
+  .radio-item{background:#fff;color:#111;border:2px solid #e0e0e0;border-radius:14px;padding:12px 8px;cursor:pointer;text-align:center}
+  .radio-item.ativo{background:#e8f5e8;border-color:#00b383}
   .radio-item img{width:52px;height:52px;border-radius:50%;object-fit:cover;background:#f0f0f0;margin-bottom:6px}
   .radio-item span{font-size:28px;display:block}
-  .radio-item b{font-size:12px;display:block;line-height:1.2;word-break:break-word}
+  .radio-item b{font-size:12px;display:block;line-height:1.2}
   .radio-item small{font-size:10px;color:#777}
-  .menu{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee;max-width:430px;margin:0 auto;z-index:1000}
-  .menu button{background:none;border:none;font-size:12px;font-weight:bold;color:#777;cursor:pointer}
-  .menu button.ativo{color:#00a88f}
+  .menu{position:fixed;bottom:0;left:0;right:0;background:#1e2738;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #333;max-width:430px;margin:0 auto;z-index:1000}
+  .menu button{background:none;border:none;font-size:12px;font-weight:bold;color:#888;cursor:pointer}
+  .menu button.ativo{color:#00d084}
   .menu span{display:block;font-size:22px}
-  .voz{background:#fff;border-radius:18px;padding:15px;margin-top:18px;border:2px dashed #ff9800}
+  .voz{background:#fff;color:#111;border-radius:18px;padding:15px;margin:14px;border:2px dashed #ff9800}
   .voz-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
   .voz-grid button{background:#00b33c;color:#fff;border:none;padding:13px;border-radius:12px;font-weight:bold;cursor:pointer}
   .hidden{display:none !important}
-  .icone-veiculo{font-size:38px;text-align:center;line-height:1;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5));background:#fff;border:3px solid #00b383;border-radius:50%;width:52px;height:52px;display:flex;align-items:center;justify-content:center}
-  .icone-radar{font-size:28px;background:#e53935;border:3px solid #fff;border-radius:50%;width:42px;height:42px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+  .icone-veiculo{font-size:34px;background:#fff;border:3px solid #00d084;border-radius:50%;width:48px;height:48px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.6)}
+  .icone-radar{font-size:26px;background:#e53935;border:3px solid #fff;border-radius:50%;width:42px;height:42px;display:flex;align-items:center;justify-content:center}
+  .btn-acoes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px 14px;background:#1a2333}
+  .btn-acoes button{background:#2a3446;color:#fff;border:none;border-radius:12px;padding:10px 4px;font-size:11px;font-weight:bold;cursor:pointer}
+  .btn-acoes span{display:block;font-size:20px;margin-bottom:4px}
 </style>
 </head>
 <body>
 
-<div class="topo">
-  <div class="logo" onclick="tocarLogo()"><div class="logo-ico">🛣️</div><h1>Vai de<br><span>Boa</span></h1></div>
-  <button class="modo" onclick="iniciarViagemRapida()">🎡 Modo<br>Direção</button>
+<!-- MENU LATERAL ESTILO WAZE -->
+<div class="overlay" id="overlayMenu" onclick="fecharMenu()"></div>
+<div class="menu-lateral" id="menuLateral">
+  <button class="fechar" onclick="fecharMenu()">✕</button>
+  <div class="perfil"><div class="avatar">⚔️</div><div><b>Taki</b><a href="#" onclick="alert('Seu perfil, Taki!')">Ver perfil</a></div></div>
+  <button class="item" onclick="fecharMenu();document.getElementById('destinoInput').focus()"><span>🧭</span> Planejar percurso</button>
+  <button class="item" onclick="alert('Caixa de entrada em breve')"><span>✉️</span> Caixa de entrada •</button>
+  <button class="item" onclick="alert('Configurações em breve')"><span>⚙️</span> Configurações</button>
+  <button class="item" onclick="alert('Escolha seu copiloto: Taki!')"><span>✨</span> Escolha seu copiloto •</button>
+  <button class="item" onclick="alert('Ajuda em breve')"><span>❓</span> Ajuda e comentários</button>
+  <button class="item" onclick="alert('Desligado, vai de boa!')"><span>⏻</span> Desligar</button>
 </div>
 
-<div class="acoes">
-  <button class="acao" onclick="instalar()"><span>⬇️</span>Instalar App</button>
-  <button class="acao" onclick="compartilhar()"><span>🔗</span>Compartilhar</button>
-  <button class="acao" onclick="alert('Backup salvo! Vai de Boa')"><span>📤</span>Backup Exportar</button>
-  <button class="acao" onclick="alert('Escolha um arquivo para importar')"><span>☁️</span>Importar</button>
+<div class="topo-waze">
+  <button class="btn-menu" onclick="abrirMenu()">☰</button>
+  <div class="logo-waze" onclick="tocarLogo()"><div class="ico">🛣️</div><h1>Vai de<br><span>Boa</span></h1></div>
+  <button class="btn-music" onclick="togglePlay()">🎵</button>
 </div>
 
+<div class="btn-acoes">
+  <button onclick="instalar()"><span>⬇️</span>Instalar</button>
+  <button onclick="compartilhar()"><span>🔗</span>Compartilhar</button>
+  <button onclick="alert('Backup salvo!')"><span>📤</span>Backup</button>
+  <button onclick="iniciarViagemRapida()"><span>🎡</span>Modo Direção</button>
+</div>
+
+<!-- MAPA ESCURO ESTILO WAZE -->
 <div class="secao">
-  <div class="destino">
+  <div class="mapa-wrap" id="mapaWrap">
+    <div id="mapa"></div>
+    <button class="btn-full" onclick="toggleFullMapa()">⛶</button>
+    <button class="btn-sair-full" onclick="toggleFullMapa()">✕ Sair da tela cheia</button>
+    <div class="topo-full" id="topoFull">📍 Vai de Boa - Aguardando destino</div>
+    <div class="alerta-radar" id="alertaRadarFull">📸 RADAR A FRENTE - DIMINUI, VAI DE BOA!</div>
+    <!-- VELOCÍMETRO ESTILO WAZE -->
+    <div class="velo-waze">
+      <div class="velo-circulo" id="boxVelocidadeFull"><b id="txtVelocidadeFull">0</b><small>km/h</small></div>
+      <div class="limite-circulo" id="txtLimiteFull">--</div>
+    </div>
+    <div class="painel-full">
+      <div class="info-full"><b id="txtDistFull">-- km • -- min</b><br><small id="labelLimiteFull">Limite oficial • Consulte a placa</small></div>
+      <div class="botoes-full"><button onclick="togglePlay()">🎵</button><button onclick="pararNavegacao()" class="parar">⏹️</button></div>
+    </div>
+  </div>
+
+  <!-- PAINEL INFERIOR ESTILO WAZE - PARA ONDE? -->
+  <div class="painel-baixo">
+    <div class="busca-waze">
+      <span>🔍</span>
+      <input id="destinoInput" placeholder="Para onde?" onkeydown="if(event.key==='Enter') iniciarNavegacao()">
+      <button onclick="falar('Fala pra onde vamos')">🎤</button>
+    </div>
+    <div class="atalhos">
+      <button onclick="irPara('Casa, Caraguatatuba');iniciarNavegacao()">🏠 Casa</button>
+      <button onclick="irPara('Trabalho, Caraguatatuba');iniciarNavegacao()">💼 Trabalho</button>
+      <button class="plus" onclick="novoFavorito()">+ Novo</button>
+    </div>
+    <div class="recentes">
+      <h4>Recentes</h4>
+      <button class="recente" onclick="irPara('Martim de Sá, Caraguatatuba');iniciarNavegacao()"><span>🕐</span><div><b>Martim de Sá</b><small>Caraguatatuba</small></div></button>
+      <button class="recente" onclick="irPara('Centro, Caraguatatuba');iniciarNavegacao()"><span>🕐</span><div><b>Centro</b><small>Caraguatatuba</small></div></button>
+      <button class="recente" onclick="irPara('Rodoviária Caraguatatuba');iniciarNavegacao()"><span>🕐</span><div><b>Rodoviária</b><small>Caraguatatuba</small></div></button>
+      <button class="recente" onclick="irPara('Hospital Regional Caraguatatuba');iniciarNavegacao()"><span>🕐</span><div><b>Hospital Regional</b><small>Caraguatatuba</small></div></button>
+      <button class="recente" onclick="irPara('EE Mário Trombini, Caraguatatuba');iniciarNavegacao()"><span>🕐</span><div><b>EE Mário Trombini</b><small>Caraguatatuba</small></div></button>
+    </div>
+  </div>
+
+  <div class="card">
     <h2>📍 Para onde vamos?</h2>
     <label>COMO VOCÊ VAI?</label>
     <div class="veiculos">
       <button class="veiculo ativo" id="v-carro" onclick="escolherVeiculo('carro')"><span>🚗</span><b>Carro</b><small>0-200</small></button>
       <button class="veiculo" id="v-moto" onclick="escolherVeiculo('moto')"><span>🏍️</span><b>Moto</b><small>0-180</small></button>
-      <button class="veiculo" id="v-bike" onclick="escolherVeiculo('bike')"><span>🚲</span><b>Bike Elétrica</b><small>Max 25</small></button>
+      <button class="veiculo" id="v-bike" onclick="escolherVeiculo('bike')"><span>🚲</span><b>Bike</b><small>Max 25</small></button>
       <button class="veiculo" id="v-patinete" onclick="escolherVeiculo('patinete')"><span>🛴</span><b>Patinete</b><small>Max 20</small></button>
     </div>
     <div class="info-veiculo" id="infoVeiculo">🚗 Carro - Velocímetro modo Carro</div>
     <div class="aviso-legal">⚠️ Limite e radar são referência. <b>Sempre respeite a placa da via.</b></div>
-    <div id="txtRuaAtual" style="background:#e3f2fd;padding:10px;border-radius:10px;font-size:13px;font-weight:bold;text-align:center;margin-bottom:12px">📍 Rua atual: detectando...</div>
-    <div id="txtRadarProximo" style="background:#ffebee;padding:10px;border-radius:10px;font-size:13px;font-weight:bold;text-align:center;margin-bottom:12px;display:none">📸 Radar próximo!</div>
+    <div id="txtRuaAtual" style="background:#e3f2fd;padding:10px;border-radius:10px;font-size:13px;font-weight:bold;text-align:center;margin-bottom:10px">📍 Rua atual: detectando...</div>
+    <div id="txtRadarProximo" style="background:#ffebee;padding:10px;border-radius:10px;font-size:13px;font-weight:bold;text-align:center;margin-bottom:10px;display:none">📸 Radar próximo!</div>
     <label>SAINDO DE:</label>
     <input id="origem" placeholder="Deixa vazio pra usar seu GPS">
     <label>INDO PARA:</label>
-    <input id="destinoInput" placeholder="Ex: Martim de Sá, Caraguatatuba">
+    <input id="destinoInput2" placeholder="Ex: Martim de Sá, Caraguatatuba" oninput="document.getElementById('destinoInput').value=this.value">
     <div class="favoritos">
       <button onclick="irPara('Martim de Sá, Caraguatatuba')">🏖️ Martim de Sá</button>
       <button onclick="irPara('Centro, Caraguatatuba')">🏪 Centro</button>
@@ -152,18 +239,6 @@
     <button class="btn-navegar" onclick="iniciarNavegacao()">▶ INICIAR NAVEGAÇÃO NO MAPA</button>
     <button class="btn-parar" id="btnParar" onclick="pararNavegacao()">⏹️ PARAR NAVEGAÇÃO</button>
     <div class="status" id="statusNav"></div>
-    <div class="mapa-wrap" id="mapaWrap">
-      <div id="mapa"></div>
-      <button class="btn-full" onclick="toggleFullMapa()">⛶</button>
-      <button class="btn-sair-full" onclick="toggleFullMapa()">✕ Sair da tela cheia</button>
-      <div class="topo-full" id="topoFull">📍 Vai de Boa - Aguardando destino</div>
-      <div class="alerta-radar" id="alertaRadarFull">📸 RADAR A FRENTE - DIMINUI, VAI DE BOA!</div>
-      <div class="painel-full">
-        <div class="velo-full carro" id="boxVelocidadeFull"><b id="txtVelocidadeFull">0</b><span id="labelVelFull">km/h • CARRO</span></div>
-        <div class="info-full"><b id="txtLimiteFull">--</b><small id="labelLimiteFull">Limite oficial • Consulte a placa</small><br><b id="txtDistFull" style="font-size:14px;margin-top:4px">-- km • -- min</b><small>para o destino</small></div>
-        <div class="botoes-full"><button onclick="togglePlay()">🎵</button><button onclick="pararNavegacao()" class="parar">⏹️</button></div>
-      </div>
-    </div>
     <div class="velocimetro">
       <div class="velo carro" id="boxVelocidade"><b id="txtVelocidade">0</b><span id="labelVel">km/h • CARRO</span><br><small id="barraVel" style="font-size:11px;opacity:.8">0% do máximo</small></div>
       <div class="velo limite" id="boxLimite"><b id="txtLimite">--</b><span id="labelLimite">km/h • LIMITE OFICIAL<br>Consulte a placa</span></div>
@@ -171,11 +246,29 @@
     <button class="btn-corrigir" onclick="corrigirLimite()">✏️ CORRIGIR LIMITE DESTA RUA</button>
     <div id="txtLimiteSalvo" style="font-size:12px;text-align:center;margin-top:6px;color:#2e7d32;font-weight:bold"></div>
     <div class="mapa-info" id="mapaInfo">📍 Aguardando GPS...</div>
+    <div class="box-gasto">
+      <h3>⛽💡 Vai gastar quanto?</h3>
+      <div id="boxCombustivel">
+        <label>QUANTO TÁ O COMBUSTÍVEL? (R$ por litro)</label>
+        <input id="precoComb" type="number" value="6.20" step="0.01">
+        <label>SEU CARRO / MOTO FAZ QUANTOS KM POR LITRO?</label>
+        <input id="consumoComb" type="number" value="12">
+        <label>QUANTO TEM NO TANQUE AGORA? (litros)</label>
+        <input id="tanqueAtual" type="number" value="20">
+      </div>
+      <div id="boxBateria" style="display:none">
+        <label>QUANTA BATERIA TEM AGORA? (%)</label>
+        <input id="bateriaAtual" type="number" value="80">
+        <label>SUA BIKE / PATINETE ANDA QUANTOS KM COM 100%?</label>
+        <input id="autonomiaTotal" type="number" value="40">
+      </div>
+      <button class="btn-calcular" onclick="calcularGasto()">🧮 CALCULAR QUANTO VOU GASTAR</button>
+      <div id="resultadoGasto" class="resultado-gasto"></div>
+    </div>
   </div>
 
-  <!-- ANTENA 1 NO TOPO + TODAS AS RÁDIOS DO BRASIL -->
   <div class="player-antena">
-    <h3>📻 Rádio Antena 1 - A que funciona!</h3>
+    <h3>📻 Rádio Antena 1</h3>
     <p>Flashback • Aperta o play e vai de boa!</p>
     <div class="capa-antena" id="capaRadio">📻</div>
     <div><b id="nomeTocando" style="font-size:18px">Antena 1</b><p id="descTocando" style="margin:4px 0 0;font-size:12px">Flashback • Brasil</p><p id="statusRadio" style="margin:6px 0 0;font-size:13px;font-weight:bold">Aperta o play pra tocar</p></div>
@@ -184,10 +277,10 @@
     <small id="txtVolume" style="display:block;text-align:center">Volume 70%</small>
   </div>
 
-  <h2 style="margin-top:20px">📻 Todas as Rádios do Brasil</h2>
-  <p style="font-size:13px;color:#555;margin:-5px 0 10px">Mesmo banco do Só Rádios. Aperta uma e toca aqui dentro, sem sair do app. Se uma falhar, ela avisa e fica parada, sem pular sozinha.</p>
+  <h2 style="padding:0 14px;color:#fff">📻 Todas as Rádios do Brasil</h2>
+  <p style="font-size:13px;color:#aaa;padding:0 14px;margin:-5px 0 10px">Mesmo banco do Só Rádios. Aperta e toca aqui dentro.</p>
   <div class="busca-radio">
-    <input id="buscaRadioInput" placeholder="Busca: Jovem Pan, Mix, Nativa, Band..." onkeydown="if(event.key==='Enter') buscarRadio()">
+    <input id="buscaRadioInput" placeholder="Busca: Jovem Pan, Mix, Nativa..." onkeydown="if(event.key==='Enter') buscarRadio()">
     <button onclick="buscarRadio()">🔍 Buscar</button>
   </div>
   <div class="cats-radio" id="catsRadio">
@@ -198,8 +291,8 @@
     <button onclick="carregarCategoria('rock', this)">🎸 Rock</button>
     <button onclick="carregarCategoria('pop', this)">🎤 Pop</button>
   </div>
-  <div class="lista-radios" id="listaRadios"><p style="padding:10px;grid-column:1/-1">⏳ Carregando rádios do Brasil...</p></div>
-  <p id="txtTotalRadios" style="font-size:12px;color:#777;text-align:center;margin-top:10px"></p>
+  <div class="lista-radios" id="listaRadios"><p style="padding:10px;grid-column:1/-1;color:#fff">⏳ Carregando rádios...</p></div>
+  <p id="txtTotalRadios" style="font-size:12px;color:#888;text-align:center;margin-top:10px;padding:0 14px"></p>
 
   <div class="voz hidden" id="boxVoz">
     <h3>🔧 Painel Secreto do Dudu</h3>
@@ -227,6 +320,7 @@ let nomeRuaAtual = '';
 let ultimaConsultaRua = 0;
 let limitesCorrigidos = JSON.parse(localStorage.getItem('vaiDeBoaLimites') || '{}');
 let radarAvisado = {};
+let ultimaDistanciaKm = 0;
 const veiculosInfo = {
   carro: {nome:'Carro', emoji:'🚗', frase:'de carro, vai de boa meu parceiro', perfil:'driving', cor:'carro', max:200, label:'CARRO', aviso:120},
   moto: {nome:'Moto', emoji:'🏍️', frase:'de moto, cuidado nas curvas, vai de boa', perfil:'driving', cor:'moto', max:180, label:'MOTO', aviso:110},
@@ -242,17 +336,23 @@ const radares = [
   {nome:'Radar Massaguaçu - SP-55', lat:-23.6000, lon:-45.3900, limite:80},
   {nome:'Radar Porto Novo', lat:-23.6300, lon:-45.4050, limite:50},
 ];
+function abrirMenu(){ document.getElementById('menuLateral').classList.add('aberto'); document.getElementById('overlayMenu').classList.add('mostrar'); }
+function fecharMenu(){ document.getElementById('menuLateral').classList.remove('aberto'); document.getElementById('overlayMenu').classList.remove('mostrar'); }
+function novoFavorito(){ const nome = prompt('Nome do lugar novo, ex: Casa da Mãe'); if(!nome) return; const end = prompt('Endereço desse lugar?'); if(end){ alert('Salvo! '+nome+' - '+end); } }
 function escolherVeiculo(tipo){
   veiculoAtual = tipo;
   document.querySelectorAll('.veiculo').forEach(b=>b.classList.remove('ativo'));
   document.getElementById('v-'+tipo).classList.add('ativo');
   const v = veiculosInfo[tipo];
   document.getElementById('boxVelocidade').className = 'velo ' + v.cor;
-  document.getElementById('boxVelocidadeFull').className = 'velo-full ' + v.cor;
   document.getElementById('labelVel').innerText = 'km/h • ' + v.label;
-  document.getElementById('labelVelFull').innerText = 'km/h • ' + v.label;
   document.getElementById('infoVeiculo').innerText = `${v.emoji} ${v.nome} - Velocímetro modo ${v.nome} • Escala 0-${v.max}`;
-  atualizarIconeVeiculo(); atualizarLimiteTela(); falar(`Você escolheu ir ${v.frase}. Velocímetro ajustado para ${v.nome}`);
+  atualizarIconeVeiculo(); atualizarLimiteTela(); atualizarBoxCombustivel(); falar(`Você escolheu ir ${v.frase}. Velocímetro ajustado para ${v.nome}`);
+}
+function atualizarBoxCombustivel(){
+  const ehEletrico = (veiculoAtual === 'bike' || veiculoAtual === 'patinete');
+  document.getElementById('boxCombustivel').style.display = ehEletrico ? 'none' : 'block';
+  document.getElementById('boxBateria').style.display = ehEletrico ? 'block' : 'none';
 }
 function getLimiteExibir(){
   const v = veiculosInfo[veiculoAtual];
@@ -272,7 +372,7 @@ function atualizarLimiteTela(){
     document.getElementById('txtLimiteSalvo').innerText = '';
   } else {
     document.getElementById('txtLimite').innerText = lim;
-    document.getElementById('txtLimiteFull').innerText = lim + ' km/h';
+    document.getElementById('txtLimiteFull').innerText = lim;
     document.getElementById('labelLimite').innerHTML = 'km/h • ' + (foiCorrigido ? 'CORRIGIDO POR VOCÊ ✓' : (v.limiteLegal ? 'LIMITE LEGAL • CONTRAN' : 'LIMITE OFICIAL • Confira a placa'));
     document.getElementById('labelLimiteFull').innerText = foiCorrigido ? 'Corrigido por você ✓' : (v.limiteLegal ? 'Limite legal • CONTRAN' : 'Limite oficial • Confira a placa');
     if(foiCorrigido) document.getElementById('txtLimiteSalvo').innerText = `✓ Limite de ${nomeRuaAtual} salvo como ${lim} km/h por você`;
@@ -310,7 +410,7 @@ async function buscarLimiteDaRua(lat, lon){
     } else { if(limiteOficial !== null && !(nomeRuaAtual && limitesCorrigidos[nomeRuaAtual])){ limiteOficial = null; atualizarLimiteTela(); } }
   }catch(e){}
 }
-function criarIconeVeiculo(){ return L.divIcon({className:'', html:`<div class="icone-veiculo">${veiculosInfo[veiculoAtual].emoji}</div>`, iconSize:[52,52], iconAnchor:[26,26]}); }
+function criarIconeVeiculo(){ return L.divIcon({className:'', html:`<div class="icone-veiculo">${veiculosInfo[veiculoAtual].emoji}</div>`, iconSize:[48,48], iconAnchor:[24,24]}); }
 function atualizarIconeVeiculo(){ if(meuMarcador) meuMarcador.setIcon(criarIconeVeiculo()); }
 let map, meuMarcador, rotaLinha, destinoMarcador;
 let minhaPos = [-23.6200, -45.4100];
@@ -322,8 +422,9 @@ function toggleFullMapa(){
   if(w.classList.contains('fullscreen')) falar('Mapa em tela cheia, vai de boa');
 }
 function iniciarMapa(){
+  // MAPA ESCURO ESTILO WAZE - CartoDB Dark
   map = L.map('mapa').setView(minhaPos, 14);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© OpenStreetMap'}).addTo(map);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {maxZoom:19, attribution:'© OpenStreetMap © CARTO'}).addTo(map);
   meuMarcador = L.marker(minhaPos, {icon: criarIconeVeiculo()}).addTo(map).bindPopup('Você está aqui 📍');
   radares.forEach(rad=>{
     const icone = L.divIcon({className:'', html:`<div class="icone-radar">📸</div>`, iconSize:[42,42], iconAnchor:[21,21]});
@@ -386,8 +487,13 @@ async function buscarEndereco(texto){
   return null;
 }
 async function iniciarNavegacao(){
-  const destinoTexto = document.getElementById('destinoInput').value.trim();
+  // Pega do campo de cima (estilo Waze) ou do de baixo
+  let destinoTexto = document.getElementById('destinoInput').value.trim();
+  if(!destinoTexto) destinoTexto = document.getElementById('destinoInput2').value.trim();
   if(!destinoTexto){ alert('Digita pra onde você vai!'); document.getElementById('destinoInput').focus(); return; }
+  // Sincroniza os dois campos
+  document.getElementById('destinoInput').value = destinoTexto;
+  document.getElementById('destinoInput2').value = destinoTexto;
   const v = veiculosInfo[veiculoAtual];
   falar(`Iniciando navegação ${v.frase} para ${destinoTexto}`);
   document.getElementById('statusNav').style.display='block';
@@ -404,10 +510,11 @@ async function iniciarNavegacao(){
     const rota = data.routes[0];
     const coords = rota.geometry.coordinates.map(c=>[c[1], c[0]]);
     if(rotaLinha) map.removeLayer(rotaLinha);
-    rotaLinha = L.polyline(coords, {color:'#00b383', weight:6}).addTo(map);
+    rotaLinha = L.polyline(coords, {color:'#00d084', weight:6}).addTo(map);
     map.fitBounds(rotaLinha.getBounds(), {padding:[20,20]});
     const km = (rota.distance/1000).toFixed(1);
     const min = Math.round(rota.duration/60);
+    ultimaDistanciaKm = parseFloat(km);
     document.getElementById('statusNav').innerText = `${v.emoji} ${v.nome} • ${km} km • ${min} min`;
     document.getElementById('txtDistFull').innerText = `${km} km • ${min} min`;
     document.getElementById('topoFull').innerText = `🧭 ${v.emoji} ${destinoTexto} • ${km} km • ${min} min`;
@@ -417,22 +524,61 @@ async function iniciarNavegacao(){
 }
 function checarChegada(){ if(!destinoCoords) return; const d = map.distance(minhaPos, destinoCoords); if(d < 80){ falar('Chegamos, boa viagem meu parceiro, vai de boa'); document.getElementById('statusNav').innerText = '🏁 CHEGAMOS! Vai de Boa!'; document.getElementById('topoFull').innerText = '🏁 CHEGAMOS! Vai de Boa!'; destinoCoords = null; } }
 function pararNavegacao(){ window.speechSynthesis.cancel(); falar('Navegação encerrada, vai de boa'); document.getElementById('statusNav').style.display='none'; document.getElementById('btnParar').style.display='none'; document.getElementById('topoFull').innerText = '📍 Vai de Boa - Aguardando destino'; if(rotaLinha) map.removeLayer(rotaLinha); destinoCoords = null; }
-function iniciarViagemRapida(){ const d = document.getElementById('destinoInput').value.trim(); if(!d){ document.getElementById('destinoInput').focus(); falar('Pra onde vamos, meu parceiro?'); return; } iniciarNavegacao(); }
-function irPara(endereco){ document.getElementById('destinoInput').value = endereco; }
-
-// --- RÁDIO: ANTENA 1 FIXA + TODAS DO BRASIL VIA RADIO BROWSER ---
+function iniciarViagemRapida(){ const d = document.getElementById('destinoInput').value.trim() || document.getElementById('destinoInput2').value.trim(); if(!d){ document.getElementById('destinoInput').focus(); falar('Pra onde vamos, meu parceiro?'); return; } iniciarNavegacao(); }
+function irPara(endereco){ document.getElementById('destinoInput').value = endereco; document.getElementById('destinoInput2').value = endereco; }
+function calcularGasto(){
+  if(!ultimaDistanciaKm || ultimaDistanciaKm === 0){
+    alert('Primeiro bota o destino e aperta INICIAR NAVEGAÇÃO, que aí eu sei quantos km é e calculo certinho!');
+    return;
+  }
+  const idaVolta = ultimaDistanciaKm * 2;
+  const res = document.getElementById('resultadoGasto');
+  res.style.display = 'block';
+  if(veiculoAtual === 'bike' || veiculoAtual === 'patinete'){
+    const bateria = parseFloat(document.getElementById('bateriaAtual').value) || 0;
+    const autonomia = parseFloat(document.getElementById('autonomiaTotal').value) || 40;
+    const kmQueDa = (bateria / 100) * autonomia;
+    const gastaIdaVolta = (idaVolta / autonomia) * 100;
+    const sobra = bateria - gastaIdaVolta;
+    if(kmQueDa >= idaVolta){
+      res.innerHTML = `🔋 ${veiculoAtual === 'bike' ? 'Bike' : 'Patinete'}<br>Ida + volta: ${idaVolta.toFixed(1)} km<br>Você tem ${bateria}% = anda ${kmQueDa.toFixed(1)} km<br>✅ CHEGA TRANQUILO! Sobra ${sobra.toFixed(0)}%`;
+      res.style.background = '#e8f5e8';
+      falar(`Vai de boa! Sua bateria chega, sobra ${Math.round(sobra)} por cento`);
+    } else {
+      res.innerHTML = `⚠️ ATENÇÃO!<br>Ida + volta: ${idaVolta.toFixed(1)} km<br>Você só anda ${kmQueDa.toFixed(1)} km com ${bateria}%<br>❌ NÃO CHEGA! Carrega antes ou vai só ida.`;
+      res.style.background = '#ffebee';
+      falar(`Atenção, sua bateria não chega pra ida e volta, carrega antes`);
+    }
+  } else {
+    const preco = parseFloat(document.getElementById('precoComb').value) || 6.20;
+    const consumo = parseFloat(document.getElementById('consumoComb').value) || 12;
+    const tanque = parseFloat(document.getElementById('tanqueAtual').value) || 0;
+    const litrosIdaVolta = idaVolta / consumo;
+    const custo = litrosIdaVolta * preco;
+    const kmComTanque = tanque * consumo;
+    if(kmComTanque >= idaVolta){
+      res.innerHTML = `⛽ ${veiculoAtual === 'carro' ? 'Carro' : 'Moto'}<br>Ida + volta: ${idaVolta.toFixed(1)} km<br>Vai gastar ${litrosIdaVolta.toFixed(1)} litros = R$ ${custo.toFixed(2)}<br>✅ CHEGA! Seu tanque anda ${kmComTanque.toFixed(1)} km`;
+      res.style.background = '#e8f5e8';
+      falar(`Vai gastar ${custo.toFixed(0)} reais de combustível, chega tranquilo`);
+    } else {
+      const faltaLitros = litrosIdaVolta - tanque;
+      res.innerHTML = `⚠️ ATENÇÃO!<br>Ida + volta: ${idaVolta.toFixed(1)} km<br>Vai precisar de ${litrosIdaVolta.toFixed(1)} litros = R$ ${custo.toFixed(2)}<br>❌ FALTA ${faltaLitros.toFixed(1)} litros! Abastece antes.`;
+      res.style.background = '#ffebee';
+      falar(`Atenção, falta combustível, abastece antes de sair`);
+    }
+  }
+}
 const audio = document.getElementById('audio');
 const API = 'https://de1.api.radio-browser.info/json/stations';
 let radios = [];
-let radioAtual = null; // {nome, url, favicon}
+let radioAtual = null;
 let indiceAtual = -1;
-const ANTENA1 = {name:'Antena 1', tags:'Flashback • Brasil', favicon:'', url_resolved:'https://stream.zeno.fm/0r0xa792kwzuv', emoji:'📻'};
-function tocarAntena1(){ tocarRadio(ANTENA1, -2); }
+const ANTENA1 = {name:'Antena 1', tags:'Flashback • Brasil', favicon:'', url_resolved:'https://stream.zeno.fm/0r0xa792kwzuv'};
 async function carregarCategoria(cat, btn){
   document.querySelectorAll('#catsRadio button').forEach(b=>b.classList.remove('ativo'));
   if(btn) btn.classList.add('ativo');
   const lista = document.getElementById('listaRadios');
-  lista.innerHTML = '<p style="padding:10px;grid-column:1/-1">⏳ Carregando rádios do Brasil...</p>';
+  lista.innerHTML = '<p style="padding:10px;grid-column:1/-1;color:#fff">⏳ Carregando rádios...</p>';
   let url = '';
   if(cat==='top') url = `${API}/bycountry/Brazil?order=votes&reverse=true&limit=30&hidebroken=true`;
   else url = `${API}/bytag/${cat}?order=votes&reverse=true&limit=30&hidebroken=true`;
@@ -442,22 +588,20 @@ async function carregarCategoria(cat, btn){
     radios = j.filter(s=>s.url_resolved && s.url_resolved.startsWith('http')).slice(0,30);
     if(radios.length===0) throw new Error('vazio');
   }catch(e){
-    // Se internet falhar, mostra pelo menos as fixas que a gente sabe que funcionam
     radios = [
       {name:'Antena 1', tags:'Flashback', url_resolved:'https://stream.zeno.fm/0r0xa792kwzuv', favicon:''},
       {name:'Sertanejo - Groove', tags:'Sertanejo', url_resolved:'https://ice1.somafm.com/groovesalad-128-mp3', favicon:''},
-      {name:'Pagode - Sonic', tags:'Pagode', url_resolved:'https://ice1.somafm.com/sonicuniverse-128-mp3', favicon:''},
     ];
   }
   renderRadios();
-  document.getElementById('txtTotalRadios').innerText = `${radios.length} rádios carregadas do mesmo banco do Só Rádios • Fonte: radio-browser.info`;
+  document.getElementById('txtTotalRadios').innerText = `${radios.length} rádios carregadas do mesmo banco do Só Rádios`;
 }
 function buscarRadio(){
   const termo = document.getElementById('buscaRadioInput').value.trim();
   if(!termo){ carregarCategoria('top'); return; }
   document.querySelectorAll('#catsRadio button').forEach(b=>b.classList.remove('ativo'));
   const lista = document.getElementById('listaRadios');
-  lista.innerHTML = '<p style="padding:10px;grid-column:1/-1">🔍 Buscando...</p>';
+  lista.innerHTML = '<p style="padding:10px;grid-column:1/-1;color:#fff">🔍 Buscando...</p>';
   fetch(`${API}/search?name=${encodeURIComponent(termo)}&order=votes&reverse=true&limit=30&hidebroken=true`).then(r=>r.json()).then(j=>{
     radios = j.filter(s=>s.url_resolved && s.url_resolved.startsWith('http')).slice(0,30);
     renderRadios();
@@ -470,7 +614,7 @@ function renderRadios(){
   radios.forEach((r,i)=>{
     const b = document.createElement('button');
     b.className = 'radio-item' + (i===indiceAtual?' ativo':'');
-    const img = r.favicon ? `<img src="${r.favicon}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span style="display:none">📻</span>` : `<span>📻</span>`;
+    const img = r.favicon ? `<img src="${r.favicon}" onerror="this.style.display='none'"><span>📻</span>` : `<span>📻</span>`;
     b.innerHTML = `${img}<b>${r.name.substring(0,24)}</b><small>${(r.tags||'Brasil').split(',')[0]}</small>`;
     b.onclick = ()=> tocarRadio(r, i);
     lista.appendChild(b);
@@ -479,8 +623,7 @@ function renderRadios(){
 function tocarRadio(r, idx){
   indiceAtual = idx;
   radioAtual = r;
-  const nome = r.name || r.nome;
-  document.getElementById('nomeTocando').innerText = nome;
+  document.getElementById('nomeTocando').innerText = r.name;
   document.getElementById('descTocando').innerText = (r.tags || 'Rádio ao vivo') + ' • Travada aqui';
   document.getElementById('capaRadio').innerHTML = r.favicon ? `<img src="${r.favicon}">` : '📻';
   document.getElementById('statusRadio').innerText = '⏳ Carregando...';
@@ -489,15 +632,11 @@ function tocarRadio(r, idx){
     document.getElementById('btnPlay').innerText='⏸️';
     document.getElementById('statusRadio').innerText='▶️ Tocando agora! Travada aqui.';
   }).catch(()=>{
-    // NÃO pula sozinha! Só avisa.
     document.getElementById('btnPlay').innerText='▶️';
     document.getElementById('statusRadio').innerText='⚠️ Essa tá fora do ar agora. Aperta outra.';
   });
   renderRadios();
-  // Destaca a que tá tocando na lista
-  document.querySelectorAll('.radio-item').forEach((el, i)=>{ el.classList.toggle('ativo', i===idx); });
 }
-// NÃO pula sozinha quando der erro
 audio.addEventListener('error', ()=>{
   if(radioAtual){
     document.getElementById('statusRadio').innerText='⚠️ Essa rádio falhou. Escolhe outra, que eu não vou pular sozinho.';
@@ -538,6 +677,7 @@ function compartilhar(){ if(navigator.share){navigator.share({title:'Vai de Boa'
 audio.volume = 0.7;
 iniciarMapa();
 atualizarLimiteTela();
+atualizarBoxCombustivel();
 carregarCategoria('top');
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(()=>{}); }
 </script>
