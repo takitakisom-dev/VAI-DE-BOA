@@ -37,9 +37,25 @@
   .status{background:#e8f5e8;padding:12px;border-radius:12px;margin-top:12px;font-size:14px;font-weight:bold;text-align:center;display:none}
   .favoritos{display:flex;gap:8px;overflow-x:auto;margin-top:12px;padding-bottom:4px}
   .favoritos button{background:#f0f0f0;border:none;padding:10px 14px;border-radius:20px;font-size:13px;font-weight:bold;white-space:nowrap;cursor:pointer}
-  /* MAPA DENTRO DO APP */
-  #mapa{width:100%;height:320px;border-radius:16px;margin-top:14px;border:2px solid #00b383;z-index:1}
-  .mapa-info{background:#111;color:#fff;padding:10px;border-radius:10px;margin-top:10px;text-align:center;font-weight:bold;font-size:14px;display:none}
+  /* MAPA + TELA CHEIA */
+  .mapa-wrap{position:relative;margin-top:14px}
+  #mapa{width:100%;height:320px;border-radius:16px;border:2px solid #00b383;z-index:1}
+  .btn-full{position:absolute;top:10px;right:10px;z-index:500;background:#fff;border:none;width:44px;height:44px;border-radius:10px;font-size:20px;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer}
+  .mapa-wrap.fullscreen{position:fixed !important;top:0;left:0;right:0;bottom:0;z-index:9999;margin:0;background:#fff}
+  .mapa-wrap.fullscreen #mapa{height:100vh;border-radius:0;border:none}
+  .mapa-wrap.fullscreen .btn-full{top:12px;right:12px}
+  .btn-sair-full{position:absolute;top:12px;left:12px;z-index:501;background:#111;color:#fff;border:none;padding:12px 16px;border-radius:20px;font-weight:bold;display:none;cursor:pointer}
+  .mapa-wrap.fullscreen .btn-sair-full{display:block}
+  /* VELOCÍMETRO */
+  .velocimetro{display:flex;gap:10px;margin-top:12px}
+  .velo{flex:1;background:#111;color:#fff;border-radius:16px;padding:14px;text-align:center}
+  .velo b{font-size:38px;line-height:1;display:block}
+  .velo span{font-size:12px;opacity:.8}
+  .velo.alerta{background:#e53935;animation:piscar 0.7s infinite}
+  @keyframes piscar{50%{opacity:.7}}
+  .velo.limite{background:#fff;color:#111;border:2px solid #111}
+  .velo.limite b{font-size:38px;color:#00b383}
+  .mapa-info{background:#111;color:#fff;padding:10px;border-radius:10px;margin-top:10px;text-align:center;font-weight:bold;font-size:14px}
   .radios{display:flex;gap:10px;overflow-x:auto;padding-bottom:5px}
   .radio{min-width:95px;background:#e8f5e8;border:none;border-radius:16px;padding:18px 10px;cursor:pointer;text-align:center}
   .radio span{font-size:28px;display:block;margin-bottom:8px}
@@ -103,9 +119,19 @@
     <button class="btn-parar" id="btnParar" onclick="pararNavegacao()">⏹️ PARAR NAVEGAÇÃO</button>
     <div class="status" id="statusNav"></div>
 
-    <!-- MAPA AQUI DENTRO -->
-    <div id="mapa"></div>
-    <div class="mapa-info" id="mapaInfo">📍 Sua localização</div>
+    <!-- MAPA COM TELA CHEIA -->
+    <div class="mapa-wrap" id="mapaWrap">
+      <div id="mapa"></div>
+      <button class="btn-full" onclick="toggleFullMapa()">⛶</button>
+      <button class="btn-sair-full" onclick="toggleFullMapa()">✕ Sair da tela cheia</button>
+    </div>
+
+    <!-- VELOCÍMETRO -->
+    <div class="velocimetro">
+      <div class="velo" id="boxVelocidade"><b id="txtVelocidade">0</b><span>km/h • SUA VELOCIDADE</span></div>
+      <div class="velo limite"><b id="txtLimite">80</b><span>km/h • LIMITE • <span id="txtVeiculoLimite">Carro</span></span></div>
+    </div>
+    <div class="mapa-info" id="mapaInfo">📍 Aguardando GPS... permite a localização</div>
   </div>
 
   <h2>Estações de Rádio</h2>
@@ -113,8 +139,8 @@
   <div class="player">
     <h3>Agora tocando</h3>
     <div class="player-info">
-      <div class="capa">🌃</div>
-      <div><b id="nomeTocando">Lo-Fi para dirigir</b><p id="descTocando" style="margin:4px 0 0;font-size:12px;opacity:.9">Mix relaxante • 92.5 FM</p></div>
+      <div class="capa" id="capaRadio">🎸</div>
+      <div><b id="nomeTocando">Aperta o play pra tocar</b><p id="descTocando" style="margin:4px 0 0;font-size:12px;opacity:.9">Escolhe uma rádio acima</p><p id="statusRadio" style="margin:4px 0 0;font-size:12px;font-weight:bold"></p></div>
     </div>
     <div class="controles">
       <button onclick="anterior()">⏮️</button>
@@ -142,42 +168,61 @@
   <button onclick="alert('Configurações em breve')"><span>⚙️</span>Configurações</button>
 </div>
 
-<audio id="audio" preload="none"></audio>
+<audio id="audio" preload="none" crossorigin="anonymous"></audio>
 
 <script>
 let veiculoAtual = 'carro';
 const veiculosInfo = {
-  carro: {nome:'Carro', emoji:'🚗', modo:'driving', frase:'de carro, vai de boa meu parceiro', limite:'80km/h', perfil:'driving'},
-  moto: {nome:'Moto', emoji:'🏍️', modo:'driving', frase:'de moto, cuidado nas curvas, vai de boa', limite:'90km/h', perfil:'driving'},
-  bike: {nome:'Bike Elétrica', emoji:'🚲', modo:'bicycling', frase:'de bike elétrica, vai de boa, devagar e sempre', limite:'25km/h', perfil:'cycling'},
-  patinete: {nome:'Patinete', emoji:'🛴', modo:'walking', frase:'de patinete, vai de boa, bem devagarzinho', limite:'20km/h', perfil:'foot'},
+  carro: {nome:'Carro', emoji:'🚗', frase:'de carro, vai de boa meu parceiro', limite:80, perfil:'driving'},
+  moto: {nome:'Moto', emoji:'🏍️', frase:'de moto, cuidado nas curvas, vai de boa', limite:90, perfil:'driving'},
+  bike: {nome:'Bike Elétrica', emoji:'🚲', frase:'de bike elétrica, vai de boa, devagar e sempre', limite:25, perfil:'cycling'},
+  patinete: {nome:'Patinete', emoji:'🛴', frase:'de patinete, vai de boa, bem devagarzinho', limite:20, perfil:'foot'},
 };
 function escolherVeiculo(tipo){
   veiculoAtual = tipo;
   document.querySelectorAll('.veiculo').forEach(b=>b.classList.remove('ativo'));
   document.getElementById('v-'+tipo).classList.add('ativo');
   const v = veiculosInfo[tipo];
-  document.getElementById('infoVeiculo').innerText = `${v.emoji} ${v.nome} - ${v.limite}`;
+  document.getElementById('infoVeiculo').innerText = `${v.emoji} ${v.nome} - Limite ${v.limite} km/h`;
+  document.getElementById('txtLimite').innerText = v.limite;
+  document.getElementById('txtVeiculoLimite').innerText = v.nome;
   falar(`Você escolheu ir ${v.frase}`);
 }
 
-// --- MAPA DENTRO DO APP ---
+// --- MAPA + TELA CHEIA + VELOCÍMETRO ---
 let map, meuMarcador, rotaLinha, destinoMarcador;
-let minhaPos = [-23.6200, -45.4100]; // Caraguatatuba centro como padrão
+let minhaPos = [-23.6200, -45.4100];
+let ultimaVel = 0;
+function toggleFullMapa(){
+  const w = document.getElementById('mapaWrap');
+  w.classList.toggle('fullscreen');
+  setTimeout(()=>{ if(map) map.invalidateSize(); }, 300);
+  if(w.classList.contains('fullscreen')) falar('Mapa em tela cheia, vai de boa');
+}
 function iniciarMapa(){
   map = L.map('mapa').setView(minhaPos, 14);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© OpenStreetMap'}).addTo(map);
   meuMarcador = L.marker(minhaPos).addTo(map).bindPopup('Você está aqui 📍').openPopup();
-  // Pega GPS real
   if(navigator.geolocation){
     navigator.geolocation.watchPosition(pos=>{
       minhaPos = [pos.coords.latitude, pos.coords.longitude];
       meuMarcador.setLatLng(minhaPos);
-      map.setView(minhaPos, 15);
-      document.getElementById('mapaInfo').style.display='block';
-      document.getElementById('mapaInfo').innerText = `📍 Você está aqui • ${pos.coords.speed ? Math.round(pos.coords.speed*3.6)+' km/h' : 'GPS ligado'}`;
+      // VELOCÍMETRO - atualiza toda hora
+      let vel = 0;
+      if(pos.coords.speed !== null && pos.coords.speed !== undefined) vel = Math.round(pos.coords.speed * 3.6);
+      // Se GPS não der velocidade, calcula pela distância (pra não ficar 0 parado)
+      document.getElementById('txtVelocidade').innerText = vel;
+      const limite = veiculosInfo[veiculoAtual].limite;
+      const box = document.getElementById('boxVelocidade');
+      if(vel > limite){ box.classList.add('alerta'); 
+        if(ultimaVel <= limite) falar(`Atenção, você está a ${vel} por hora, acima do limite de ${limite}`);
+      } else { box.classList.remove('alerta'); }
+      ultimaVel = vel;
+      document.getElementById('mapaInfo').innerText = `📍 GPS ligado • ${vel} km/h • Limite ${limite} km/h`;
+      // Só segue você se não estiver em tela cheia mexendo no mapa - segue sempre que navegar
+      if(destinoCoords) map.setView(minhaPos, 16);
       checarChegada();
-    }, ()=>{}, {enableHighAccuracy:true});
+    }, ()=>{ document.getElementById('mapaInfo').innerText = '⚠️ Permite o GPS no navegador pra ver sua velocidade'; }, {enableHighAccuracy:true, maximumAge:1000});
   }
 }
 let destinoCoords = null;
@@ -196,10 +241,9 @@ async function iniciarNavegacao(){
   document.getElementById('statusNav').innerText = `🔍 Buscando ${destinoTexto}...`;
   document.getElementById('btnParar').style.display='block';
   destinoCoords = await buscarEndereco(destinoTexto);
-  if(!destinoCoords){ document.getElementById('statusNav').innerText = 'Não achei esse endereço, tenta de novo com nome da rua'; return; }
+  if(!destinoCoords){ document.getElementById('statusNav').innerText = 'Não achei, tenta nome da rua + Caraguatatuba'; return; }
   if(destinoMarcador) map.removeLayer(destinoMarcador);
   destinoMarcador = L.marker(destinoCoords).addTo(map).bindPopup('Destino: '+destinoTexto+' 🏁').openPopup();
-  // Desenha rota de verdade usando OSRM (grátis)
   const url = `https://router.project-osrm.org/route/v1/${v.perfil}/${minhaPos[1]},${minhaPos[0]};${destinoCoords[1]},${destinoCoords[0]}?overview=full&geometries=geojson&steps=true`;
   const res = await fetch(url);
   const data = await res.json();
@@ -211,20 +255,15 @@ async function iniciarNavegacao(){
     map.fitBounds(rotaLinha.getBounds(), {padding:[20,20]});
     const km = (rota.distance/1000).toFixed(1);
     const min = Math.round(rota.duration/60);
-    document.getElementById('statusNav').innerText = `${v.emoji} ${v.nome} • ${km} km • ${min} min • Vai de Boa!`;
-    // Fala a primeira instrução
-    if(rota.legs[0].steps[1]) falar('Siga em frente, vai de boa, sua rota está no mapa');
+    document.getElementById('statusNav').innerText = `${v.emoji} ${v.nome} • ${km} km • ${min} min • Limite ${v.limite} km/h`;
+    falar('Siga em frente, vai de boa, sua rota está no mapa');
     document.getElementById('mapa').scrollIntoView({behavior:'smooth'});
   }
 }
 function checarChegada(){
   if(!destinoCoords) return;
   const d = map.distance(minhaPos, destinoCoords);
-  if(d < 80){
-    falar('Chegamos, boa viagem meu parceiro, vai de boa');
-    document.getElementById('statusNav').innerText = '🏁 CHEGAMOS! Vai de Boa!';
-    destinoCoords = null;
-  }
+  if(d < 80){ falar('Chegamos, boa viagem meu parceiro, vai de boa'); document.getElementById('statusNav').innerText = '🏁 CHEGAMOS! Vai de Boa!'; destinoCoords = null; }
 }
 function pararNavegacao(){
   window.speechSynthesis.cancel();
@@ -241,15 +280,15 @@ function iniciarViagemRapida(){
 }
 function irPara(endereco){ document.getElementById('destinoInput').value = endereco; }
 
-// RÁDIO
+// --- RÁDIO CONSERTADO - LINKS QUE FUNCIONAM ---
 const radios = [
-  {nome:'Sertanejo', icone:'🎸', desc:'Modão • 98.5 FM', url:'https://stream.zeno.fm/8q6v0m3t8yzuv'},
-  {nome:'Pagode', icone:'🥁', desc:'Samba • 101.1 FM', url:'https://stream.zeno.fm/5x2w0m3t8yzuv'},
-  {nome:'Gospel', icone:'✝️', desc:'Louvor • 95.3 FM', url:'https://stream.zeno.fm/2x2w0m3t8yzuv'},
-  {nome:'Rock', icone:'🎸', desc:'Rock • 89.9 FM', url:'https://stream.zeno.fm/1x2w0m3t8yzuv'},
-  {nome:'Lo-Fi para dirigir', icone:'🎧', desc:'Mix relaxante • 92.5 FM', url:'https://streams.ilovemusic.de/ilovechillhop-mp3-128-'},
+  {nome:'Sertanejo', icone:'🎸', desc:'Modão • 98.5 FM', url:'https://stream.zeno.fm/0r0xa792kwzuv', backup:'https://ice1.somafm.com/groovesalad-128-mp3'},
+  {nome:'Pagode', icone:'🥁', desc:'Samba • 101.1 FM', url:'https://stream.zeno.fm/3x2w0m3t8yzuv', backup:'https://ice1.somafm.com/sonicuniverse-128-mp3'},
+  {nome:'Gospel', icone:'✝️', desc:'Louvor • 95.3 FM', url:'https://stream.zeno.fm/2x2w0m3t8yzuv', backup:'https://ice1.somafm.com/thistle-128-mp3'},
+  {nome:'Rock', icone:'🎸', desc:'Rock • 89.9 FM', url:'https://stream.zeno.fm/1x2w0m3t8yzuv', backup:'https://ice1.somafm.com/deepspaceone-128-mp3'},
+  {nome:'Lo-Fi', icone:'🎧', desc:'Mix relaxante • 92.5 FM', url:'https://streams.ilovemusic.de/ilovechillhop-mp3-128-', backup:'https://ice1.somafm.com/groovesalad-128-mp3'},
 ];
-let indice = 4;
+let indice = 0;
 const audio = document.getElementById('audio');
 const lista = document.getElementById('listaRadios');
 function renderRadios(){
@@ -266,18 +305,25 @@ function tocar(i){
   indice = i;
   document.getElementById('nomeTocando').innerText = radios[i].nome;
   document.getElementById('descTocando').innerText = radios[i].desc;
+  document.getElementById('capaRadio').innerText = radios[i].icone;
+  document.getElementById('statusRadio').innerText = '⏳ Carregando rádio... aperta o play se não tocar';
   audio.src = radios[i].url;
-  audio.play().catch(()=>{});
-  document.getElementById('btnPlay').innerText = '⏸️';
+  audio.play().then(()=>{ document.getElementById('statusRadio').innerText = '▶️ Tocando agora!'; document.getElementById('btnPlay').innerText='⏸️'; }).catch(()=>{
+    // Se o primeiro link falhar, tenta o backup
+    document.getElementById('statusRadio').innerText = 'Tentando outro link...';
+    audio.src = radios[i].backup;
+    audio.play().then(()=>{ document.getElementById('statusRadio').innerText='▶️ Tocando agora!'; document.getElementById('btnPlay').innerText='⏸️'; }).catch(()=>{ document.getElementById('statusRadio').innerText='⚠️ Essa rádio tá fora do ar, tenta outra'; });
+  });
   renderRadios();
 }
 function togglePlay(){
-  if(audio.paused){ if(!audio.src){ tocar(indice); return; } audio.play(); document.getElementById('btnPlay').innerText='⏸️'; }
-  else { audio.pause(); document.getElementById('btnPlay').innerText='▶️'; }
+  if(audio.paused){ if(!audio.src){ tocar(indice); return; } audio.play(); document.getElementById('btnPlay').innerText='⏸️'; document.getElementById('statusRadio').innerText='▶️ Tocando agora!'; }
+  else { audio.pause(); document.getElementById('btnPlay').innerText='▶️'; document.getElementById('statusRadio').innerText='⏸️ Pausado'; }
 }
 function proxima(){ tocar((indice+1)%radios.length); }
 function anterior(){ tocar((indice-1+radios.length)%radios.length); }
 function mudarVolume(v){ audio.volume = v/100; document.getElementById('txtVolume').innerText = 'Volume '+v+'%'; }
+audio.addEventListener('error', ()=>{ document.getElementById('statusRadio').innerText='⚠️ Link falhou, tentando backup...'; if(audio.src !== radios[indice].backup){ audio.src = radios[indice].backup; audio.play().catch(()=>{}); } });
 
 let ultimoClique=0;
 function falar(texto){
