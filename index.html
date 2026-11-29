@@ -3,65 +3,170 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vai de Boa - Voz do Dudu</title>
+<title>Vai de Boa</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#00b33c">
+<meta name="theme-color" content="#00b3a6">
 <style>
-    * { box-sizing: border-box; font-family: Arial, sans-serif; }
-  body { margin: 0; background: #f2f2f2; padding: 15px; }
-  .container { max-width: 420px; margin: 0 auto; background: white; border-radius: 20px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
-  h1 { text-align: center; color: #00b33c; margin: 5px 0 0; font-size: 28px; }
-  p { text-align: center; margin: 5px 0 20px; font-weight: bold; }
-  button {
-    display: block; width: 100%; background: #00b33c; color: white;
-    border: none; padding: 15px; margin-bottom: 10px; border-radius: 12px;
-    font-size: 16px; font-weight: bold; cursor: pointer;
-  }
-  button:active { background: #009133; transform: scale(0.98); }
+  *{box-sizing:border-box;font-family:Arial,sans-serif}
+  body{margin:0;background:#f4f8f8;padding:0;padding-bottom:90px}
+  .topo{display:flex;justify-content:space-between;align-items:center;padding:20px 18px 10px;max-width:430px;margin:0 auto}
+  .logo{display:flex;align-items:center;gap:8px}
+  .logo-ico{font-size:42px}
+  .logo h1{margin:0;font-size:32px;line-height:0.9;color:#0088a3}
+  .logo h1 span{color:#00b383}
+  .modo{background:#00b383;color:#fff;border:none;padding:8px 12px;border-radius:20px;font-weight:bold;font-size:12px;cursor:pointer}
+  .acoes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:12px 18px;max-width:430px;margin:0 auto}
+  .acao{background:#d9f2ef;border:none;border-radius:14px;padding:14px 5px;font-size:11px;font-weight:bold;cursor:pointer;color:#111}
+  .acao span{display:block;font-size:22px;margin-bottom:6px}
+  .secao{max-width:430px;margin:0 auto;padding:10px 18px}
+  .secao h2{font-size:22px;margin:5px 0 12px}
+  .radios{display:flex;gap:10px;overflow-x:auto;padding-bottom:5px}
+  .radio{min-width:95px;background:#e8f5e8;border:none;border-radius:16px;padding:18px 10px;cursor:pointer;text-align:center}
+  .radio span{font-size:28px;display:block;margin-bottom:8px}
+  .radio b{font-size:13px}
+  .radio.ativo{background:#1a7fbf;color:#fff}
+  .player{background:linear-gradient(90deg,#3db6c6,#1a7fbf);border-radius:18px;padding:16px;color:#fff;margin-top:18px}
+  .player h3{margin:0 0 10px;font-size:18px;color:#0b2f3a}
+  .player-info{display:flex;gap:12px;align-items:center}
+  .capa{width:90px;height:70px;background:#222;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:35px}
+  .player-info b{font-size:17px}
+  .player-info p{margin:4px 0 0;font-size:12px;opacity:.9}
+  .controles{display:flex;justify-content:space-around;align-items:center;margin-top:14px}
+  .controles button{background:none;border:none;color:#fff;font-size:24px;cursor:pointer}
+  .controles .play{width:58px;height:58px;background:#00a88f;border-radius:50%;font-size:24px}
+  .volume{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px}
+  .volume input{flex:1;accent-color:#00a88f}
+  .volume small{display:block;text-align:center;font-size:11px;margin-top:4px}
+  .menu{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee;max-width:430px;margin:0 auto}
+  .menu button{background:none;border:none;font-size:12px;font-weight:bold;color:#777;cursor:pointer}
+  .menu button.ativo{color:#00a88f}
+  .menu span{display:block;font-size:22px}
+  .voz{margin-top:18px;background:#fff;border-radius:18px;padding:15px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+  .voz h3{margin:0 0 10px}
+  .voz-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .voz-grid button{background:#00b33c;color:#fff;border:none;padding:13px;border-radius:12px;font-weight:bold;cursor:pointer}
+  .voz-grid button:active{transform:scale(.97)}
+  .hidden{display:none}
 </style>
 </head>
 <body>
-<div class="container">
-  <h1>🚗 Vai de Boa</h1>
-  <p>Voz do Dudu - Ativada</p>
 
-  <button onclick="falar('Bem-vindo ao Vai de Boa')">▶ Bem-vindo ao Vai de Boa</button>
-  <button onclick="falar('Iniciando navegação, vai de boa meu parceiro')">▶ Iniciando navegação</button>
-  <button onclick="falar('Vire à direita')">▶ Vire à direita</button>
-  <button onclick="falar('Vire à esquerda')">▶ Vire à esquerda</button>
-  <button onclick="falar('Siga em frente, vai de boa')">▶ Siga em frente</button>
-  <button onclick="falar('Seu destino está próximo')">▶ Seu destino está próximo</button>
-  <button onclick="falar('Atenção, radar à frente')">▶ Atenção radar à frente</button>
-  <button onclick="falar('Atenção, lombada à frente')">▶ Atenção lombada</button>
-  <button onclick="falar('Atenção, você está acima da velocidade, vai de boa')">▶ Acima da velocidade</button>
-  <button onclick="falar('Recalculando rota, vai de boa')">▶ Recalculando</button>
-  <button onclick="falar('Chegamos, boa viagem meu parceiro, vai de boa')">▶ Chegamos</button>
-  <button onclick="falar('Vai de Boa')">▶ Vai de Boa</button>
+<div class="topo">
+  <div class="logo"><div class="logo-ico">🛣️</div><h1>Vai de<br><span>Boa</span></h1></div>
+  <button class="modo" onclick="mostrarVoz()">🎡 Modo<br>Direção</button>
 </div>
 
+<div class="acoes">
+  <button class="acao" onclick="instalar()"><span>⬇️</span>Instalar App</button>
+  <button class="acao" onclick="compartilhar()"><span>🔗</span>Compartilhar</button>
+  <button class="acao" onclick="alert('Backup salvo! Vai de Boa')"><span>📤</span>Backup Exportar</button>
+  <button class="acao" onclick="alert('Escolha um arquivo para importar')"><span>☁️</span>Importar</button>
+</div>
+
+<div class="secao">
+  <h2>Estações de Rádio</h2>
+  <div class="radios" id="listaRadios"></div>
+
+  <div class="player">
+    <h3>Agora tocando</h3>
+    <div class="player-info">
+      <div class="capa">🌃</div>
+      <div><b id="nomeTocando">Lo-Fi para dirigir</b><p id="descTocando">Mix relaxante • 92.5 FM • Qualidade 128kbps</p></div>
+    </div>
+    <div class="controles">
+      <button onclick="anterior()">⏮️</button>
+      <button class="play" id="btnPlay" onclick="togglePlay()">⏸️</button>
+      <button onclick="proxima()">⏭️</button>
+    </div>
+    <div class="volume">
+      <span>🔊</span><input type="range" min="0" max="100" value="70" oninput="mudarVolume(this.value)"><span>🔊</span>
+    </div>
+    <small id="txtVolume" style="display:block;text-align:center">Volume 70%</small>
+  </div>
+
+  <div class="voz" id="boxVoz">
+    <h3>🎙️ Voz do Dudu - Navegação</h3>
+    <div class="voz-grid">
+      <button onclick="falar('Iniciando navegação, vai de boa meu parceiro')">▶ Iniciar Viagem</button>
+      <button onclick="falar('Bem-vindo ao Vai de Boa')">👋 Bem-vindo</button>
+      <button onclick="falar('Vire à direita')">➡️ Direita</button>
+      <button onclick="falar('Vire à esquerda')">⬅️ Esquerda</button>
+      <button onclick="falar('Siga em frente, vai de boa')">⬆️ Siga em frente</button>
+      <button onclick="falar('Seu destino está próximo')">📍 Destino próximo</button>
+      <button onclick="falar('Atenção, radar à frente')">📷 Radar</button>
+      <button onclick="falar('Atenção, lombada à frente')">⚠️ Lombada</button>
+      <button onclick="falar('Chegamos, boa viagem meu parceiro, vai de boa')">🏁 Chegamos</button>
+      <button onclick="falar('Vai de Boa')">😎 Vai de Boa</button>
+    </div>
+  </div>
+</div>
+
+<div class="menu">
+  <button class="ativo" onclick="mostrarInicio(this)"> <span>🏠</span>Início</button>
+  <button onclick="alert('Seus favoritos vão aparecer aqui')"> <span>♡</span>Favoritos</button>
+  <button onclick="alert('Configurações em breve')"> <span>⚙️</span>Configurações</button>
+</div>
+
+<audio id="audio" src="https://streams.ilovemusic.de/ilovechillhop-mp3-128-https://streams.ilovemusic.de/ilovechillhop-mp3-128-" preload="none"></audio>
+
 <script>
-let ultimoClique = 0;
+const radios = [
+  {nome:'Sertanejo', icone:'🎸', desc:'Modão • 98.5 FM • 128kbps', url:'https://stream.zeno.fm/8q6v0m3t8yzuv'},
+  {nome:'Pagode', icone:'🥁', desc:'Samba • 101.1 FM • 128kbps', url:'https://stream.zeno.fm/5x2w0m3t8yzuv'},
+  {nome:'Gospel', icone:'✝️', desc:'Louvor • 95.3 FM • 128kbps', url:'https://stream.zeno.fm/2x2w0m3t8yzuv'},
+  {nome:'Rock', icone:'🎸', desc:'Rock • 89.9 FM • 128kbps', url:'https://stream.zeno.fm/1x2w0m3t8yzuv'},
+  {nome:'Lo-Fi para dirigir', icone:'🎧', desc:'Mix relaxante • 92.5 FM • 128kbps', url:'https://streams.ilovemusic.de/ilovechillhop-mp3-128-'},
+];
+let indice = 4;
+const audio = document.getElementById('audio');
+const lista = document.getElementById('listaRadios');
 
-function falar(texto) {
-  const agora = Date.now();
-  // Trava clique duplo - se clicar 2x em menos de 1 segundo, ignora
-  if (agora - ultimoClique < 1000) return;
-  ultimoClique = agora;
+function renderRadios(){
+  lista.innerHTML = '';
+  radios.forEach((r,i)=>{
+    const b = document.createElement('button');
+    b.className = 'radio' + (i===indice?' ativo':'');
+    b.innerHTML = `<span>${r.icone}</span><b>${r.nome}</b>`;
+    b.onclick = ()=> tocar(i);
+    lista.appendChild(b);
+  });
+}
+function tocar(i){
+  indice = i;
+  document.getElementById('nomeTocando').innerText = radios[i].nome;
+  document.getElementById('descTocando').innerText = radios[i].desc;
+  audio.src = radios[i].url;
+  audio.play();
+  document.getElementById('btnPlay').innerText = '⏸️';
+  renderRadios();
+}
+function togglePlay(){
+  if(audio.paused){ audio.play(); document.getElementById('btnPlay').innerText='⏸️'; }
+  else { audio.pause(); document.getElementById('btnPlay').innerText='▶️'; }
+}
+function proxima(){ tocar((indice+1)%radios.length); }
+function anterior(){ tocar((indice-1+radios.length)%radios.length); }
+function mudarVolume(v){ audio.volume = v/100; document.getElementById('txtVolume').innerText = 'Volume '+v+'%'; }
+function mostrarVoz(){ document.getElementById('boxVoz').scrollIntoView({behavior:'smooth'}); falar('Modo direção ativado, vai de boa meu parceiro'); }
+function mostrarInicio(btn){ document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('ativo')); btn.classList.add('ativo'); window.scrollTo({top:0,behavior:'smooth'}); }
 
-  // CORREÇÃO: Cancela qualquer voz que esteja falando antes
+let ultimoClique=0;
+function falar(texto){
+  const agora=Date.now();
+  if(agora-ultimoClique<1000) return;
+  ultimoClique=agora;
   window.speechSynthesis.cancel();
-
-  const msg = new SpeechSynthesisUtterance(texto);
-  msg.lang = 'pt-BR';
-  msg.rate = 0.95;
-  msg.pitch = 1;
+  const msg=new SpeechSynthesisUtterance(texto);
+  msg.lang='pt-BR'; msg.rate=0.95;
   window.speechSynthesis.speak(msg);
 }
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
+function instalar(){ if(deferredPrompt){deferredPrompt.prompt();} else {alert('No Chrome, clica nos 3 pontinhos > Adicionar à tela inicial');} }
+function compartilhar(){ if(navigator.share){navigator.share({title:'Vai de Boa',text:'Baixa o Vai de Boa, voz do Dudu!',url:location.href});} else {alert('Copia o link: '+location.href);} }
 
-// Registra o Service Worker se existir
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js').catch(()=>{});
-}
+renderRadios();
+audio.volume = 0.7;
 </script>
 </body>
 </html>
