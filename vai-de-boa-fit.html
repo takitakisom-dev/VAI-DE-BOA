@@ -2,189 +2,405 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Vai de Boa Fit PREMIUM</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vai de Boa Fit - Completo</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#0B0B0F;color:#fff;padding-bottom:100px}
-.topo{background:linear-gradient(135deg,#FF6B35,#FFB800,#FFD700);color:#111;padding:20px 16px 24px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
-.topo::after{content:"✨";position:absolute;right:16px;top:16px;font-size:32px}
-.topo small{background:#111;color:#FFD700;border-radius:20px;padding:5px 10px;font-size:11px;font-weight:800;letter-spacing:1px}
-.topo h1{font-size:29px;line-height:1.05;margin-top:10px;font-weight:900}
-.topo p{font-size:13px;margin-top:6px;opacity:.8}
-.pontos-bar{background:#1A1A22;border:1px solid #2A2A35;border-radius:20px;padding:14px;margin:14px 16px 0;display:flex;gap:12px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4)}
-.pontos-bar .trofeu{font-size:36px;background:linear-gradient(135deg,#FFD700,#FF8A00);width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.pontos-bar b{font-size:20px}
-.pontos-bar small{color:#aaa}
-.barra-progresso{height:8px;background:#333;border-radius:20px;margin-top:8px;overflow:hidden}
-.barra-progresso div{height:100%;background:linear-gradient(90deg,#FFD700,#FF6B35);border-radius:20px;transition:.5s}
-.niveis{display:flex;gap:6px;margin:12px 16px 0}
-.niveis div{flex:1;text-align:center;background:#1A1A22;border-radius:14px;padding:8px 4px;font-size:11px;border:1px solid #2A2A35}
-.niveis div.ativo{border-color:#FFD700;background:#2A2200}
-.niveis b{display:block;font-size:13px}
-.seletor{display:flex;background:#1A1A22;border-radius:20px;padding:4px;margin:14px 16px 0;border:1px solid #2A2A35}
-.seletor button{flex:1;border:0;padding:12px;border-radius:16px;font-weight:800;font-size:14px;cursor:pointer;background:transparent;color:#888}
-.seletor button.ativo-emagrecer{background:#22C55E;color:#fff}
-.seletor button.ativo-engordar{background:#EF4444;color:#fff}
-.meta{display:flex;gap:10px;padding:12px 16px}
-.meta div{flex:1;background:#1A1A22;border:1px solid #2A2A35;border-radius:16px;padding:12px;text-align:center}
-.meta b{font-size:18px;display:block}
+body{background:#0B0B0F;color:#fff;padding-bottom:110px}
+.topo{background:linear-gradient(135deg,#FF6B35,#FFD700);color:#111;padding:16px;border-radius:0 0 22px 22px}
+.topo h1{font-size:24px;line-height:1.2}
+.topo p{font-size:13px;margin-top:6px}
+.card{background:#1A1A22;border:1px solid #333;border-radius:18px;padding:14px;margin:12px 16px}
+.card h2{font-size:17px;margin-bottom:8px}
+.card p{font-size:13px;color:#ccc;line-height:1.5}
+label{font-size:13px;color:#ccc;display:block;margin:10px 0 4px}
+input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #444;background:#111;color:#fff;font-size:15px}
+.linha{display:flex;gap:10px}
+.linha div{flex:1}
+.btn{width:100%;border:0;border-radius:14px;padding:14px;font-weight:800;font-size:15px;cursor:pointer;margin-top:12px}
+.btn-amarelo{background:#FFD700;color:#111}
+.btn-verde{background:#22C55E;color:#fff}
+.btn-branco{background:#fff;color:#111}
+.btn-cinza{background:#333;color:#fff}
+.pontos{background:#1A1A22;border-radius:16px;padding:12px;margin:12px 16px;display:flex;gap:10px;align-items:center}
+.seletor{display:flex;background:#1A1A22;border-radius:16px;padding:4px;margin:12px 16px 0}
+.seletor button{flex:1;border:0;padding:11px;border-radius:12px;font-weight:800;cursor:pointer;background:transparent;color:#888}
+.seletor button.on-verde{background:#22C55E;color:#fff}
+.seletor button.on-vermelho{background:#EF4444;color:#fff}
+.meta{display:flex;gap:8px;padding:10px 16px}
+.meta div{flex:1;background:#1A1A22;border-radius:12px;padding:10px;text-align:center}
+.meta b{font-size:15px;display:block}
 .meta span{font-size:11px;color:#aaa}
-.secao{padding:6px 16px}
-.secao h2{font-size:19px;margin:12px 0 10px}
-.secao h2 span{font-size:13px;color:#aaa;font-weight:400}
-.card{background:#1A1A22;border:1px solid #2A2A35;border-radius:22px;overflow:hidden;margin-bottom:14px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
-.card img{width:100%;height:150px;object-fit:cover;display:block}
-.card-conteudo{padding:14px}
-.card-topo{display:flex;justify-content:space-between;align-items:center}
-.tag{background:#FFD700;color:#111;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:800}
-.tag.verde{background:#22C55E;color:#fff}
-.info{display:flex;gap:8px;margin:8px 0;flex-wrap:wrap}
-.info span{background:#2A2A35;border-radius:20px;padding:5px 10px;font-size:12px}
-.ingredientes{font-size:13px;line-height:1.5;color:#ccc;background:#111;border-radius:12px;padding:10px;margin-top:8px}
-.modo{display:none;white-space:pre-line;font-size:13px;line-height:1.6;color:#ddd;background:#111;border-radius:12px;padding:10px;margin-top:8px}
-.botoes{display:flex;gap:8px;margin-top:10px}
-.botoes button{flex:1;border:0;border-radius:12px;padding:11px;font-weight:800;cursor:pointer;font-size:13px}
-.btn-ver{background:#fff;color:#111}
-.btn-trocar{background:#FFD700;color:#111}
-.btn-feito{background:#22C55E;color:#fff}
-.btn-feito.feito{background:#555}
-/* BONEQUINHO ANIMADO */
-.exercicio{background:linear-gradient(135deg,#1E1E28,#14141A);border:1px solid #FFD70044;border-radius:22px;padding:16px;margin-bottom:14px;display:flex;gap:14px;align-items:center}
-.boneco{width:84px;height:110px;flex-shrink:0;background:#111;border-radius:16px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-.boneco svg{width:70px;height:90px}
-.exercicio b{font-size:16px}
-.exercicio p{font-size:12px;color:#aaa;line-height:1.4;margin-top:3px}
-.exercicio .tempo{background:#FFD700;color:#111;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:800;display:inline-block;margin-top:6px}
-.exercicio button{background:#fff;color:#111;border:0;border-radius:10px;padding:8px 12px;font-weight:800;cursor:pointer;margin-top:8px;width:100%}
+.exercicio{background:#1A1A22;border-radius:16px;padding:12px;margin-bottom:10px;display:flex;gap:10px;align-items:center}
+.boneco{width:60px;height:75px;background:#111;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:34px;flex-shrink:0}
+.exercicio button{background:#fff;color:#111;border:0;border-radius:10px;padding:8px;font-weight:800;width:100%;margin-top:6px;cursor:pointer}
 .exercicio button.feito{background:#22C55E;color:#fff}
-.exercicio.feito{border-color:#22C55E}
-/* ANIMAÇÕES DOS BONECOS */
-@keyframes flexao{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
-@keyframes agacha{0%,100%{transform:translateY(0)}50%{transform:translateY(14px) scaleY(.85)}}
-@keyframes abdominal{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-18deg)}}
-@keyframes prancha{0%,100%{transform:translateX(0)}25%{transform:translateX(1px)}75%{transform:translateX(-1px)}}
-@keyframes polichinelo{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.08) scaleX(1.08)}}
-.anim-flexao{animation:flexao 1.2s infinite ease-in-out}
-.anim-agacha{animation:agacha 1.2s infinite ease-in-out}
-.anim-abdominal{animation:abdominal 1.2s infinite ease-in-out;transform-origin:bottom center}
-.anim-prancha{animation:prancha .3s infinite}
-.anim-polichinelo{animation:polichinelo .8s infinite ease-in-out}
-.agua{background:#0E2A3A;border:1px solid #0284C7;border-radius:20px;padding:14px;display:flex;align-items:center;gap:12px}
-.agua button{width:36px;height:36px;border-radius:50%;border:0;background:#0284C7;color:#fff;font-size:20px;cursor:pointer;font-weight:800}
-.lista-compra{background:#1A1A22;border-radius:20px;padding:14px}
-.lista-compra label{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid #333;font-size:14px;cursor:pointer}
-.menu{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;border-top:1px solid #333;padding:8px;z-index:10}
-.menu button{flex:1;border:0;background:none;padding:8px;font-size:12px;cursor:pointer;color:#888}
-.menu button.ativo{color:#FFD700;font-weight:800}
-.dica{background:#2A2200;border:1px solid #FFD70055;border-radius:16px;padding:12px;font-size:13px;line-height:1.5;margin:0 16px}
 .pagina{display:none}
 .pagina.ativa{display:block}
-input[type=number]{width:70px;padding:8px;border:1px solid #444;border-radius:10px;font-weight:800;text-align:center;background:#111;color:#fff}
-.peso-box{background:#1A1A22;border-radius:20px;padding:14px;display:flex;gap:10px;align-items:center;justify-content:space-between}
-.premio{border:2px dashed #FFD700;border-radius:16px;padding:12px;text-align:center;margin:10px 16px;background:#1A1A22}
-.premio b{color:#FFD700}
+.menu{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;border-top:1px solid #333;padding:8px;z-index:99}
+.menu button{flex:1;border:0;background:none;padding:8px;font-size:12px;cursor:pointer;color:#888}
+.menu button.ativo{color:#FFD700;font-weight:800}
+.agua{background:#0E2A3A;border-radius:16px;padding:12px;display:flex;align-items:center;gap:10px}
+.agua button{width:36px;height:36px;border-radius:50%;border:0;background:#0284C7;color:#fff;font-size:20px;cursor:pointer}
+.horario{background:#111;border-radius:12px;padding:10px;margin-top:8px;font-size:13px;line-height:1.7}
+.horario b{color:#FFD700}
+.aviso-topo{position:fixed;top:10px;left:10px;right:10px;background:#FFD700;color:#111;border-radius:12px;padding:12px;font-weight:800;text-align:center;z-index:999;display:none}
+.aviso-saude{background:#FFF3CD;color:#111;border-radius:16px;padding:14px;margin:16px;font-size:12px;line-height:1.6;text-align:center;border:2px solid #FFC107}
+@keyframes pula{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.pulando{animation:pula 1s infinite}
 </style>
 </head>
 <body>
-<div class="topo">
-<small>👑 VAI DE BOA FIT • PREMIUM</small>
-<h1>Comer bem,<br>treinar em casa<br>e ganhar pontos.</h1>
-<p>Sem academia. Sem dieta maluca. Um passo de cada vez, vai de boa!</p>
+<div class="aviso-topo" id="avisoTopo"></div>
+
+<!-- TELA CADASTRO -->
+<div id="telaCadastro">
+<div class="topo"><h1>👋 Bem-vindo ao Vai de Boa Fit</h1><p>Antes de tudo, me fala sobre você. Eu calculo tudo pra você.</p></div>
+<div class="card">
+<h2>📝 Seu Cadastro - 1 minuto</h2>
+<label>Seu nome</label><input id="cNome" placeholder="Ex: André">
+<label>Seu peso (kg)</label><input id="cPeso" type="number" placeholder="Ex: 85" value="85">
+<div class="linha"><div><label>Altura (m)</label><input id="cAltura" type="number" step="0.01" placeholder="1,75" value="1.75"></div><div><label>Idade</label><input id="cIdade" type="number" placeholder="35" value="35"></div></div>
+<label>Você é diabético?</label><select id="cDiabetico"><option value="nao">Não</option><option value="sim">Sim, sou diabético</option></select>
+<label>Tem intolerância a lactose?</label><select id="cLactose"><option value="nao">Não</option><option value="sim">Sim, não posso leite / queijo</option></select>
+<label>Que horas você acorda?</label><input id="cAcorda" type="time" value="06:00">
+<label>Que horas você quer treinar?</label><input id="cTreino" type="time" value="06:30">
+<label>Qual seu objetivo?</label><select id="cObjetivo"><option value="emagrecer">Quero Emagrecer</option><option value="engordar">Quero Engordar / Ganhar massa</option><option value="manter">Só quero manter e ficar saudável</option></select>
+<button class="btn btn-amarelo" onclick="salvarCadastro()">✅ Calcular meu plano - Vai de Boa!</button>
+<p style="font-size:12px;color:#888;margin-top:8px">Seus dados ficam só no seu celular. Ninguém vê.</p>
+</div>
 </div>
 
-<div class="pontos-bar">
-<div class="trofeu">🏆</div>
-<div style="flex:1"><b><span id="totalPontos">0</span> pontos Vai de Boa</b><br><small id="nivelTxt">Nível: Começando • Falta 7 pra Bronze</small><div class="barra-progresso"><div id="barraPontos" style="width:0%"></div></div></div>
-<div style="text-align:center"><b style="font-size:24px;color:#FFD700" id="sequencia">🔥 0</b><br><small>dias seguidos</small></div>
+<!-- TELA PRINCIPAL -->
+<div id="telaPrincipal" style="display:none">
+<div class="topo"><h1>Olá, <span id="olaNome">Dudu</span>! 👋</h1><p id="resumoCadastro"></p></div>
+
+<div class="card" style="border-color:#FFD700">
+<h2>🧮 Seu Plano Calculado</h2>
+<p id="planoCalculado"></p>
+<div class="horario" id="horarioCalculado"></div>
+<button class="btn btn-branco" onclick="editarCadastro()">✏️ Editar meu cadastro</button>
 </div>
-<div class="niveis">
-<div id="nvBronze"><b>🥉 Bronze</b>7 pts</div>
-<div id="nvPrata"><b>🥈 Prata</b>15 pts</div>
-<div id="nvOuro"><b>🥇 OURO</b>30 pts</div>
-</div>
-<div class="premio" id="premioTxt">🎁 <b>Meta do mês:</b> 30 pontos = Treino Avançado + Receita Secreta do Taki desbloqueados!</div>
+
+<div class="pontos"><div style="font-size:30px">🏆</div><div style="flex:1"><b><span id="txtPontos">0</span> pontos</b><br><small id="txtNivel">Nível: Começando</small></div><div><b id="txtSeq" style="color:#FFD700">🔥 0</b></div></div>
 
 <div class="seletor">
-<button id="btnEmagrecer" class="ativo-emagrecer" onclick="trocarObjetivo('emagrecer')">🥗 Quero Emagrecer</button>
-<button id="btnEngordar" onclick="trocarObjetivo('engordar')">🍗 Quero Engordar</button>
+<button id="btnEmagrecer" onclick="trocarObjetivo('emagrecer')">🥗 Emagrecer</button>
+<button id="btnEngordar" onclick="trocarObjetivo('engordar')">🍗 Engordar</button>
+<button id="btnManter" onclick="trocarObjetivo('manter')">⚖️ Manter</button>
 </div>
 
 <div id="pagHoje" class="pagina ativa">
 <div class="meta">
-<div><span>🔥 CALORIAS</span><b id="totalCal">1.580 kcal</b><span id="metaCal">Meta 1.600</span></div>
-<div><span>💧 ÁGUA</span><b><span id="coposNum">0</span> / 8</b><span>+1 ponto se bater 8</span></div>
-<div><span>✅ REFEIÇÕES</span><b><span id="feitasNum">0</span> / 4</b><span>+1 ponto se fizer 4</span></div>
+<div><span>🔥 CALORIAS</span><b id="txtCal">-</b><span id="txtMetaCal">-</span></div>
+<div><span>💧 ÁGUA</span><b><span id="txtCopos">0</span> / <span id="txtMetaCopos">8</span></b><span>+1 ponto</span></div>
+<div><span>✅ REFEIÇÕES</span><b><span id="txtFeitas">0</span> / 4</b><span>+1 ponto</span></div>
 </div>
-<div class="secao"><h2>🍽️ Cardápio de Hoje <span id="diaSemana"></span></h2><div id="listaRefeicoes"></div></div>
-<div class="dica"><b>💡 Dica do Taki:</b> <span id="dicaDia"></span></div>
-<div class="secao"><h2>💧 Água do dia</h2><div class="agua"><div style="font-size:32px">🥤</div><div style="flex:1"><b><span id="coposNum2">0</span> copos</b><br><small>Meta 8 copos</small></div><button onclick="mudarAgua(-1)">-</button><button onclick="mudarAgua(1)">+</button></div></div>
+<div class="card"><h2>🍽️ Cardápio de Hoje - Feito pra você</h2><p id="avisoDieta" style="color:#FFD700;font-weight:800"></p><div id="listaRefeicoes"></div></div>
+<div class="card"><h2>💧 Sua Água de Hoje</h2><p id="txtAguaInfo"></p><div class="agua" style="margin-top:10px"><div style="font-size:28px">🥤</div><div style="flex:1"><b><span id="txtCopos2">0</span> copos de 250ml</b><br><small id="txtAguaFalta"></small></div><button onclick="mudarAgua(-1)">-</button><button onclick="mudarAgua(1)">+</button></div><button class="btn btn-verde" onclick="beberAguaAgora()">💧 Bebi 1 copo agora - 250ml</button></div>
 </div>
 
 <div id="pagTreino" class="pagina">
-<div class="secao"><h2>🏠 Calistenia em Casa <span>• 20 min • Bonequinho te ensinando</span></h2><p style="font-size:13px;color:#aaa;margin-bottom:12px">Olha o bonequinho fazendo. Copia ele. Descansa 30 seg entre cada um. Fez os 5, ganha +1 ponto.</p><div id="listaTreino"></div>
-<div class="card"><div class="card-conteudo"><b>⏱️ Treino completo de hoje</b><p style="font-size:13px;color:#aaa;margin-top:6px;line-height:1.5">1. Aquecimento 2 min<br>2. Faz os 5 exercícios<br>3. Repete 3 vezes<br>4. Alongamento</p><div class="botoes"><button class="btn-feito" onclick="concluirTreinoDia(this)">🏆 Concluir treino do dia +1 ponto</button></div></div></div>
-</div>
+<div class="card"><h2>🏠 Treino de Hoje - Calistenia</h2><p>Olha o bonequinho e copia. No seu ritmo.</p><div id="listaTreino" style="margin-top:10px"></div><button class="btn btn-verde" onclick="concluirTreino()">🏆 Concluir treino +1 ponto</button></div>
 </div>
 
-<div id="pagCompras" class="pagina">
-<div class="secao"><h2>🛒 Lista de Compras da Semana</h2><div class="lista-compra" id="listaCompras"></div></div>
-<div class="secao"><h2>⚖️ Meu Peso</h2><div class="peso-box"><div><b>Peso atual</b><br><small>Se pesa 1x por semana</small></div><div><input type="number" id="pesoInput" value="78" step="0.1"> kg <button onclick="salvarPeso()" style="border:0;background:#FFD700;color:#111;border-radius:10px;padding:8px 12px;font-weight:800;cursor:pointer">Salvar</button></div></div><p id="pesoMsg" style="font-size:13px;color:#22C55E;margin-top:8px"></p></div>
+<div id="pagAlertas" class="pagina">
+<div class="card"><h2>🔔 Seus Alertas - Já calculados pra você</h2><p>Não é você que escolhe, sou eu que calculo pela sua rotina.</p><div class="horario" id="alertasCalculados"></div>
+<label>Alertas ligados?</label><select id="alertasLigados"><option value="sim">Sim, pode me avisar</option><option value="nao">Não</option></select>
+<button class="btn btn-amarelo" onclick="salvarAlertas()">💾 Salvar alertas</button>
+<button class="btn btn-verde" onclick="testarAlerta()">🔔 Testar agora como vai apitar</button>
+<button class="btn btn-branco" onclick="pedirPermissao()">📱 Permitir notificação</button>
+<p id="msgAlerta" style="font-size:13px;color:#22C55E;margin-top:8px"></p>
+</div>
 </div>
 
 <div id="pagReceitas" class="pagina">
-<div class="secao"><h2>📖 Todas as Receitas</h2><div id="todasReceitas"></div></div>
-<div class="secao" id="secaoPremio" style="display:none"><h2>🔓 Receita Secreta Desbloqueada - 30 pontos!</h2><div class="card"><div class="card-conteudo"><b>🥇 Moqueca do Taki - Caraguatatuba</b><p style="font-size:13px;color:#aaa;margin-top:6px">Peixe fresco, leite de coco, dendê, pimentão. Receita que só quem chegou no OURO ganha. Parabéns, lenda!</p></div></div></div>
+<div class="card"><h2>📖 Receitas pra você</h2><div id="todasReceitas"></div></div>
+<div class="card" id="cardOuro" style="display:none;border-color:#FFD700"><h2>🥇 Receita Secreta OURO</h2><p>Moqueca do Taki - Peixe fresco, leite de coco, dendê. Você desbloqueou!</p></div>
 </div>
 
-<div class="menu">
+</div>
+
+<div class="menu" id="menuPrincipal" style="display:none">
 <button class="ativo" onclick="mostrarPagina('pagHoje',this)">🏠<br>Hoje</button>
 <button onclick="mostrarPagina('pagTreino',this)">💪<br>Treino</button>
-<button onclick="mostrarPagina('pagCompras',this)">🛒<br>Compras</button>
+<button onclick="mostrarPagina('pagAlertas',this)">🔔<br>Alertas</button>
 <button onclick="mostrarPagina('pagReceitas',this)">📖<br>Receitas</button>
 </div>
 
+<!-- AVISO DE SAÚDE - NÃO APAGAR - FICA SEMPRE NO FINAL -->
+<div class="aviso-saude">
+<b>⚠️ ATENÇÃO - AVISO IMPORTANTE</b><br>
+Este aplicativo <b>NÃO substitui avaliação médica, nutricional ou de um profissional de saúde.</b><br>
+As receitas, calorias, quantidade de água e exercícios aqui são apenas <b>sugestões gerais de organização e bem-estar</b>, não são prescrição médica e não são receita para você.<br><br>
+Se você é <b>diabético, hipertenso, tem doença no coração, nos rins, está grávida, tem alergia, intolerância ou qualquer doença</b>, procure seu médico antes de mudar sua alimentação ou começar a treinar.<br><br>
+<b>Procure seu médico para melhores resultados.</b> Se sentir tontura, dor, falta de ar ou mal-estar, pare na hora e procure atendimento médico.<br>
+<small>Vai de Boa • Feito para ajudar você a se organizar, não para substituir seu médico.</small>
+</div>
+
 <script>
-let objetivo='emagrecer';
-let copos=0, feitas=0;
-let pontos=parseInt(localStorage.getItem('vdb_pontos')||'0');
-let ultimoDia=localStorage.getItem('vdb_ultimoDia')||'';
-let sequencia=parseInt(localStorage.getItem('vdb_seq')||'0');
-let pontosHoje=JSON.parse(localStorage.getItem('vdb_pontosHoje')||'{}');
-let hojeKey=new Date().toDateString();
-if(ultimoDia!==hojeKey){ pontosHoje={}; localStorage.setItem('vdb_pontosHoje',JSON.stringify(pontosHoje)); }
+var cadastro=null;
+var objetivo='emagrecer';
+var copos=0, feitas=0;
+var pontos=parseInt(localStorage.getItem('vdb_pontos')||'0');
+var pontosHoje={};
+try{pontosHoje=JSON.parse(localStorage.getItem('vdb_pontosHoje')||'{}');}catch(e){}
+var hojeKey=new Date().toDateString();
+if(localStorage.getItem('vdb_data')!==hojeKey){pontosHoje={}; localStorage.setItem('vdb_data',hojeKey);}
 
-function bonecoFlexao(){return `<svg viewBox="0 0 70 90"><g class="anim-flexao"><circle cx="35" cy="12" r="8" fill="#FFD700"/><line x1="35" y1="20" x2="35" y2="45" stroke="#fff" stroke-width="5" stroke-linecap="round"/><line x1="35" y1="28" x2="15" y2="48" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="35" y1="28" x2="55" y2="48" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="35" y1="45" x2="20" y2="72" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="35" y1="45" x2="50" y2="72" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g><line x1="5" y1="78" x2="65" y2="78" stroke="#FF6B35" stroke-width="3"/></svg>`}
-function bonecoAgacha(){return `<svg viewBox="0 0 70 90"><g class="anim-agacha"><circle cx="35" cy="12" r="8" fill="#FFD700"/><line x1="35" y1="20" x2="35" y2="45" stroke="#fff" stroke-width="5" stroke-linecap="round"/><line x1="35" y1="28" x2="15" y2="40" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="35" y1="28" x2="55" y2="40" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="35" y1="45" x2="18" y2="70" stroke="#fff" stroke-width="5" stroke-linecap="round"/><line x1="35" y1="45" x2="52" y2="70" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g></svg>`}
-function bonecoAbdominal(){return `<svg viewBox="0 0 70 90"><g class="anim-abdominal"><circle cx="50" cy="18" r="8" fill="#FFD700"/><line x1="45" y1="26" x2="30" y2="48" stroke="#fff" stroke-width="5" stroke-linecap="round"/><line x1="30" y1="48" x2="12" y2="70" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="30" y1="48" x2="48" y2="68" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g><line x1="5" y1="75" x2="65" y2="75" stroke="#FF6B35" stroke-width="3"/></svg>`}
-function bonecoPrancha(){return `<svg viewBox="0 0 70 90"><g class="anim-prancha"><circle cx="15" cy="30" r="7" fill="#FFD700"/><line x1="22" y1="32" x2="48" y2="32" stroke="#fff" stroke-width="5" stroke-linecap="round"/><line x1="30" y1="35" x2="28" y2="60" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="48" y1="35" x2="55" y2="60" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g><line x1="5" y1="68" x2="65" y2="68" stroke="#FF6B35" stroke-width="3"/></svg>`}
-function bonecoPolichinelo(){return `<svg viewBox="0 0 70 90"><g class="anim-polichinelo"><circle cx="35" cy="12" r="8" fill="#FFD700"/><line x1="35" y1="20" x2="35" y2="45" stroke="#fff" stroke-width="5" stroke-linecap="round"/><line x1="35" y1="25" x2="12" y2="12" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="35" y1="25" x2="58" y2="12" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="35" y1="45" x2="18" y2="72" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="35" y1="45" x2="52" y2="72" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g></svg>`}
+function mostrarAviso(t){var a=document.getElementById('avisoTopo'); a.innerText=t; a.style.display='block'; setTimeout(function(){a.style.display='none';},4000);}
 
-let dados={
-emagrecer:{
- total:'1.580 kcal', meta:'Meta 1.600', dica:'Não precisa cortar tudo. Come um pouco menos e bebe água antes. Já muda tudo.',
- refeicoes:[
-  {hora:'☀️ CAFÉ • 7h', nome:'Omelete de 2 ovos + mamão', cal:'320 kcal', tempo:'10 min', img:'https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=800', ing:'<b>Ingredientes:</b><br>• 2 ovos • Queijo • Tomate • Mamão • Café sem açúcar', modo:'1. Bate os ovos\n2. Frigideira sem óleo\n3. Queijo e tomate, dobra\n4. Come com mamão'},
-  {hora:'🥗 ALMOÇO • 12h', nome:'Frango grelhado + arroz + salada', cal:'480 kcal', tempo:'20 min', img:'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800', ing:'<b>Ingredientes:</b><br>• 150g frango • 3 col arroz • Feijão • Salada à vontade', modo:'1. Grelha frango com limão\n2. 3 col arroz só\n3. Salada pode repetir\n4. Água antes de comer'},
-  {hora:'🍌 LANCHE • 16h', nome:'Banana + aveia + canela', cal:'180 kcal', tempo:'3 min', img:'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=800', ing:'<b>Ingredientes:</b><br>• 1 banana • 2 col aveia • Canela', modo:'1. Amassa banana\n2. Mistura aveia e canela\n3. Come devagar'},
-  {hora:'🍲 JANTAR • 19h', nome:'Sopa de legumes + frango', cal:'350 kcal', tempo:'25 min', img:'https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800', ing:'<b>Ingredientes:</b><br>• Abóbora, cenoura, chuchu • Frango desfiado', modo:'1. Cozinha legumes\n2. Bate metade\n3. Mistura frango\n4. 2 conchas, sem pão'},
- ],
- treino:[
-  {boneco:bonecoFlexao(), nome:'Flexão de braço', desc:'Olha o bonequinho: desce devagar, sobe forte. De joelho se precisar.', tempo:'3 x 10 repetições'},
-  {boneco:bonecoAgacha(), nome:'Agachamento', desc:'Olha o bonequinho: desce como se fosse sentar, bumbum pra trás.', tempo:'3 x 15 repetições'},
-  {boneco:bonecoAbdominal(), nome:'Abdominal', desc:'Olha o bonequinho: sobe o tronco, não puxa o pescoço.', tempo:'3 x 15 repetições'},
-  {boneco:bonecoPrancha(), nome:'Prancha', desc:'Olha o bonequinho: fica retinho, sem deixar o bumbum subir.', tempo:'3 x 30 segundos'},
-  {boneco:bonecoPolichinelo(), nome:'Polichinelo', desc:'Olha o bonequinho: abre braço e perna junto, no seu ritmo.', tempo:'3 x 20 repetições'},
- ],
- compras:['Ovos 1 dúzia','Frango 1kg','Arroz 1kg','Feijão 500g','Alface, tomate, cenoura','Banana 6 un','Mamão 1 un','Aveia 500g','Abóbora, chuchu','Café']
-},
-engordar:{
- total:'2.850 kcal', meta:'Meta 2.800', dica:'Pra engordar com saúde, come mais vezes e capricha no arroz, batata e pasta de amendoim.',
- refeicoes:[
-  {hora:'☀️ CAFÉ • 7h', nome:'Vitamina banana + aveia + pasta amendoim', cal:'550 kcal', tempo:'5 min', img:'https://images.unsplash.com/photo-1553530666-ba11a7da3888?w=800', ing:'<b>Ingredientes:</b><br>• 2 bananas • Leite • 3 col aveia • Pasta amendoim', modo:'1. Bate tudo\n2. Bebe devagar\n3. Pão com queijo junto'},
-  {hora:'🍗 ALMOÇO • 12h', nome:'Arroz + feijão + frango + batata', cal:'850 kcal', tempo:'25 min', img:'https://images.unsplash.com/photo-1604908176997-125f25cc6f0d?w=800', ing:'<b>Ingredientes:</b><br>• 200g frango • 5 col arroz • Batata • Salada com azeite', modo:'1. Capricha arroz e batata\n2. Frango bem temperado\n3. Salada com azeite'},
-  {hora:'🥜 LANCHE • 16h', nome:'Sanduíche de frango + suco', cal:'450 kcal', tempo:'10 min', img:'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=800', ing:'<b>Ingredientes:</b><br>• Pão • Frango desfiado • Queijo • Suco laranja', modo:'1. Monta bem recheado\n2. Esquenta pra derreter\n3. Bebe suco junto'},
-  {hora:'🍲 JANTAR • 19h', nome:'Macarrão com carne moída + queijo', cal:'750 kcal', tempo:'25 min', img:'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=800', ing:'<b>Ingredientes:</b><br>• Macarrão • Carne moída • Molho • Queijo', modo:'1. Cozinha macarrão\n2. Refoga carne com molho\n3. Mistura, queijo por cima'},
- ],
- treino:[
-  {boneco:bonecoFlexao(), nome:'Flexão de braço', desc:'Des
+function salvarCadastro(){
+ var nome=document.getElementById('cNome').value||'Dudu';
+ var peso=parseFloat(document.getElementById('cPeso').value)||85;
+ var altura=parseFloat(document.getElementById('cAltura').value)||1.75;
+ var idade=parseInt(document.getElementById('cIdade').value)||35;
+ var diabetico=document.getElementById('cDiabetico').value;
+ var lactose=document.getElementById('cLactose').value;
+ var acorda=document.getElementById('cAcorda').value||'06:00';
+ var treino=document.getElementById('cTreino').value||'06:30';
+ var obj=document.getElementById('cObjetivo').value;
+ cadastro={nome:nome,peso:peso,altura:altura,idade:idade,diabetico:diabetico,lactose:lactose,acorda:acorda,treino:treino,objetivo:obj};
+ localStorage.setItem('vdb_cadastro',JSON.stringify(cadastro));
+ objetivo=obj;
+ aplicarCadastro();
+}
+function editarCadastro(){
+ document.getElementById('telaCadastro').style.display='block';
+ document.getElementById('telaPrincipal').style.display='none';
+ document.getElementById('menuPrincipal').style.display='none';
+ if(cadastro){
+  document.getElementById('cNome').value=cadastro.nome;
+  document.getElementById('cPeso').value=cadastro.peso;
+  document.getElementById('cAltura').value=cadastro.altura;
+  document.getElementById('cIdade').value=cadastro.idade;
+  document.getElementById('cDiabetico').value=cadastro.diabetico;
+  document.getElementById('cLactose').value=cadastro.lactose;
+  document.getElementById('cAcorda').value=cadastro.acorda;
+  document.getElementById('cTreino').value=cadastro.treino;
+  document.getElementById('cObjetivo').value=cadastro.objetivo;
+ }
+}
+function somaHora(hora, addMin){
+ var parts=hora.split(':'); var d=new Date(); d.setHours(parseInt(parts[0]), parseInt(parts[1])+addMin,0,0);
+ return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+}
+function calcularPlano(){
+ var imc=cadastro.peso/(cadastro.altura*cadastro.altura);
+ var pesoIdealMin=18.5*cadastro.altura*cadastro.altura;
+ var pesoIdealMax=24.9*cadastro.altura*cadastro.altura;
+ var aguaMl=Math.round(cadastro.peso*35);
+ var coposTotal=Math.ceil(aguaMl/250);
+ var tmb=Math.round(10*cadastro.peso + 6.25*(cadastro.altura*100) -5*cadastro.idade +5);
+ var calEmagrecer=tmb-300;
+ var calEngordar=tmb+400;
+ var calManter=tmb;
+ var calAtual=objetivo==='emagrecer'?calEmagrecer:objetivo==='engordar'?calEngordar:calManter;
+ var hAgua1=cadastro.acorda;
+ var hCafe=somaHora(cadastro.acorda,30);
+ var hAlmoco=somaHora(cadastro.acorda,360);
+ var hLanche=somaHora(cadastro.acorda,540);
+ var hJantar=somaHora(cadastro.acorda,720);
+ var hAguaFim=somaHora(cadastro.acorda,900);
+ return {imc:imc,pesoIdealMin:pesoIdealMin,pesoIdealMax:pesoIdealMax,aguaMl:aguaMl,coposTotal:coposTotal,tmb:tmb,calAtual:calAtual,calEmagrecer:calEmagrecer,calEngordar:calEngordar,calManter:calManter,hAgua1:hAgua1,hCafe:hCafe,hAlmoco:hAlmoco,hLanche:hLanche,hJantar:hJantar,hAguaFim:hAguaFim};
+}
+function aplicarCadastro(){
+ if(!cadastro) return;
+ document.getElementById('telaCadastro').style.display='none';
+ document.getElementById('telaPrincipal').style.display='block';
+ document.getElementById('menuPrincipal').style.display='flex';
+ var p=calcularPlano();
+ document.getElementById('olaNome').innerText=cadastro.nome;
+ var classImc=p.imc<18.5?'Abaixo do peso':p.imc<25?'Peso normal':p.imc<30?'Acima do peso':'Obesidade';
+ document.getElementById('resumoCadastro').innerText=cadastro.peso+' kg • '+cadastro.altura+'m • '+cadastro.idade+' anos • Acorda '+cadastro.acorda+' • Treina '+cadastro.treino;
+ document.getElementById('planoCalculado').innerHTML=
+  '👤 <b>'+cadastro.nome+'</b> - IMC: <b>'+p.imc.toFixed(1)+' ('+classImc+')</b><br>'+
+  '⚖️ Seu peso ideal: <b>'+p.pesoIdealMin.toFixed(0)+' a '+p.pesoIdealMax.toFixed(0)+' kg</b><br>'+
+  '💧 Sua água por dia: <b>'+p.aguaMl+' ml</b> = '+p.coposTotal+' copos de 250ml (seu peso: '+cadastro.peso+' x 35ml)<br>'+
+  '🔥 Suas calorias pra '+objetivo+': <b>'+p.calAtual+' kcal</b><br>'+
+  (cadastro.diabetico==='sim'?'🩸 <b>Cardápio DIABÉTICO ativado:</b> sem açúcar, sem suco, sem pão branco.<br>':'')+
+  (cadastro.lactose==='sim'?'🥛 <b>Sem LACTOSE ativado:</b> sem leite, sem queijo.<br>':'');
+ document.getElementById('horarioCalculado').innerHTML=
+  '<b>Sua rotina calculada:</b><br>'+
+  '⏰ '+p.hAgua1+' - Acordou: 1 copo de água 250ml<br>'+
+  '☕ '+p.hCafe+' - Café da manhã<br>'+
+  '💧 De 1h em 1h: 1 copo de água<br>'+
+  '🍽️ '+p.hAlmoco+' - Almoço<br>'+
+  '🍌 '+p.hLanche+' - Lanche<br>'+
+  '🍲 '+p.hJantar+' - Jantar<br>'+
+  '💧 '+p.hAguaFim+' - Última água do dia';
+ document.getElementById('txtCal').innerText=p.calAtual+' kcal';
+ document.getElementById('txtMetaCal').innerText='Meta do dia';
+ document.getElementById('txtMetaCopos').innerText=p.coposTotal;
+ document.getElementById('txtAguaInfo').innerText='Você pesa '+cadastro.peso+'kg, então precisa de '+p.aguaMl+'ml por dia. São '+p.coposTotal+' copos de 250ml. 1 copo a cada 1 hora, das '+p.hAgua1+' até '+p.hAguaFim+'.';
+ document.getElementById('alertasCalculados').innerHTML=
+  '⏰ '+p.hAgua1+' - Acordou: Beber água<br>'+
+  '💪 '+cadastro.treino+' - Hora de treinar!<br>'+
+  '☕ '+p.hCafe+' - Café da manhã<br>'+
+  '🍽️ '+p.hAlmoco+' - Almoço<br>'+
+  '🍌 '+p.hLanche+' - Lanche<br>'+
+  '🍲 '+p.hJantar+' - Jantar<br>'+
+  '💧 A cada 1h - Beber água';
+ document.getElementById('btnEmagrecer').className=objetivo==='emagrecer'?'on-verde':'';
+ document.getElementById('btnEngordar').className=objetivo==='engordar'?'on-vermelho':'';
+ document.getElementById('btnManter').className=objetivo==='manter'?'on-verde':'';
+ render();
+ atualizarPontos();
+}
+function getReceitas(){
+ var diab=cadastro.diabetico==='sim';
+ var lac=cadastro.lactose==='sim';
+ var base={
+  emagrecer:[
+   {nome: diab?'Omelete + mamao (sem acucar)':'Omelete de 2 ovos + mamao', cal:'320 kcal', ing: lac?'2 ovos, tomate, mamao, cafe sem acucar (sem queijo)':'2 ovos, queijo, tomate, mamao, cafe sem acucar'},
+   {nome:'Frango grelhado + arroz + salada', cal:'480 kcal', ing:'150g frango, 3 col arroz, feijao, salada a vontade'},
+   {nome: diab?'Banana pequena + aveia':'Banana + aveia + canela', cal:'180 kcal', ing:'1 banana, 2 col aveia, canela'},
+   {nome:'Sopa de legumes + frango', cal:'350 kcal', ing:'Abobora, cenoura, chuchu, frango desfiado'}
+  ],
+  engordar:[
+   {nome: diab?'Vitamina de banana + aveia (sem mel)':'Vitamina banana + aveia + pasta amendoim', cal:'550 kcal', ing: lac?'2 bananas, leite de aveia, aveia, pasta amendoim':'2 bananas, leite, aveia, pasta amendoim'},
+   {nome:'Arroz + feijao + frango + batata', cal:'850 kcal', ing:'200g frango, 5 col arroz, batata, salada com azeite'},
+   {nome:'Sanduiche de frango + suco', cal:'450 kcal', ing: lac?'Pao, frango, suco natural (sem queijo)':'Pao, frango, queijo, suco natural'},
+   {nome:'Macarrao com carne moida + queijo', cal:'750 kcal', ing: lac?'Macarrao, carne moida, molho (sem queijo)':'Macarrao, carne moida, molho, queijo'}
+  ],
+  manter:[
+   {nome:'Tapioca + ovo + fruta', cal:'380 kcal', ing:'Tapioca, 1 ovo, fruta'},
+   {nome:'Peixe grelhado + pure + salada', cal:'520 kcal', ing:'Peixe, pure batata, salada'},
+   {nome:'Iogurte + granola', cal:'220 kcal', ing: lac?'Iogurte sem lactose + granola':'Iogurte + granola'},
+   {nome:'Omelete + salada', cal:'400 kcal', ing:'2 ovos, salada, tomate'}
+  ]
+ };
+ return base[objetivo]||base.emagrecer;
+}
+function getTreino(){
+ return [
+  {emoji:'💪', nome:'Flexao de braco', desc:'Desce devagar, sobe forte.', tempo:'3 x 10'},
+  {emoji:'🦵', nome:'Agachamento', desc:'Desce como se fosse sentar.', tempo:'3 x 15'},
+  {emoji:'🔥', nome:'Abdominal', desc:'Sobe o tronco, nao puxa pescoco.', tempo:'3 x 15'},
+  {emoji:'🧱', nome:'Prancha', desc:'Fica retinho.', tempo:'3 x 30 seg'},
+  {emoji:'🏃', nome:'Polichinelo', desc:'Abre braco e perna junto.', tempo:'3 x 20'}
+ ];
+}
+function render(){
+ var rec=getReceitas();
+ var html='';
+ for(var i=0;i<rec.length;i++){ html+='<div class="card" style="margin:8px 0"><b>'+rec[i].nome+'</b><br><span style="font-size:12px;color:#aaa">'+rec[i].cal+'</span><p>'+rec[i].ing+'</p><button class="btn btn-verde" style="padding:10px" onclick="marcarFeito('+i+',this)">✅ Comi!</button></div>'; }
+ document.getElementById('listaRefeicoes').innerHTML=html;
+ var tr=getTreino();
+ var ht='';
+ for(var j=0;j<tr.length;j++){ ht+='<div class="exercicio"><div class="boneco pulando">'+tr[j].emoji+'</div><div style="flex:1"><b>'+tr[j].nome+'</b><p style="font-size:12px;color:#aaa">'+tr[j].desc+'</p><span style="background:#FFD700;color:#111;border-radius:20px;padding:2px 8px;font-size:11px;font-weight:800">'+tr[j].tempo+'</span><button onclick="marcarExercicio(this)">Marcar como feito</button></div></div>'; }
+ document.getElementById('listaTreino').innerHTML=ht;
+ var hr='';
+ for(var k=0;k<rec.length;k++){ hr+='<div class="card" style="margin:6px 0"><b>'+rec[k].nome+'</b><p>'+rec[k].ing+'</p></div>'; }
+ document.getElementById('todasReceitas').innerHTML=hr;
+ var aviso='';
+ if(cadastro.diabetico==='sim') aviso+='🩸 Cardápio DIABÉTICO - sem açúcar. ';
+ if(cadastro.lactose==='sim') aviso+='🥛 Sem LACTOSE. ';
+ document.getElementById('avisoDieta').innerText=aviso;
+}
+function trocarObjetivo(o){
+ objetivo=o; cadastro.objetivo=o; localStorage.setItem('vdb_cadastro',JSON.stringify(cadastro));
+ feitas=0; document.getElementById('txtFeitas').innerText='0';
+ aplicarCadastro();
+ mostrarAviso('Mudou pra '+o);
+}
+function marcarFeito(i,btn){
+ if(btn.innerText.indexOf('Comido')>-1) return;
+ btn.innerText='✅ Comido!'; btn.style.background='#555';
+ feitas++; document.getElementById('txtFeitas').innerText=feitas;
+ if(feitas===4) ganharPonto('refeicoes','Você fez as 4 refeições!');
+}
+function marcarExercicio(btn){
+ if(btn.innerText.indexOf('Feito')>-1) return;
+ btn.innerText='✅ Feito!'; btn.className='feito'; btn.style.background='#22C55E';
+}
+function concluirTreino(){
+ var btns=document.querySelectorAll('#listaTreino button');
+ var f=0; for(var i=0;i<btns.length;i++){ if(btns[i].innerText.indexOf('Feito')>-1) f++; }
+ if(f<5){alert('Faz os 5 primeiro. Falta '+(5-f)); return;}
+ ganharPonto('treino','Treino completo!');
+}
+function atualizarPontos(){
+ document.getElementById('txtPontos').innerText=pontos;
+ var nivel='Começando';
+ if(pontos>=30){nivel='OURO - Lenda!'; document.getElementById('cardOuro').style.display='block';}
+ else if(pontos>=15) nivel='Prata - Falta '+(30-pontos)+' pra OURO';
+ else if(pontos>=7) nivel='Bronze - Falta '+(15-pontos)+' pra Prata';
+ else nivel='Começando - Falta '+(7-pontos)+' pra Bronze';
+ document.getElementById('txtNivel').innerText='Nível: '+nivel;
+ document.getElementById('txtSeq').innerText='🔥 '+pontos;
+}
+function ganharPonto(tipo,msg){
+ if(pontosHoje[tipo]) return;
+ pontosHoje[tipo]=true; pontos++;
+ localStorage.setItem('vdb_pontos',pontos);
+ localStorage.setItem('vdb_pontosHoje',JSON.stringify(pontosHoje));
+ atualizarPontos(); mostrarAviso('🎉 +1 PONTO! '+msg+' Você tem '+pontos);
+ if(pontos===30) alert('VOCÊ É LENDA! Chegou no OURO!');
+}
+function mudarAgua(n){
+ copos=Math.max(0,copos+n);
+ atualizarAgua();
+}
+function beberAguaAgora(){
+ copos++;
+ atualizarAgua();
+ mostrarAviso('💧 Boa! +250ml. Vai bebendo!');
+}
+function atualizarAgua(){
+ var p=calcularPlano();
+ document.getElementById('txtCopos').innerText=copos;
+ document.getElementById('txtCopos2').innerText=copos;
+ document.getElementById('txtAguaFalta').innerText='Falta '+(p.coposTotal-copos)+' copos pra bater sua meta de '+p.aguaMl+'ml';
+ if(copos>=p.coposTotal) ganharPonto('agua','Você bateu sua meta de água!');
+}
+function mostrarPagina(id,btn){
+ var pags=document.querySelectorAll('.pagina');
+ for(var i=0;i<pags.length;i++) pags[i].classList.remove('ativa');
+ document.getElementById(id).classList.add('ativa');
+ var ms=document.querySelectorAll('.menu button');
+ for(var j=0;j<ms.length;j++) ms[j].classList.remove('ativo');
+ btn.classList.add('ativo'); window.scrollTo(0,0);
+}
+function salvarAlertas(){
+ localStorage.setItem('vdb_alertasLigados',document.getElementById('alertasLigados').value);
+ document.getElementById('msgAlerta').innerText='Alertas salvos! Vou te avisar na hora certa, baseado no seu horário de acordar e treinar.';
+ pedirPermissao();
+}
+function pedirPermissao(){
+ if('Notification' in window){ Notification.requestPermission().then(function(p){ if(p==='granted') document.getElementById('msgAlerta').innerText='Permissão ok! Agora vai apitar mesmo com app fechado (se instalar na tela inicial).'; }); }
+}
+function disparar(titulo,texto){
+ mostrarAviso(titulo+' - '+texto);
+ try{if(navigator.vibrate) navigator.vibrate([200,100,200]);}catch(e){}
+ try{if('Notification' in window && Notification.permission==='granted'){ new Notification(titulo,{body:texto}); }}catch(e){}
+}
+function testarAlerta(){ disparar('Vai de Boa 💪','Teste! Assim que vai apitar na hora de treinar.'); }
+function verificarHorarios(){
+ if(!cadastro) return;
+ if(localStorage.getItem('vdb_alertasLigados')==='nao') return;
+ var agora=new Date();
+ var hh=String(agora.getHours()).padStart(2,'0')+':'+String(agora.getMinutes()).padStart(2,'0');
+ var hoje=agora.toDateString();
+ var ja={}; try{ja=JSON.parse(localStorage.getItem('vdb_avisados')||'{}');}catch(e){}
+ if(ja[hoje+hh]) return;
+ var p=calcularPlano();
+ if(hh===cadastro.treino){disparar('Vai de Boa 💪','Tá na hora de treinar, '+cadastro.nome+'! 20 min em casa.'); ja[hoje+hh]=1; localStorage.setItem('vdb_avisados',JSON.stringify(ja));}
+ else if(hh===p.hCafe){disparar('Vai de Boa ☕','Café da manhã, '+cadastro.nome+'!'); ja[hoje+hh]=1; localStorage.setItem('vdb_avisados',JSON.stringify(ja));}
+ else if(hh===p.hAlmoco){disparar('Vai de Boa 🍽️','Almoço! Olha seu cardápio.'); ja[hoje+hh]=1; localStorage.setItem('vdb_avisados',JSON.stringify(ja));}
+ else if(hh===p.hJantar){disparar('Vai de Boa 🍲','Jantar! Não pula.'); ja[hoje+hh]=1; localStorage.setItem('vdb_avisados',JSON.stringify(ja));}
+ var ultima=parseInt(localStorage.getItem('vdb_ultimaAgua')||'0');
+ if(Date.now()-ultima>60*60*1000 && agora.getHours()>=7 && agora.getHours()<=21){
+  disparar('Vai de Boa 💧','Bebe 1 copo de água agora - 250ml. Você precisa de '+p.aguaMl+'ml por dia.');
+  localStorage.setItem('vdb_ultimaAgua',Date.now().toString());
+ }
+}
+setInterval(verificarHorarios,30000);
+try{
+ var salvo=localStorage.getItem('vdb_cadastro');
+ if(salvo){ cadastro=JSON.parse(salvo); objetivo=cadastro.objetivo; aplicarCadastro(); }
+}catch(e){}
+atualizarPontos();
+</script>
+</body>
+</html>
