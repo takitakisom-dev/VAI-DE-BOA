@@ -3,24 +3,53 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vai de Boa - Escolha</title>
+<title>Vai de Boa - Centro</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#FF6B35">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#111;color:#fff;padding:20px;text-align:center}
-h1{font-size:32px;margin-top:30px}
-h1 span{color:#00e676}
-p{color:#aaa;margin:10px 0 30px}
-a{display:block;text-decoration:none;border-radius:20px;padding:22px;margin-bottom:14px;font-weight:800;font-size:18px}
-.gps{background:#00e676;color:#111}
-.fit{background:#FF6B35;color:#fff}
-small{color:#666;display:block;margin-top:20px}
+body{background:#0B0B0F;color:#fff;padding:16px;padding-bottom:30px}
+.topo{text-align:center;margin-top:14px}
+.topo h1{font-size:34px}
+.topo h1 span{color:#FFD700}
+.topo p{color:#aaa;margin-top:6px;font-size:14px}
+.btn-instalar{width:100%;background:linear-gradient(135deg,#FF6B35,#FFD700);color:#111;border:0;border-radius:18px;padding:16px;font-weight:900;font-size:16px;cursor:pointer;margin:16px 0 6px}
+.btn-instalar small{display:block;font-weight:400;font-size:12px}
+.aviso-instalar{background:#1A1A22;border:1px solid #FFD70055;border-radius:14px;padding:10px;font-size:12px;color:#ccc;text-align:center;margin-bottom:14px}
+.app{background:#1A1A22;border:1px solid #333;border-radius:22px;padding:16px;margin-bottom:12px;display:flex;gap:14px;align-items:center}
+.app .icone{font-size:42px;width:64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.app b{font-size:17px}
+.app p{font-size:12px;color:#aaa;margin-top:4px;line-height:1.4}
+.app a{display:block;margin-top:10px;background:#fff;color:#111;text-align:center;border-radius:12px;padding:11px;font-weight:800;text-decoration:none;font-size:14px}
+.app a.verde{background:#22C55E;color:#fff}
+.app a.laranja{background:#FF6B35;color:#fff}
+.badge{background:#FFD700;color:#111;border-radius:20px;padding:3px 8px;font-size:10px;font-weight:800}
 </style>
 </head>
 <body>
-<h1>🚗 Vai de <span>Boa</span></h1>
-<p>Escolha o que você quer usar hoje, Dudu</p>
-<a class="gps" href="index-gps.html">🚗 VAI DE BOA GPS<br><span style="font-size:13px;font-weight:400">Dirigir, radar, Taberna do Peixeiro</span></a>
-<a class="fit" href="vai-de-boa-fit.html">🥗 VAI DE BOA FIT<br><span style="font-size:13px;font-weight:400">Comer bem, emagrecer / engordar, treino em casa</span></a>
-<small>Mesmo repositório VAI-DE-BOA • Sem criar outro</small>
+<div class="topo"><h1>🚗 Vai de <span>Boa</span></h1><p>Seu centro de apps. Tudo num lugar só, Dudu.</p></div>
+
+<button class="btn-instalar" id="btnInstalar" onclick="instalarApp()">📱 INSTALAR O VAI DE BOA NO CELULAR<small>Aperta aqui e instala direto, sem procurar 3 pontinhos</small></button>
+<div class="aviso-instalar" id="txtInstalar">Se o botão não aparecer, abre no Chrome do celular e espera 3 segundos. No iPhone: Compartilhar > Adicionar à Tela de Início.</div>
+
+<div class="app"><div class="icone" style="background:#00e67622">🚗</div><div style="flex:1"><b>Vai de Boa GPS</b> <span class="badge">GRÁTIS</span><p>Dirigir, radar, voz, Taberna do Peixeiro, Peixe Saideira, Assaí. Sem gastar dados.</p><a href="index-gps.html">▶ Abrir GPS</a></div></div>
+
+<div class="app"><div class="icone" style="background:#FF6B3522">🥗</div><div style="flex:1"><b>Vai de Boa Fit</b> <span class="badge">NOVO • PREMIUM</span><p>Comer bem, emagrecer / engordar, calistenia em casa, pontos, alertas. Com seu cadastro inteligente.</p><a class="laranja" href="vai-de-boa-fit.html">▶ Abrir Fit</a></div></div>
+
+<div class="app"><div class="icone" style="background:#FFD70022">🔔</div><div style="flex:1"><b>Vai de Boa Alertas</b><p>Treino, comida e água na hora certa. Calculado pelo seu peso e sua rotina, não por você.</p><a class="verde" href="vai-de-boa-fit.html#alertas">▶ Abrir Alertas</a></div></div>
+
+<div class="app"><div class="icone" style="background:#0284C722">💧</div><div style="flex:1"><b>Em breve: Vai de Boa Água</b><p>Controle de água por peso, com copo de 250ml e lembrete inteligente.</p><a href="vai-de-boa-fit.html">Ver dentro do Fit</a></div></div>
+
+<p style="text-align:center;color:#666;font-size:12px;margin-top:14px">Feito pelo Taki • Caraguatatuba - SP • Vai de Boa</p>
+
+<script>
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault(); deferredPrompt=e; document.getElementById('btnInstalar').innerText='📱 INSTALAR AGORA - Aperta aqui!'; document.getElementById('txtInstalar').innerText='Prontinho! Aperta o botão amarelo aqui em cima que instala na hora.';});
+async function instalarApp(){
+ if(deferredPrompt){ deferredPrompt.prompt(); let r=await deferredPrompt.userChoice; if(r.outcome==='accepted'){document.getElementById('txtInstalar').innerText='Instalado! Agora o Vai de Boa tá na sua tela inicial, igual app de verdade.';} deferredPrompt=null; }
+ else { alert('Pra instalar:\n\nANDROID (Chrome): 3 pontinhos > Adicionar à tela inicial > Instalar\n\nIPHONE (Safari): Botão Compartilhar > Adicionar à Tela de Início\n\nDepois disso ele aparece na sua tela, com ícone, e os alertas funcionam mesmo fechado.'); }
+}
+if(window.matchMedia('(display-mode: standalone)').matches){document.getElementById('btnInstalar').style.display='none'; document.getElementById('txtInstalar').innerText='✅ Você já instalou! Tá usando como app de verdade. Vai de boa!';}
+</script>
 </body>
 </html>
