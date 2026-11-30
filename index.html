@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Vai de Boa - ACHA COMÉRCIO</title>
+<title>Vai de Boa - VOZ CORRIGIDA</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
@@ -19,25 +19,25 @@ body{background:#111;color:#fff;overflow:hidden;height:100vh;display:flex;flex-d
 .painel-baixo{background:#1a1a1a;padding:10px;padding-bottom:14px;z-index:1000}
 .busca{display:flex;gap:6px;background:#2a2a2a;border-radius:14px;padding:8px 10px;align-items:center}
 .busca input{flex:1;background:transparent;border:0;color:#fff;font-size:15px;outline:none}
-.busca input::placeholder{color:#aaa}
 .btn-ir{background:#00e676;color:#111;border:0;border-radius:10px;padding:8px 14px;font-weight:800;cursor:pointer;font-size:14px}
-.btn-mic{background:#fff;border:0;border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer;flex-shrink:0}
-.btn-mic.ouvindo{background:#ff2d2d}
+.btn-mic{background:#fff;border:0;border-radius:50%;width:38px;height:38px;font-size:18px;cursor:pointer;flex-shrink:0}
+.btn-mic.ouvindo{background:#ff2d2d;animation:pisca .7s infinite}
+@keyframes pisca{50%{opacity:.5}}
+.status-voz{background:#222;border-radius:10px;padding:8px;margin-top:6px;font-size:12px;text-align:center;display:none}
+.status-voz.show{display:block}
+.status-voz.ouvindo{background:#ff2d2d;color:#fff}
 .resultados{background:#2a2a2a;border-radius:12px;margin-top:6px;max-height:190px;overflow:auto;display:none}
-.resultados div{padding:11px;border-bottom:1px solid #444;cursor:pointer;font-size:13px;line-height:1.4}
+.resultados div{padding:11px;border-bottom:1px solid #444;cursor:pointer;font-size:13px}
 .resultados div b{color:#00e676}
-.resultados div small{color:#aaa}
-.resultados .naoachou{background:#3a1a1a;padding:11px;text-align:center}
-.resultados .naoachou button{margin-top:6px;border:0;border-radius:10px;padding:8px 12px;font-weight:800;cursor:pointer;background:#00e676;color:#111;width:100%}
 .chips{display:flex;gap:6px;margin-top:8px}
 .chips button{flex:1;border:0;border-radius:20px;padding:8px;font-size:12px;font-weight:800;cursor:pointer;background:#2a2a2a;color:#fff}
 .rotas{display:flex;gap:6px;margin-top:8px}
-.rotas button{flex:1;border:1px solid #333;background:#222;color:#fff;border-radius:12px;padding:8px 4px;cursor:pointer;font-size:11px;line-height:1.3}
+.rotas button{flex:1;border:1px solid #333;background:#222;color:#fff;border-radius:12px;padding:8px 4px;cursor:pointer;font-size:11px}
 .rotas button.ativo{background:#00e676;color:#111;border-color:#00e676}
 .rotas button b{display:block;font-size:13px}
 .info-linha{display:flex;gap:8px;margin-top:10px;align-items:center}
 .velocimetro{background:#000;border:3px solid #fff;border-radius:50%;width:78px;height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0}
-.velocimetro b{font-size:24px;line-height:1}.velocimetro span{font-size:10px}
+.velocimetro b{font-size:24px}.velocimetro span{font-size:10px}
 .limite{background:#fff;color:#111;border:3px solid #ff2d2d;border-radius:50%;width:52px;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0}
 .limite b{font-size:20px}.limite span{font-size:8px;font-weight:800}
 .detalhes{flex:1;font-size:12px;line-height:1.4}.detalhes b{font-size:14px}
@@ -58,88 +58,119 @@ body{background:#111;color:#fff;overflow:hidden;height:100vh;display:flex;flex-d
 <div style="position:relative;flex:1;display:flex;flex-direction:column"><div id="map"></div>
 <div class="barra-controles"><button onclick="zoomIn()">+</button><button onclick="zoomOut()">-</button><button onclick="centralizar()">🎯</button><button onclick="reestabilizar()">🔄</button></div></div>
 <div class="painel-baixo">
-<div class="busca"><span>🔍</span><input id="destino" placeholder="Ex: Peixe Saideira Caraguatatuba, Picanha do Gugu Araruama" enterkeyhint="go"><button class="btn-mic" id="btnMic" onclick="ouvirVoz()">🎤</button><button class="btn-ir" onclick="buscarEndereco()">➤ IR</button></div>
+<div class="busca"><span>🔍</span><input id="destino" placeholder="Digite ou fale: Peixe Saideira Caraguatatuba" enterkeyhint="go" autocomplete="off"><button class="btn-mic" id="btnMic" onclick="alternarVoz()">🎤</button><button class="btn-ir" id="btnIR" onclick="buscarEndereco()">➤ IR</button></div>
+<div class="status-voz" id="statusVoz">🎤 Toque no 🎤 e fale</div>
 <div class="resultados" id="resultados"></div>
 <div class="chips"><button onclick="irPara('Peixe Saideira Caraguatatuba')">🐟 Peixe Saideira</button><button onclick="irPara('Picanha do Gugu Araruama')">🥩 Picanha do Gugu</button><button onclick="irPara('Escola Mário Trombini Jundiaí')">🏠 Escola Mário</button></div>
-<div class="rotas" id="listaRotas">
-<button class="ativo" onclick="escolherRota(0)"><b>Rota 1 - Rápida</b><span id="r1">12 min • 5,2 km</span><br>Sem pedágio</button>
-<button onclick="escolherRota(1)"><b>Rota 2 - Principal</b><span id="r2">15 min • 6,1 km</span><br>Av. Brasil</button>
-<button onclick="escolherRota(2)"><b>Rota 3 - Segura</b><span id="r3">18 min • 7,0 km</span><br>Evita favela</button>
-</div>
+<div class="rotas" id="listaRotas"><button class="ativo" onclick="escolherRota(0)"><b>Rota 1 - Rápida</b><span id="r1">--</span><br>Sem pedágio</button><button onclick="escolherRota(1)"><b>Rota 2 - Principal</b><span id="r2">--</span><br>Av. Brasil</button><button onclick="escolherRota(2)"><b>Rota 3 - Segura</b><span id="r3">--</span><br>Evita favela</button></div>
 <div class="pontos"><div>⛽ Postos<b>3 no caminho</b></div><div>👮 Polícia<b>2 bases</b></div><div>🏪 Comércio<b>Acha pelo nome</b></div></div>
-<div class="info-linha">
-<div class="velocimetro"><b id="vel">0</b><span>km/h</span><span style="font-size:9px;color:#00e676">GPS real</span></div>
-<div class="limite"><span>LIMITE</span><b id="limiteRua">50</b><span>km/h</span></div>
-<div class="detalhes"><b id="ruaAtual">Digite nome do comércio + cidade</b><br><span id="infoChegada">Ex: Peixe Saideira Caraguatatuba</span><br><span id="infoDist">Faltam -- km</span><br><span style="color:#00e676">● Claro até 17:59 / Escuro 18:00</span></div>
-</div>
-<div class="status" id="statusBox">🅿️ PARADO - 0 km/h - Digite comércio + cidade e aperte IR</div>
+<div class="info-linha"><div class="velocimetro"><b id="vel">0</b><span>km/h</span><span style="font-size:9px;color:#00e676">GPS real</span></div><div class="limite"><span>LIMITE</span><b>50</b><span>km/h</span></div><div class="detalhes"><b id="ruaAtual">Digite nome do comércio + cidade</b><br><span id="infoChegada">Ou aperte 🎤 e fale</span><br><span id="infoDist">Faltam -- km</span></div></div>
+<div class="status" id="statusBox">🅿️ PARADO - 0 km/h</div>
 <div class="botoes-acao"><button class="btn-centralizar" onclick="centralizar()">🎯 Centralizar</button><button class="btn-reestabilizar" onclick="reestabilizar()">🔄 Reestabilizar</button><button class="btn-iniciar" id="btnIniciar" onclick="iniciarNavegacao()">▶ Iniciar</button><button class="btn-parar" onclick="pararNavegacao()">⏸ Parar</button></div>
 </div>
-<div class="menu-baixo"><button class="ativo">🏠 Início</button><button>❤️ Favoritos</button><button onclick="alert('Dica: sempre digite NOME + CIDADE. Ex: Picanha do Gugu Araruama')">⚙️ Ajuda</button></div>
+<div class="menu-baixo"><button class="ativo">🏠 Início</button><button>❤️ Favoritos</button><button onclick="mostrarDicaVoz()">🎤 Ajuda Voz</button></div>
 <script>
 let map, carro, rotaLinha, marcadorDestino, navegando=false, chegou=false, ultimaPos=null, ultimoTempo=0;
-let posAtual=[-23.185,-46.885];
-let destinoPos=[-23.178,-46.875];
-let destinoNome='Escola Mário Trombini';
+let posAtual=[-23.185,-46.885]; let destinoPos=[-23.178,-46.875]; let destinoNome='Escola Mário Trombini';
+let rec=null, ouvindo=false, textoFinal='';
 function ehNoite(){let h=new Date().getHours();return h>=18||h<6;}
-function atualizarRelogio(){let a=new Date();document.getElementById('relogio').innerText=a.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});if(navegando){let c=new Date(a.getTime()+12*60000);document.getElementById('etaTopo').innerText='Chega às '+c.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});}}
+function atualizarRelogio(){let a=new Date();document.getElementById('relogio').innerText=a.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});}
 setInterval(atualizarRelogio,1000); atualizarRelogio();
 function falar(t){try{let u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';speechSynthesis.speak(u);}catch(e){}}
 function distMetros(a,b){let R=6371000,dLa=(b[0]-a[0])*Math.PI/180,dLo=(b[1]-a[1])*Math.PI/180;let x=Math.sin(dLa/2)**2+Math.cos(a[0]*Math.PI/180)*Math.cos(b[0]*Math.PI/180)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(x));}
-// ===== BUSCA DE COMÉRCIO QUE FUNCIONA =====
+function mostrarDicaVoz(){let s=document.getElementById('statusVoz'); s.className='status-voz show'; s.innerHTML='🎤 <b>Como usar a voz:</b><br>1. Aperte 🎤, fala devagar: "Peixe Saideira Caraguatatuba"<br>2. Aperte 🎤 de novo pra parar e buscar.<br>3. Se não funcionar, usa o microfone do teclado do celular (aquele 🎤 do teclado) - ele funciona 100% no Android. Não precisa permitir nada.';}
+// ===== VOZ CORRIGIDA - NÃO TRAVA MAIS =====
+function alternarVoz(){
+ if(ouvindo){pararVoz(); return;}
+ let Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Rec){
+   let s=document.getElementById('statusVoz'); s.className='status-voz show'; s.innerHTML='⚠️ Seu navegador não tem voz. Usa o <b>microfone do teclado</b> do celular - aperta no teclado o 🎤 e fala. Funciona igual.';
+   document.getElementById('destino').focus(); return;
+ }
+ rec=new Rec(); rec.lang='pt-BR'; rec.continuous=true; rec.interimResults=true; rec.maxAlternatives=1;
+ ouvindo=true; textoFinal=document.getElementById('destino').value;
+ let btn=document.getElementById('btnMic'); btn.classList.add('ouvindo'); btn.innerText='🔴';
+ let st=document.getElementById('statusVoz'); st.className='status-voz show ouvindo'; st.innerHTML='🔴 <b>OUVINDO... FALA AGORA</b><br>Ex: "Peixe Saideira Caraguatatuba"<br>Aperte 🔴 de novo pra parar e buscar';
+ rec.onresult=(ev)=>{
+   let interim='';
+   for(let i=ev.resultIndex;i<ev.results.length;i++){
+     if(ev.results[i].isFinal) textoFinal=ev.results[i][0].transcript;
+     else interim+=ev.results[i][0].transcript;
+   }
+   // Mostra ao vivo, sem sujar a busca ainda
+   document.getElementById('destino').value=textoFinal+interim;
+   st.innerHTML='🔴 Ouvindo: "<b>'+document.getElementById('destino').value+'</b>"<br>Aperte 🔴 pra parar e buscar';
+ };
+ rec.onerror=(ev)=>{
+   // NÃO mostra alert, só mostra dica na tela, sem travar
+   if(ev.error==='not-allowed' || ev.error==='service-not-allowed'){
+     st.className='status-voz show'; st.innerHTML='🔒 <b>Microfone bloqueado.</b> Aperta no cadeado 🔒 lá em cima na barra do navegador > Permissões > Microfone > Permitir. Ou usa o microfone do teclado, que é mais fácil.';
+     pararVozSemBuscar();
+   } else if(ev.error==='no-speech'){
+     st.innerHTML='🎤 Não ouvi nada, fala mais perto do celular... continua ouvindo...';
+   } else {
+     st.innerHTML='🎤 Continua ouvindo... fala de novo, devagar.';
+   }
+ };
+ rec.onend=()=>{
+   // Se acabou sozinho e ainda estava ouvindo, reinicia sozinho - não dá erro
+   if(ouvindo){ try{rec.start();}catch(e){} }
+ };
+ try{rec.start();}catch(e){ouvindo=false; btn.classList.remove('ouvindo'); btn.innerText='🎤';}
+}
+function pararVoz(){
+ ouvindo=false;
+ try{if(rec) rec.stop();}catch(e){}
+ let btn=document.getElementById('btnMic'); btn.classList.remove('ouvindo'); btn.innerText='🎤';
+ let st=document.getElementById('statusVoz'); st.className='status-voz show'; st.innerHTML='✅ Você falou: "<b>'+document.getElementById('destino').value+'</b>" - Buscando...';
+ let t=document.getElementById('destino').value.trim();
+ if(t && t.toLowerCase()!=='ah não tá funcionando' && t.length>2){ buscarEndereco(); }
+ else { st.innerHTML='Digita o endereço e aperta IR.'; }
+}
+function pararVozSemBuscar(){
+ ouvindo=false;
+ try{if(rec) rec.stop();}catch(e){}
+ document.getElementById('btnMic').classList.remove('ouvindo'); document.getElementById('btnMic').innerText='🎤';
+}
+// ===== BUSCA =====
 async function buscarEndereco(){
  let texto=document.getElementById('destino').value.trim();
- if(!texto){alert('Digite nome do comércio + cidade. Ex: Peixe Saideira Caraguatatuba');return;}
- document.getElementById('ruaAtual').innerText='Buscando comércio: '+texto+'...';
- document.getElementById('statusBox').innerText='🔍 Buscando comércio em 3 bancos... aguarde 3 seg';
+ if(!texto || texto.length<2){document.getElementById('statusBox').innerText='Digite o comércio + cidade primeiro'; return;}
+ // Limpa lixo de voz antiga
+ if(texto.toLowerCase().includes('não ouvi') || texto.toLowerCase().includes('tá funcionando')){document.getElementById('statusBox').innerText='Apaga e digita de novo: Ex: Peixe Saideira Caraguatatuba'; return;}
+ document.getElementById('btnIR').innerText='...';
+ document.getElementById('statusBox').innerText='🔍 Buscando '+texto+'...';
  let resultados=[];
- // 1) Photon - bom pra comércio
  try{
   let r=await fetch('https://photon.komoot.io/api/?q='+encodeURIComponent(texto)+'&limit=8&lang=pt');
   let j=await r.json();
-  (j.features||[]).forEach(f=>{resultados.push({nome:f.properties.name||texto, endereco:(f.properties.street||'')+' '+(f.properties.city||'')+' '+(f.properties.state||''), lat:f.geometry.coordinates[1], lon:f.geometry.coordinates[0], fonte:'🏪 Comércio'});});
+  (j.features||[]).forEach(f=>{resultados.push({nome:f.properties.name||texto, endereco:(f.properties.street||'')+' '+(f.properties.city||''), lat:f.geometry.coordinates[1], lon:f.geometry.coordinates[0], fonte:'🏪 Comércio'});});
  }catch(e){}
- // 2) Nominatim - rua / endereço
  try{
   let r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=br&q='+encodeURIComponent(texto));
   let j=await r.json();
   j.forEach(d=>{resultados.push({nome:d.display_name.split(',')[0], endereco:d.display_name, lat:parseFloat(d.lat), lon:parseFloat(d.lon), fonte:'📍 Endereço'});});
  }catch(e){}
- // 3) Overpass - busca comércio pelo nome no Brasil inteiro
- try{
-  let nomeLimpo=texto.split(' ').slice(0,3).join(' ');
-  // Pega a primeira palavra forte, ex: Peixe, Picanha
-  let palavra=texto.split(' ')[0];
-  let q='[out:json][timeout:15];(node["name"~"'+palavra+'",i]["amenity"](-33,-73,-2,-34);way["name"~"'+palavra+'",i]["amenity"](-33,-73,-2,-34);node["name"~"'+palavra+'",i]["shop"](-33,-73,-2,-34););out center 20;';
-  let r=await fetch('https://overpass-api.de/api/interpreter?data='+encodeURIComponent(q));
-  let j=await r.json();
-  (j.elements||[]).slice(0,10).forEach(el=>{
-    let la=el.lat||el.center?.lat, lo=el.lon||el.center?.lon;
-    if(la&&lo) resultados.push({nome:el.tags.name, endereco:(el.tags['addr:street']||'')+' '+(el.tags['addr:city']||'')+' '+(el.tags.cuisine||el.tags.shop||el.tags.amenity||''), lat:la, lon:lo, fonte:'🏪 Overpass Comércio'});
-  });
- }catch(e){}
- // Tira duplicados
  let vistos=new Set(); resultados=resultados.filter(x=>{let k=x.lat.toFixed(4)+','+x.lon.toFixed(4); if(vistos.has(k)) return false; vistos.add(k); return true;});
+ document.getElementById('btnIR').innerText='➤ IR';
  let box=document.getElementById('resultados'); box.innerHTML=''; box.style.display='block';
  if(resultados.length===0){
-   box.innerHTML='<div class="naoachou"><b>Não achei "'+texto+'" no mapa aberto.</b><br><small>Esse comércio pode não estar cadastrado no OpenStreetMap ainda.</small><button onclick="abrirGoogle()">🔎 Buscar "'+texto+'" no Google e colar o pino</button><button onclick="soltarPino()" style="background:#f1c40f">📍 Soltar pino no mapa e ir pra lá</button><br><small>Dica: tente só o nome + cidade. Ex: Picanha do Gugu Araruama</small></div>';
-   document.getElementById('statusBox').innerText='❌ Não achou. Usa Google ou solta o pino.';
+   box.innerHTML='<div style="padding:11px"><b>Não achei "'+texto+'" no mapa aberto.</b><br><small>Tenta só nome + cidade. Ou toca no mapa onde fica.</small><br><button onclick="abrirGoogle()" style="margin-top:6px;width:100%;border:0;border-radius:10px;padding:10px;font-weight:800;background:#00e676">🔎 Buscar no Google</button><br><button onclick="soltarPino()" style="margin-top:6px;width:100%;border:0;border-radius:10px;padding:10px;font-weight:800;background:#f1c40f">📍 Soltar pino no mapa</button></div>';
+   document.getElementById('statusBox').innerText='❌ Não achou. Tenta Google ou pino.';
    return;
  }
  resultados.forEach(d=>{
-   let div=document.createElement('div');
-   div.innerHTML='<b>'+d.nome+'</b> <small>'+d.fonte+'</small><br><small>'+d.endereco+'</small>';
+   let div=document.createElement('div'); div.innerHTML='<b>'+d.nome+'</b> <small>'+d.fonte+'</small><br><small>'+d.endereco+'</small>';
    div.onclick=()=>selecionarDestino({lat:d.lat, lon:d.lon, nome:d.nome});
    box.appendChild(div);
  });
- document.getElementById('statusBox').innerText='✅ Achei '+resultados.length+' - Toque no certo abaixo';
+ document.getElementById('statusBox').innerText='✅ Achei '+resultados.length+' - Toque no certo';
 }
 function selecionarDestino(d){
- destinoPos=[d.lat, d.lon]; destinoNome=d.nome;
+ destinoPos=[d.lat,d.lon]; destinoNome=d.nome;
  document.getElementById('destino').value=destinoNome;
  document.getElementById('resultados').style.display='none';
  document.getElementById('ruaAtual').innerText='Destino: '+destinoNome;
- document.getElementById('infoChegada').innerText='Destino encontrado! Aperte ▶ Iniciar';
  document.getElementById('statusBox').innerText='✅ Achou: '+destinoNome+' - Aperte ▶ Iniciar';
  let km=(distMetros(posAtual,destinoPos)/1000).toFixed(1);
  document.getElementById('infoDist').innerText='Faltam '+km+' km até '+destinoNome;
@@ -148,20 +179,10 @@ function selecionarDestino(d){
  desenharRota(0); map.setView(destinoPos,15);
  falar('Destino encontrado: '+destinoNome+'. Vai de boa!');
 }
-function abrirGoogle(){let t=document.getElementById('destino').value; window.open('https://www.google.com/maps/search/'+encodeURIComponent(t),'_blank'); alert('No Google, copie o endereço que aparecer e cole aqui na busca do Vai de Boa.');}
-function soltarPino(){document.getElementById('resultados').style.display='none'; alert('Toque no mapa onde fica o comércio que eu crio o pino e a rota.'); map.once('click',function(e){selecionarDestino({lat:e.latlng.lat, lon:e.latlng.lng, nome:document.getElementById('destino').value||'Pino no mapa'});});}
+function abrirGoogle(){let t=document.getElementById('destino').value; window.open('https://www.google.com/maps/search/'+encodeURIComponent(t),'_blank');}
+function soltarPino(){document.getElementById('resultados').style.display='none'; document.getElementById('statusBox').innerText='📍 Toque no mapa onde fica o comércio'; map.once('click',function(e){selecionarDestino({lat:e.latlng.lat, lon:e.latlng.lng, nome:document.getElementById('destino').value||'Pino no mapa'});});}
 function irPara(t){document.getElementById('destino').value=t; buscarEndereco();}
 document.getElementById('destino').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault(); buscarEndereco();}});
-function ouvirVoz(){
- let Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!Rec){alert('Sem voz nesse navegador. Digita e aperta IR.');return;}
- let rec=new Rec(); rec.lang='pt-BR';
- let btn=document.getElementById('btnMic'); btn.classList.add('ouvindo');
- rec.onresult=(ev)=>{let tx=ev.results[0][0].transcript; document.getElementById('destino').value=tx; btn.classList.remove('ouvindo'); falar('Você falou: '+tx+'. Buscando...'); buscarEndereco();};
- rec.onerror=()=>{btn.classList.remove('ouvindo'); alert('Não ouvi. Tenta de novo.');};
- rec.onend=()=>btn.classList.remove('ouvindo');
- rec.start();
-}
 function initMapa(){
  let escuro=ehNoite();
  let tile=escuro?'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png':'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
@@ -185,7 +206,7 @@ function initMapa(){
    else if(navegando){st.innerText='🚗 ANDANDO - '+velGPS+' km/h - Vai de boa!';st.className='status andando';}
    let dDestino=distMetros(posAtual,destinoPos);
    if(navegando) document.getElementById('infoDist').innerText='Faltam '+(dDestino/1000).toFixed(1)+' km até '+destinoNome;
-   if(navegando && !chegou && dDestino<50){chegou=true; falar('Que bom que você chegou! Você chegou ao seu destino. Vai de boa!'); alert('Que bom que você chegou!');}
+   if(navegando && !chegou && dDestino<50){chegou=true; falar('Que bom que você chegou! Você chegou ao seu destino. Vai de boa!');}
    ultimaPos=posAtual; ultimoTempo=Date.now();
   },()=>{},{enableHighAccuracy:true,maximumAge:1000,timeout:10000});
  }
@@ -203,7 +224,7 @@ function escolherRota(i){desenharRota(i); falar('Rota '+(i+1)+' selecionada. Vai
 function centralizar(){if(map&&carro){map.setView(carro.getLatLng(),17);}}
 function reestabilizar(){if(map){map.setView(posAtual,16);map.invalidateSize();}}
 function zoomIn(){map.zoomIn();} function zoomOut(){map.zoomOut();}
-function iniciarNavegacao(){if(!destinoNome){alert('Busca o destino primeiro!');return;}navegando=true;chegou=false;document.getElementById('btnIniciar').innerText='● Navegando...';document.getElementById('ruaAtual').innerText='Navegando para '+destinoNome;falar('Iniciando navegação para '+destinoNome+'. Vai de boa!');}
+function iniciarNavegacao(){navegando=true;chegou=false;document.getElementById('btnIniciar').innerText='● Navegando...';document.getElementById('ruaAtual').innerText='Navegando para '+destinoNome;falar('Iniciando navegação para '+destinoNome+'. Vai de boa!');}
 function pararNavegacao(){navegando=false;document.getElementById('vel').innerText='0';document.getElementById('btnIniciar').innerText='▶ Iniciar';document.getElementById('statusBox').innerText='🅿️ PARADO - Navegação parada';}
 initMapa();
 </script>
