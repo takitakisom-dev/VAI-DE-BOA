@@ -3,15 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Vai de Boa - GPS</title>
+<title>Vai de Boa - GPS CORRIGIDO</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{background:#111;color:#fff;overflow:hidden;height:100vh;display:flex;flex-direction:column}
 .top{background:#111;padding:8px 10px;display:flex;align-items:center;gap:8px;z-index:1000}
-.top b{font-size:18px}
-.top b span{color:#00e676}
+.top b{font-size:18px}.top b span{color:#00e676}
 .top .hora{background:#222;border-radius:20px;padding:5px 10px;font-size:12px;font-weight:800}
 .top .eta{background:#00e676;color:#111;border-radius:20px;padding:5px 10px;font-size:12px;font-weight:800}
 #map{flex:1;width:100%;z-index:1}
@@ -20,104 +19,130 @@ body{background:#111;color:#fff;overflow:hidden;height:100vh;display:flex;flex-d
 .painel-baixo{background:#1a1a1a;padding:10px;padding-bottom:14px;z-index:1000}
 .busca{display:flex;gap:6px;background:#2a2a2a;border-radius:14px;padding:8px 10px;align-items:center}
 .busca input{flex:1;background:transparent;border:0;color:#fff;font-size:14px;outline:none}
-.busca input::placeholder{color:#aaa}
 .chips{display:flex;gap:6px;margin-top:8px}
 .chips button{flex:1;border:0;border-radius:20px;padding:8px;font-size:12px;font-weight:800;cursor:pointer;background:#2a2a2a;color:#fff}
-.chips button.ativo{background:#00e676;color:#111}
 .rotas{display:flex;gap:6px;margin-top:8px}
 .rotas button{flex:1;border:1px solid #333;background:#222;color:#fff;border-radius:12px;padding:8px 4px;cursor:pointer;font-size:11px;line-height:1.3}
 .rotas button.ativo{background:#00e676;color:#111;border-color:#00e676}
 .rotas button b{display:block;font-size:13px}
 .info-linha{display:flex;gap:8px;margin-top:10px;align-items:center}
-.velocimetro{background:#000;border:3px solid #fff;border-radius:50%;width:78px;height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;position:relative}
-.velocimetro b{font-size:24px;line-height:1}
-.velocimetro span{font-size:10px}
+.velocimetro{background:#000;border:3px solid #fff;border-radius:50%;width:78px;height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0}
+.velocimetro b{font-size:24px;line-height:1}.velocimetro span{font-size:10px}
 .limite{background:#fff;color:#111;border:3px solid #ff2d2d;border-radius:50%;width:52px;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0}
-.limite b{font-size:20px}
-.limite span{font-size:8px;font-weight:800}
-.detalhes{flex:1;font-size:12px;line-height:1.4}
-.detalhes b{font-size:14px}
+.limite b{font-size:20px}.limite span{font-size:8px;font-weight:800}
+.detalhes{flex:1;font-size:12px;line-height:1.4}.detalhes b{font-size:14px}
 .alerta-radar{background:#ff2d2d;color:#fff;border-radius:12px;padding:10px;margin-top:8px;font-weight:800;font-size:13px;display:none;text-align:center}
-.alerta-radar.show{display:block;animation:pisca .8s infinite}
-@keyframes pisca{50%{opacity:.6}}
+.alerta-radar.show{display:block}
+.status{border-radius:10px;padding:8px;margin-top:8px;font-size:12px;font-weight:800;text-align:center;background:#333;color:#ffcc00}
+.status.andando{background:#00e676;color:#111}
+.status.chegou{background:#00e676;color:#111}
 .botoes-acao{display:flex;gap:6px;margin-top:8px}
 .botoes-acao button{flex:1;border:0;border-radius:12px;padding:11px;font-weight:800;cursor:pointer;font-size:13px}
-.btn-centralizar{background:#fff;color:#111}
-.btn-reestabilizar{background:#f1c40f;color:#111}
-.btn-iniciar{background:#00e676;color:#111}
+.btn-centralizar{background:#fff;color:#111}.btn-reestabilizar{background:#f1c40f;color:#111}.btn-iniciar{background:#00e676;color:#111}.btn-parar{background:#ff2d2d;color:#fff}
 .menu-baixo{display:flex;background:#111;border-top:1px solid #222}
 .menu-baixo button{flex:1;background:none;border:0;color:#888;padding:10px;font-size:11px;cursor:pointer}
-.menu-baixo button.ativo{color:#00e676}
 .pontos{display:flex;gap:6px;margin-top:8px;font-size:11px}
 .pontos div{background:#222;border-radius:10px;padding:6px 8px;flex:1;text-align:center}
 .pontos b{display:block;font-size:14px;color:#00e676}
 </style>
 </head>
 <body>
-<div class="top"><b>🚗 Vai de <span>Boa</span></b><div class="hora" id="relogio">--:--</div><div class="eta" id="etaTopo">Chega às --:--</div></div>
-<div style="position:relative;flex:1;display:flex;flex-direction:column">
-<div id="map"></div>
-<div class="barra-controles">
-<button onclick="zoomIn()">+</button>
-<button onclick="zoomOut()">-</button>
-<button onclick="centralizar()" title="Centralizar no carro">🎯</button>
-<button onclick="reestabilizar()" title="Reestabilizar mapa">🔄</button>
-</div>
-</div>
+<div class="top"><b>🚗 Vai de <span>Boa</span></b><div class="hora" id="relogio">--:--</div><div class="eta" id="etaTopo">Aguardando Iniciar</div></div>
+<div style="position:relative;flex:1;display:flex;flex-direction:column"><div id="map"></div>
+<div class="barra-controles"><button onclick="zoomIn()">+</button><button onclick="zoomOut()">-</button><button onclick="centralizar()">🎯</button><button onclick="reestabilizar()">🔄</button></div></div>
 <div class="painel-baixo">
-<div class="busca"><span>🔍</span><input id="destino" value="Escola Mário Trombini" placeholder="Para onde vamos?"><span onclick="falarDestino()">🎤</span></div>
+<div class="busca"><span>🔍</span><input id="destino" value="Escola Mário Trombini" placeholder="Para onde vamos?"><span>🎤</span></div>
 <div class="chips"><button>🏠 Casa</button><button>💼 Trabalho</button><button onclick="novoDestino()">+ Novo</button></div>
 <div class="rotas" id="listaRotas">
 <button class="ativo" onclick="escolherRota(0)"><b>Rota 1 - Rápida</b>12 min • 5,2 km<br>Sem pedágio</button>
 <button onclick="escolherRota(1)"><b>Rota 2 - Principal</b>15 min • 6,1 km<br>Av. Brasil</button>
 <button onclick="escolherRota(2)"><b>Rota 3 - Segura</b>18 min • 7,0 km<br>Evita favela</button>
 </div>
-<div class="pontos"><div>⛽ Postos<b id="qtdPostos">3 no caminho</b></div><div>👮 Polícia<b id="qtdPolicia">2 bases</b></div><div>🏪 Comércio<b>Ruas nomeadas</b></div></div>
+<div class="pontos"><div>⛽ Postos<b>3 no caminho</b></div><div>👮 Polícia<b>2 bases</b></div><div>🏪 Comércio<b>Ruas nomeadas</b></div></div>
 <div class="info-linha">
-<div class="velocimetro"><b id="vel">0</b><span>km/h</span><span id="margem" style="font-size:9px;color:#00e676">+10 margem</span></div>
+<div class="velocimetro"><b id="vel">0</b><span>km/h</span><span style="font-size:9px;color:#00e676">GPS real</span></div>
 <div class="limite"><span>LIMITE</span><b id="limiteRua">50</b><span>km/h</span></div>
-<div class="detalhes"><b id="ruaAtual">Av. Jundiaí - Centro</b><br><span id="infoChegada">Saída agora • Chega às <b id="horaChegada">--:--</b></span><br><span id="infoDist">Faltam 5,2 km • 12 min • Trânsito leve</span><br><span style="color:#00e676">● Mapa automático: Claro até 17:59 / Escuro 18:00</span></div>
+<div class="detalhes"><b id="ruaAtual">Aguardando GPS...</b><br><span id="infoChegada">Aperte ▶ Iniciar para começar</span><br><span id="infoDist">Faltam 5,2 km • 12 min • Trânsito leve</span><br><span style="color:#00e676">● Claro até 17:59 / Escuro 18:00</span></div>
 </div>
-<div class="alerta-radar" id="alertaRadar">📷 RADAR A 396 METROS - Radar SP-55 - Centro - DIMINUI, VAI DE BOA!</div>
-<div class="botoes-acao"><button class="btn-centralizar" onclick="centralizar()">🎯 Centralizar</button><button class="btn-reestabilizar" onclick="reestabilizar()">🔄 Reestabilizar</button><button class="btn-iniciar" onclick="iniciarNavegacao()">▶ Iniciar</button></div>
+<div class="status" id="statusBox">🅿️ PARADO - Velocímetro em 0 - Aperte Iniciar para começar</div>
+<div class="alerta-radar" id="alertaRadar">📷 RADAR</div>
+<div class="botoes-acao"><button class="btn-centralizar" onclick="centralizar()">🎯 Centralizar</button><button class="btn-reestabilizar" onclick="reestabilizar()">🔄 Reestabilizar</button><button class="btn-iniciar" id="btnIniciar" onclick="iniciarNavegacao()">▶ Iniciar</button><button class="btn-parar" onclick="pararNavegacao()">⏸ Parar</button></div>
 </div>
-<div class="menu-baixo"><button class="ativo">🏠 Início</button><button>❤️ Favoritos</button><button onclick="alert('Configurações: Mapa Claro/Escuro automático, Velocímetro +10, Voz Vai de Boa')">⚙️ Configurações</button></div>
+<div class="menu-baixo"><button class="ativo">🏠 Início</button><button>❤️ Favoritos</button><button>⚙️ Configurações</button></div>
 <script>
-let map, carro, rotaLinha, rotaAtual=0;
-let velocidade=0, limiteAtual=50, navegando=false;
+let map, carro, rotaLinha, navegando=false, chegou=false, ultimaPos=null, ultimoTempo=0, ultimoAlertaRadar=0;
 let posAtual=[-23.185,-46.885];
 const destinoPos=[-23.178,-46.875];
+const radarPos=[-23.182,-46.882];
 function ehNoite(){let h=new Date().getHours();return h>=18||h<6;}
 function atualizarRelogio(){
  let agora=new Date();
  document.getElementById('relogio').innerText=agora.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
- let chegada=new Date(agora.getTime()+12*60000);
- document.getElementById('horaChegada').innerText=chegada.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
- document.getElementById('etaTopo').innerText='Chega às '+chegada.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+ if(navegando){
+  let chegada=new Date(agora.getTime()+12*60000);
+  document.getElementById('etaTopo').innerText='Chega às '+chegada.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  document.getElementById('infoChegada').innerText='Navegando • Chega às '+chegada.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+ }
 }
 setInterval(atualizarRelogio,1000); atualizarRelogio();
+function falar(txt){try{let u=new SpeechSynthesisUtterance(txt);u.lang='pt-BR';speechSynthesis.speak(u);}catch(e){}}
+function distMetros(a,b){let R=6371000,dLa=(b[0]-a[0])*Math.PI/180,dLo=(b[1]-a[1])*Math.PI/180;let x=Math.sin(dLa/2)**2+Math.cos(a[0]*Math.PI/180)*Math.cos(b[0]*Math.PI/180)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(x));}
 function initMapa(){
  let escuro=ehNoite();
  let tile=escuro?'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png':'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
  map=L.map('map',{zoomControl:false}).setView(posAtual,16);
  L.tileLayer(tile,{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
- // Rota grudada na pista - simulada em cima das ruas reais
  desenharRota(0);
- // Carro
  let iconeCarro=L.divIcon({html:'<div style="font-size:32px;background:#fff;border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,.5)">🚗</div>',iconSize:[44,44],className:''});
  carro=L.marker(posAtual,{icon:iconeCarro}).addTo(map);
- // Radares, Postos, Policia
  let radarIcon=L.divIcon({html:'<div style="font-size:28px">📷</div>',iconSize:[32,32],className:''});
- L.marker([-23.182,-46.882],{icon:radarIcon}).addTo(map).bindPopup('RADAR - SP-55 - Limite 50 - DIMINUI, VAI DE BOA!');
+ L.marker(radarPos,{icon:radarIcon}).addTo(map).bindPopup('RADAR - SP-55 - Limite 50');
  let postoIcon=L.divIcon({html:'<div style="font-size:24px">⛽</div>',iconSize:[28,28],className:''});
- L.marker([-23.183,-46.883],{icon:postoIcon}).addTo(map).bindPopup('Posto Shell - 1,2 km');
- L.marker([-23.180,-46.878],{icon:postoIcon}).addTo(map).bindPopup('Posto Ipiranga - 3,1 km');
+ L.marker([-23.183,-46.883],{icon:postoIcon}).addTo(map).bindPopup('Posto Shell');
+ L.marker([-23.180,-46.878],{icon:postoIcon}).addTo(map).bindPopup('Posto Ipiranga');
  let policiaIcon=L.divIcon({html:'<div style="font-size:24px">👮</div>',iconSize:[28,28],className:''});
- L.marker([-23.181,-46.880],{icon:policiaIcon}).addTo(map).bindPopup('Base Polícia Rodoviária - 2,0 km');
- // Destino
- L.marker(destinoPos).addTo(map).bindPopup('Destino: Escola Mário Trombini').openPopup();
- // Simula GPS andando na rota
- setInterval(simularGPS,1500);
+ L.marker([-23.181,-46.880],{icon:policiaIcon}).addTo(map).bindPopup('Base Polícia Rodoviária');
+ L.marker(destinoPos).addTo(map).bindPopup('Destino: Escola Mário Trombini');
+ // GPS REAL - só atualiza quando o celular se mover de verdade
+ if(navigator.geolocation){
+  navigator.geolocation.watchPosition((pos)=>{
+   posAtual=[pos.coords.latitude, pos.coords.longitude];
+   if(carro) carro.setLatLng(posAtual);
+   // Velocidade REAL do GPS
+   let velGPS = pos.coords.speed != null ? Math.round(pos.coords.speed*3.6) : 0;
+   // Se não tem speed do sensor, calcula pela distância / tempo, mas zera se parado
+   if(pos.coords.speed==null && ultimaPos){
+     let d=distMetros(ultimaPos,posAtual);
+     let dt=(Date.now()-ultimoTempo)/1000;
+     if(dt>0 && dt<10) velGPS=Math.round((d/dt)*3.6);
+   }
+   // Trava: se moveu menos de 5 metros, é parado
+   if(ultimaPos && distMetros(ultimaPos,posAtual)<5 && velGPS<5) velGPS=0;
+   if(!navegando) velGPS=0; // CORREÇÃO PRINCIPAL: parado antes de Iniciar = sempre 0
+   document.getElementById('vel').innerText=velGPS;
+   let status=document.getElementById('statusBox');
+   if(!navegando){status.innerText='🅿️ PARADO - Velocímetro em 0 - Aperte Iniciar para começar';status.className='status';}
+   else if(velGPS<=2){status.innerText='🅿️ PARADO NO TRÂNSITO - 0 km/h';status.className='status';}
+   else {status.innerText='🚗 ANDANDO - '+velGPS+' km/h - Vai de boa!';status.className='status andando';}
+   // Radar só se estiver navegando
+   let dRadar=distMetros(posAtual,radarPos);
+   let alerta=document.getElementById('alertaRadar');
+   if(navegando && dRadar<400 && Date.now()-ultimoAlertaRadar>20000){
+     alerta.innerText='📷 RADAR A '+Math.round(dRadar)+' METROS - Radar SP-55 - Centro - DIMINUI, VAI DE BOA!';
+     alerta.classList.add('show'); ultimoAlertaRadar=Date.now(); falar('Radar a '+Math.round(dRadar)+' metros, diminui, vai de boa!');
+     setTimeout(()=>alerta.classList.remove('show'),6000);
+   } else if(!navegando){alerta.classList.remove('show');}
+   // Chegada SÓ se estiver navegando e perto de verdade
+   let dDestino=distMetros(posAtual,destinoPos);
+   document.getElementById('infoDist').innerText='Faltam '+(dDestino/1000).toFixed(1)+' km • Chega em breve';
+   if(navegando && !chegou && dDestino<50){
+     chegou=true; status.innerText='🎉 CHEGOU!'; status.className='status chegou';
+     falar('Que bom que você chegou! Você chegou ao seu destino. Vai de boa!');
+     alert('Que bom que você chegou! Você chegou ao seu destino. Vai de boa!');
+   }
+   ultimaPos=posAtual; ultimoTempo=Date.now();
+  },(err)=>{console.log(err);},{enableHighAccuracy:true,maximumAge:1000,timeout:10000});
+ }
 }
 function desenharRota(idx){
  if(rotaLinha) map.removeLayer(rotaLinha);
@@ -128,44 +153,15 @@ function desenharRota(idx){
  ];
  rotaLinha=L.polyline(rotas[idx],{color:'#00e676',weight:6,opacity:0.9}).addTo(map);
  document.querySelectorAll('#listaRotas button').forEach((b,i)=>b.classList.toggle('ativo',i===idx));
- rotaAtual=idx;
 }
 function escolherRota(i){desenharRota(i); falar('Rota '+(i+1)+' selecionada. Vai de boa!');}
-function centralizar(){ if(map&&carro){map.setView(carro.getLatLng(),17); falar('Centralizado no carro');}}
-function reestabilizar(){ if(map){map.setView(posAtual,16); map.invalidateSize(); falar('Mapa reestabilizado. Vai de boa!');}}
+function centralizar(){if(map&&carro){map.setView(carro.getLatLng(),17);}}
+function reestabilizar(){if(map){map.setView(posAtual,16);map.invalidateSize();}}
 function zoomIn(){map.zoomIn();} function zoomOut(){map.zoomOut();}
 function novoDestino(){let d=prompt('Novo destino:',''); if(d) document.getElementById('destino').value=d;}
-function falarDestino(){falar('Para onde vamos? Fala aí, vai de boa!');}
-function falar(txt){try{let u=new SpeechSynthesisUtterance(txt);u.lang='pt-BR';speechSynthesis.speak(u);}catch(e){}}
-function iniciarNavegacao(){navegando=true; falar('Iniciando navegação para Escola Mário Trombini. Vai de boa!'); alert('Navegação iniciada! Vai de boa!');}
-let passo=0;
-function simularGPS(){
- // Anda grudado na linha da rota, não voa
- let rota=rotaLinha.getLatLngs();
- if(passo>=rota.length) passo=0;
- posAtual=[rota[passo].lat, rota[passo].lng];
- if(carro) carro.setLatLng(posAtual);
- // Velocidade simulada + margem de 10 que você pediu
- let vBase=[28,32,30,26,35,22,18,28,30,25][passo%10];
- velocidade=vBase;
- document.getElementById('vel').innerText=velocidade;
- // Limite da rua - corrige 50, não 60
- limiteAtual=50;
- document.getElementById('limiteRua').innerText=limiteAtual;
- document.getElementById('ruaAtual').innerText=['Av. Jundiaí - Centro','Av. Brasil - Centro','Rua SP-55 - Centro','Rua Martim de Sá'][passo%4];
- // Radar perto
- let alerta=document.getElementById('alertaRadar');
- if(passo===2){alerta.classList.add('show'); falar('Radar a 396 metros, Radar SP-55, Centro. Diminui, vai de boa!');}
- else if(passo===3){alerta.innerText='📷 RADAR A 338 METROS - Radar Av. Brasil - Centro - DIMINUI, VAI DE BOA!'; alerta.classList.add('show');}
- else if(passo===4){alerta.innerText='📷 RADAR A 203 METROS - Radar Av. Jundiaí - DIMINUI, VAI DE BOA!';}
- else {alerta.classList.remove('show');}
- // Chegada
- if(passo===rota.length-1){ falar('Que bom que você chegou! Você chegou ao seu destino. Vai de boa!'); }
- passo++;
-}
+function iniciarNavegacao(){navegando=true;chegou=false;document.getElementById('btnIniciar').innerText='● Navegando...';document.getElementById('ruaAtual').innerText='Navegando para Escola Mário Trombini';falar('Iniciando navegação para Escola Mário Trombini. Vai de boa!');}
+function pararNavegacao(){navegando=false;document.getElementById('vel').innerText='0';document.getElementById('btnIniciar').innerText='▶ Iniciar';document.getElementById('statusBox').innerText='🅿️ PARADO - Navegação parada';document.getElementById('alertaRadar').classList.remove('show');}
 initMapa();
-// Troca mapa claro/escuro sozinho às 18:00
-setInterval(()=>{let eraNoite=ehNoite();},60000);
 </script>
 </body>
 </html>
