@@ -3,53 +3,213 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vai de Boa - Centro</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#FF6B35">
+<title>Vai de Boa Fit - André</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#0B0B0F;color:#fff;padding:16px;padding-bottom:30px}
-.topo{text-align:center;margin-top:14px}
-.topo h1{font-size:34px}
-.topo h1 span{color:#FFD700}
-.topo p{color:#aaa;margin-top:6px;font-size:14px}
-.btn-instalar{width:100%;background:linear-gradient(135deg,#FF6B35,#FFD700);color:#111;border:0;border-radius:18px;padding:16px;font-weight:900;font-size:16px;cursor:pointer;margin:16px 0 6px}
-.btn-instalar small{display:block;font-weight:400;font-size:12px}
-.aviso-instalar{background:#1A1A22;border:1px solid #FFD70055;border-radius:14px;padding:10px;font-size:12px;color:#ccc;text-align:center;margin-bottom:14px}
-.app{background:#1A1A22;border:1px solid #333;border-radius:22px;padding:16px;margin-bottom:12px;display:flex;gap:14px;align-items:center}
-.app .icone{font-size:42px;width:64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.app b{font-size:17px}
-.app p{font-size:12px;color:#aaa;margin-top:4px;line-height:1.4}
-.app a{display:block;margin-top:10px;background:#fff;color:#111;text-align:center;border-radius:12px;padding:11px;font-weight:800;text-decoration:none;font-size:14px}
-.app a.verde{background:#22C55E;color:#fff}
-.app a.laranja{background:#FF6B35;color:#fff}
-.badge{background:#FFD700;color:#111;border-radius:20px;padding:3px 8px;font-size:10px;font-weight:800}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#111;color:#fff;padding-bottom:80px}
+header{background:#ff9d00;color:#000;padding:16px;border-radius:0 0 20px 20px}
+header h1{margin:0;font-size:22px}
+.card{background:#1e1e1e;margin:12px;padding:14px;border-radius:16px}
+button{border:0;border-radius:20px;padding:10px 14px;font-weight:bold;cursor:pointer}
+.btn-green{background:#22c55e;color:#fff;width:100%;padding:12px;margin-top:8px}
+.btn-yellow{background:#facc15;color:#000;width:100%;padding:10px;margin-top:6px}
+.btn-white{background:#fff;color:#000;width:100%;padding:10px;margin-top:6px}
+.btn-purple{background:#a855f7;color:#fff;width:100%;padding:12px}
+.pill{display:inline-block;padding:6px 12px;border-radius:20px;background:#333;margin:2px;font-size:13px}
+.pill.on{background:#22c55e;color:#fff}
+.ex{display:flex;gap:12px;background:#222;padding:10px;border-radius:14px;margin:10px 0;align-items:center}
+.ex img{width:90px;height:90px;object-fit:cover;border-radius:10px;background:#ddd}
+.ex b{display:block;font-size:16px}
+.ex span{font-size:13px;color:#ccc}
+.tag{background:#facc15;color:#000;font-size:12px;padding:3px 8px;border-radius:10px;display:inline-block;margin-top:5px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#000;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #333}
+nav div{text-align:center;font-size:12px;color:#888;cursor:pointer}
+nav div.on{color:#facc15}
+.hidden{display:none}
+.aviso{background:#fef08a;color:#000;padding:12px;border-radius:12px;margin:12px;font-size:13px}
 </style>
 </head>
 <body>
-<div class="topo"><h1>🚗 Vai de <span>Boa</span></h1><p>Seu centro de apps. Tudo num lugar só, Dudu.</p></div>
 
-<button class="btn-instalar" id="btnInstalar" onclick="instalarApp()">📱 INSTALAR O VAI DE BOA NO CELULAR<small>Aperta aqui e instala direto, sem procurar 3 pontinhos</small></button>
-<div class="aviso-instalar" id="txtInstalar">Se o botão não aparecer, abre no Chrome do celular e espera 3 segundos. No iPhone: Compartilhar > Adicionar à Tela de Início.</div>
+<header>
+<h1>Olá, ANDRÉ! 👋</h1>
+<p>🏠 Homem • 130 kg • 1,75m • 45 anos • Acorda 07:00 • Treina 08:00</p>
+</header>
 
-<div class="app"><div class="icone" style="background:#00e67622">🚗</div><div style="flex:1"><b>Vai de Boa GPS</b> <span class="badge">GRÁTIS</span><p>Dirigir, radar, voz, Taberna do Peixeiro, Peixe Saideira, Assaí. Sem gastar dados.</p><a href="index-gps.html">▶ Abrir GPS</a></div></div>
+<div class="card">
+<b>📋 Seu Plano Calculado</b><br><br>
+👤 ANDRÉ - Homem - IMC: 42.4 (Obesidade)<br>
+⚖️ Seu peso ideal: 57 a 76 kg<br>
+💧 Sua água: 4550 ml - 19 copos<br>
+🔥 Calorias pra emagrecer: 1874 kcal<br>
+🩺 Cardápio DIABÉTICO<br><br>
+Sua rotina:<br>
+07:00 - Água<br>
+07:30 - Café<br>
+13:00 - Almoço<br>
+16:00 - Lanche<br>
+19:00 - Jantar<br>
+22:00 - Última água<br><br>
+<button class="btn-white" onclick="alert('Edite seu cadastro no GitHub depois')">Editar meu cadastro</button>
+</div>
 
-<div class="app"><div class="icone" style="background:#FF6B3522">🥗</div><div style="flex:1"><b>Vai de Boa Fit</b> <span class="badge">NOVO • PREMIUM</span><p>Comer bem, emagrecer / engordar, calistenia em casa, pontos, alertas. Com seu cadastro inteligente.</p><a class="laranja" href="vai-de-boa-fit.html">▶ Abrir Fit</a></div></div>
+<div class="card">
+<b>0 pontos</b> • Nível: Começando • Falta 7 pra Bronze • 🔥 0<br><br>
+<span class="pill on" onclick="setMeta(this)">Emagrecer</span>
+<span class="pill" onclick="setMeta(this)">Engordar</span>
+<span class="pill" onclick="setMeta(this)">Manter</span>
+</div>
 
-<div class="app"><div class="icone" style="background:#FFD70022">🔔</div><div style="flex:1"><b>Vai de Boa Alertas</b><p>Treino, comida e água na hora certa. Calculado pelo seu peso e sua rotina, não por você.</p><a class="verde" href="vai-de-boa-fit.html#alertas">▶ Abrir Alertas</a></div></div>
+<div id="aba-hoje">
+<div class="card">
+<b>CALORIAS</b><br>1874 kcal • 0 / 19 ÁGUA • 0 / 4 REFEIÇÕES
+</div>
+<div class="card">
+<b>🍳 Cardápio de Hoje - DIABÉTICO</b><br><br>
+Omelete + mamão - 320 kcal - 2 ovos, queijo, tomate, mamão, café<br>
+<button class="btn-white">Comi</button><br><br>
+Frango grelhado + arroz + salada - 580 kcal<br>
+<button class="btn-white">Comi</button><br><br>
+Banana + aveia - 180 kcal<br>
+<button class="btn-white">Comi</button><br><br>
+Sopa de legumes + frango - 350 kcal<br>
+<button class="btn-white">Comi</button>
+</div>
+<div class="card">
+<b>💧 Sua Água de Hoje</b><br>
+Você precisa de 4550 ml por dia. 19 copos de 250ml.
+<button class="btn-green">+ 1 copo - 250ml</button>
+</div>
+</div>
 
-<div class="app"><div class="icone" style="background:#0284C722">💧</div><div style="flex:1"><b>Em breve: Vai de Boa Água</b><p>Controle de água por peso, com copo de 250ml e lembrete inteligente.</p><a href="vai-de-boa-fit.html">Ver dentro do Fit</a></div></div>
+<div id="aba-treino">
+<div class="card">
+<b>Treino de Hoje - Feito pra você</b><br>
+<span id="txt-modo">Treino 60+ - Leve, na cadeira, devagar.</span><br>
+<span id="txt-vendo">Você está vendo: Treino TIOZINHO 60+ - Velhinho na cadeira</span><br><br>
+<button class="btn-purple" id="btn-modo" onclick="trocarModo()">👴 Sou 60+ / Quero exercício leve - Aperta aqui</button>
+</div>
 
-<p style="text-align:center;color:#666;font-size:12px;margin-top:14px">Feito pelo Taki • Caraguatatuba - SP • Vai de Boa</p>
+<!-- TREINO IDOSO -->
+<div id="treino-idoso">
+<div class="card">
+<div class="ex"><img src="homem-idoso-levanta.jpg" onerror="this.src='mulher-idosa-levanta.jpg'"><div><b>Levanta da Cadeira</b><br><span>Senta e levanta segurando na cadeira.</span><br><span class="tag">3 x 8 - Devagar</span></div></div>
+<button class="btn-yellow">▶ Ver como fazer - Grande</button>
+<button class="btn-white">Marcar como feito</button>
+</div>
+<div class="card">
+<div class="ex"><img src="homem-idoso-marcha.jpg"><div><b>Marcha no Lugar</b><br><span>Marcha sem sair do lugar, segurando na cadeira.</span><br><span class="tag">2 min - Devagar</span></div></div>
+<button class="btn-yellow">▶ Ver como fazer - Grande</button>
+<button class="btn-white">Marcar como feito</button>
+</div>
+<div class="card">
+<div class="ex"><img src="homem-idoso-braco.jpg"><div><b>Braço pra Cima Sentado</b><br><span>Sentado, levanta o braço devagar.</span><br><span class="tag">3 x 10</span></div></div>
+<button class="btn-yellow">▶ Ver como fazer - Grande</button>
+<button class="btn-white">Marcar como feito</button>
+</div>
+<div class="card">
+<div class="ex"><img src="homem-idoso-perna-atras.jpg"><div><b>Estica a Perna Sentado</b><br><span>Sentado, estica uma perna de cada vez.</span><br><span class="tag">3 x 10 cada perna</span></div></div>
+<button class="btn-yellow">▶ Ver como fazer - Grande</button>
+<button class="btn-white">Marcar como feito</button>
+</div>
+<div class="card">
+<div class="ex"><img src="homem-idoso-equilibrio.jpg"><div><b>Equilíbrio na Cadeira</b><br><span>Segura na cadeira, fica num pé só.</span><br><span class="tag">3 x 10 seg cada pé</span></div></div>
+<button class="btn-yellow">▶ Ver como fazer - Grande</button>
+<button class="btn-white">Marcar como feito</button>
+</div>
+<div class="card">
+<div class="ex"><img src="homem-idoso-abraco.jpg"><div><b>Abraço e Respira</b><br><span>Se abraça, respira fundo e solta devagar.</span><br><span class="tag">3 x 10</span></div></div>
+<button class="btn-yellow">▶ Ver como fazer - Grande</button>
+<button class="btn-white">Marcar como feito</button>
+</div>
+<div class="card">
+<div class="ex"><img src="homem-idoso-pe.jpg"><div><b>Gira o Pé Sentado</b><br><span>Sentado, gira o pé devagar.</span><br><span class="tag">3 x 10</span></div></div>
+<button class="btn-yellow">▶ Ver como fazer - Grande</button>
+<button class="btn-white">Marcar como feito</button>
+</div>
+</div>
+
+<!-- TREINO NORMAL HOMEM -->
+<div id="treino-normal" class="hidden">
+<div class="card">
+<b>Você está vendo: Treino MASCULINO - Homemzinho</b>
+<div class="ex"><img src="homem-flexao.jpg"><div><b>Flexão de braço</b><br><span>Desce devagar, sobe forte.</span><br><span class="tag">3 x 10</span></div></div>
+<button class="btn-yellow">▶ Ver como fazer - Grande</button>
+<button class="btn-white">Marcar como feito</button>
+</div>
+<div class="card">
+<div class="ex"><img src="homem-agachamento.jpg"><div><b>Agachamento</b><br><span>Em pé, dobra o joelho como se fosse sentar.</span><br><span class="tag">3 x 15</span></div></div>
+<button class="btn-yellow">▶ Ver como fazer - Grande</button>
+<button class="btn-white">Marcar como feito</button>
+</div>
+<div class="card">
+<div class="ex"><img src="homem-abdominal.jpg"><div><b>Abdominal</b><br><span>Deitado, sobe o tronco.</span><br><span class="tag">3 x 15</span></div></div>
+<button class="btn-yellow">▶ Ver como fazer - Grande</button>
+<button class="btn-white">Marcar como feito</button>
+</div>
+<div class="card">
+<div class="ex"><img src="homem-prancha.jpg"><div><b>Prancha</b><br><span>Deitado de lado, fica retinho.</span><br><span class="tag">3 x 30 seg</span></div></div>
+<button class="btn-yellow">▶ Ver como fazer - Grande</button>
+<button class="btn-white">Marcar como feito</button>
+</div>
+<div class="card">
+<div class="ex"><img src="homem-polichinelo.jpg"><div><b>Polichinelo</b><br><span>Em pé, abre braço e perna junto.</span><br><span class="tag">3 x 20</span></div></div>
+<button class="btn-yellow">▶ Ver como fazer - Grande</button>
+<button class="btn-white">Marcar como feito</button>
+</div>
+<div class="card">
+<div class="ex"><img src="homem-prancha-alta.jpg"><div><b>Prancha Alta</b><br><span>Braço esticado, corpo reto.</span><br><span class="tag">3 x 30 seg</span></div></div>
+<button class="btn-yellow">▶ Ver como fazer - Grande</button>
+<button class="btn-white">Marcar como feito</button>
+</div>
+<div class="card">
+<b>Treino FEMININO - Mulher</b>
+<div class="ex"><img src="mulher-polichinelo.jpg"><div><b>Polichinelo</b><br><span class="tag">3 x 20</span></div></div>
+<div class="ex"><img src="mulher-prancha.jpg"><div><b>Prancha</b><br><span class="tag">3 x 30 seg</span></div></div>
+<div class="ex"><img src="mulher-agachamento.jpg"><div><b>Agachamento</b><br><span class="tag">3 x 15</span></div></div>
+<div class="ex"><img src="mulher-abdominal.jpg"><div><b>Abdominal</b><br><span class="tag">3 x 15</span></div></div>
+</div>
+</div>
+<button class="btn-green">🏆 Concluir treino +1 ponto</button>
+</div>
+
+<div id="aba-saude" class="hidden">
+<div class="card"><b>Saúde</b><br>Pressão, glicose, remédios. Anote aqui todos os dias.</div>
+</div>
+<div id="aba-alertas" class="hidden">
+<div class="card"><b>Alertas</b><br>Lembrete de água, remédio e treino.</div>
+</div>
+<div id="aba-receitas" class="hidden">
+<div class="card"><b>Receitas</b><br>Omelete, frango, sopa, banana com aveia.</div>
+</div>
+
+<div class="aviso">⚠️ ATENÇÃO - AVISO IMPORTANTE<br>Este aplicativo NÃO substitui avaliação médica, nutricional ou de um profissional de saúde. As receitas, quantidades, exercícios e batimentos aqui são apenas sugestões gerais de organização. Se você é diabético, hipertenso, tem doença no coração, nos rins, está com dor ou falta de ar, procure seu médico antes de mudar sua alimentação ou começar a treinar. Se sentir tontura, dor no peito ou falta de ar na hora do treino, pare e procure atendimento médico.</div>
+
+<nav>
+<div class="on" onclick="mostra('hoje',this)">🏠<br>Hoje</div>
+<div onclick="mostra('treino',this)">💪<br>Treino</div>
+<div onclick="mostra('saude',this)">❤️<br>Saúde</div>
+<div onclick="mostra('alertas',this)">🔔<br>Alertas</div>
+<div onclick="mostra('receitas',this)">🍲<br>Receitas</div>
+</nav>
 
 <script>
-let deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault(); deferredPrompt=e; document.getElementById('btnInstalar').innerText='📱 INSTALAR AGORA - Aperta aqui!'; document.getElementById('txtInstalar').innerText='Prontinho! Aperta o botão amarelo aqui em cima que instala na hora.';});
-async function instalarApp(){
- if(deferredPrompt){ deferredPrompt.prompt(); let r=await deferredPrompt.userChoice; if(r.outcome==='accepted'){document.getElementById('txtInstalar').innerText='Instalado! Agora o Vai de Boa tá na sua tela inicial, igual app de verdade.';} deferredPrompt=null; }
- else { alert('Pra instalar:\n\nANDROID (Chrome): 3 pontinhos > Adicionar à tela inicial > Instalar\n\nIPHONE (Safari): Botão Compartilhar > Adicionar à Tela de Início\n\nDepois disso ele aparece na sua tela, com ícone, e os alertas funcionam mesmo fechado.'); }
+let idoso=true;
+function mostra(id,el){
+['hoje','treino','saude','alertas','receitas'].forEach(a=>document.getElementById('aba-'+a).classList.add('hidden'));
+document.getElementById('aba-'+id).classList.remove('hidden');
+document.querySelectorAll('nav div').forEach(d=>d.classList.remove('on'));
+el.classList.add('on');
 }
-if(window.matchMedia('(display-mode: standalone)').matches){document.getElementById('btnInstalar').style.display='none'; document.getElementById('txtInstalar').innerText='✅ Você já instalou! Tá usando como app de verdade. Vai de boa!';}
+function setMeta(el){document.querySelectorAll('.pill').forEach(p=>p.classList.remove('on'));el.classList.add('on');}
+function trocarModo(){
+idoso=!idoso;
+document.getElementById('treino-idoso').classList.toggle('hidden',!idoso);
+document.getElementById('treino-normal').classList.toggle('hidden',idoso);
+document.getElementById('btn-modo').innerText=idoso?'👴 Voltar pro treino normal':'👴 Sou 60+ / Quero exercício leve - Aperta aqui';
+document.getElementById('txt-modo').innerText=idoso?'Treino 60+ - Leve, na cadeira, devagar.':'Treino Normal - Homem';
+document.getElementById('txt-vendo').innerText=idoso?'Você está vendo: Treino TIOZINHO 60+ - Velhinho na cadeira':'Você está vendo: Treino MASCULINO - Homemzinho';
+}
 </script>
 </body>
 </html>
