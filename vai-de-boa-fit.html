@@ -6,113 +6,139 @@
 <title>Vai de Boa Fit - André</title>
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#111;color:#fff;padding-bottom:90px}
-header{background:#ff9d00;color:#000;padding:16px;border-radius:0 0 20px 20px}
-header h1{margin:0;font-size:22px}
-.card{background:#1e1e1e;margin:12px;padding:14px;border-radius:16px}
-button{border:0;border-radius:20px;padding:10px 14px;font-weight:bold;cursor:pointer}
-.btn-green{background:#22c55e;color:#fff;width:100%;padding:12px;margin-top:8px}
-.btn-yellow{background:#facc15;color:#000;width:100%;padding:10px;margin-top:6px}
-.btn-white{background:#fff;color:#000;width:100%;padding:10px;margin-top:6px}
-.btn-purple{background:#a855f7;color:#fff;width:100%;padding:12px}
-.pill{display:inline-block;padding:6px 12px;border-radius:20px;background:#333;margin:2px;font-size:13px}
+body{margin:0;background:#0f0f0f;color:#fff;padding-bottom:85px}
+header{background:linear-gradient(135deg,#ff9d00,#ffb84d);color:#000;padding:18px 16px 20px;border-radius:0 0 24px 24px}
+header h1{margin:0;font-size:24px}
+header p{margin:6px 0 0;font-size:13px;opacity:.85}
+.card{background:#1d1d1d;margin:12px;padding:16px;border-radius:18px;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+button{border:0;border-radius:22px;padding:12px 14px;font-weight:bold;cursor:pointer;font-size:14px}
+.btn-green{background:#22c55e;color:#fff;width:100%;margin-top:8px}
+.btn-yellow{background:#facc15;color:#000;width:100%;margin-top:6px}
+.btn-white{background:#fff;color:#000;width:100%;margin-top:6px}
+.btn-purple{background:#a855f7;color:#fff;width:100%;padding:13px}
+.pill{display:inline-block;padding:8px 14px;border-radius:20px;background:#333;margin:2px;font-size:13px}
 .pill.on{background:#22c55e;color:#fff}
-.ex{display:flex;gap:12px;background:#222;padding:10px;border-radius:14px;margin:10px 0;align-items:center}
-.ex img{width:95px;height:95px;object-fit:cover;border-radius:10px;background:#333}
-.ex b{display:block;font-size:16px}
-.ex span{font-size:13px;color:#ccc}
-.tag{background:#facc15;color:#000;font-size:12px;padding:3px 8px;border-radius:10px;display:inline-block;margin-top:5px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#000;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #333}
-nav div{text-align:center;font-size:12px;color:#888;cursor:pointer}
-nav div.on{color:#facc15}
-.hidden{display:none}
-.aviso{background:#fef08a;color:#000;padding:12px;border-radius:12px;margin:12px;font-size:13px}
+.ex{display:flex;gap:12px;background:#262626;padding:12px;border-radius:16px;margin:10px 0;align-items:center}
+.ex img{width:92px;height:92px;object-fit:cover;border-radius:12px;background:#444;flex-shrink:0}
+.ex b{display:block;font-size:16px;line-height:1.2}
+.ex span{font-size:13px;color:#ccc;line-height:1.3;display:block;margin-top:3px}
+.tag{background:#facc15;color:#000;font-size:12px;padding:4px 9px;border-radius:10px;display:inline-block;margin-top:6px;font-weight:bold}
+nav{position:fixed;bottom:0;left:0;right:0;background:#000;display:flex;justify-content:space-around;padding:10px 0 12px;border-top:1px solid #333;z-index:10}
+nav div{text-align:center;font-size:12px;color:#888;cursor:pointer;padding:4px 10px;border-radius:12px}
+nav div.on{color:#facc15;background:#222}
+.hidden{display:none!important}
+.aviso{background:#fef08a;color:#000;padding:14px;border-radius:14px;margin:12px;font-size:13px;line-height:1.5}
+input{width:100%;padding:12px;border-radius:12px;border:0;background:#333;color:#fff;margin:6px 0}
+.titulo{font-size:18px;font-weight:bold;margin-bottom:6px}
 </style>
 </head>
 <body>
-<header><h1>Olá, ANDRÉ! 👋</h1><p>🏠 Homem • 130 kg • 1,75m • 45 anos • Acorda 07:00 • Treina 08:00</p></header>
 
-<div class="card"><b>📋 Seu Plano Calculado</b><br><br>👤 ANDRÉ - Homem - IMC: 42.4<br>⚖️ Peso ideal: 57 a 76 kg<br>💧 Água: 4550 ml - 19 copos<br>🔥 Calorias pra emagrecer: 1874 kcal<br>🩺 Cardápio DIABÉTICO<br><br><button class="btn-white">Editar meu cadastro</button></div>
+<header>
+<h1>Olá, ANDRÉ! 👋</h1>
+<p>🏠 Homem • 130 kg • 1,75m • 45 anos<br>⏰ Acorda 07:00 • Treina 08:00</p>
+</header>
 
-<div class="card"><b>0 pontos</b> • Nível: Começando<br><br><span class="pill on">Emagrecer</span> <span class="pill">Engordar</span> <span class="pill">Manter</span></div>
-
+<!-- ABA HOJE -->
 <div id="aba-hoje">
+<div class="card">
+<div class="titulo">📋 Seu Plano Calculado</div>
+👤 ANDRÉ - Homem - IMC: 42.4 (Obesidade)<br>
+⚖️ Seu peso ideal: 57 a 76 kg<br>
+💧 Sua água: 4550 ml - 19 copos<br>
+🔥 Calorias pra emagrecer: 1874 kcal<br>
+🩺 Cardápio DIABÉTICO<br><br>
+<b>Sua rotina:</b><br>
+07:00 - Água<br>07:30 - Café<br>13:00 - Almoço<br>16:00 - Lanche<br>19:00 - Jantar<br>22:00 - Última água<br><br>
+<button class="btn-white">Editar meu cadastro</button>
+</div>
+<div class="card"><b>0 pontos</b> • Nível: Começando • Falta 7 pra Bronze • 🔥 0<br><br><span class="pill on">Emagrecer</span><span class="pill">Engordar</span><span class="pill">Manter</span></div>
 <div class="card"><b>CALORIAS</b><br>1874 kcal • 0 / 19 ÁGUA • 0 / 4 REFEIÇÕES</div>
-<div class="card"><b>🍳 Cardápio de Hoje - DIABÉTICO</b><br><br>Omelete + mamão - 320 kcal<br><button class="btn-white">Comi</button><br><br>Frango + arroz + salada - 580 kcal<br><button class="btn-white">Comi</button><br><br>Banana + aveia - 180 kcal<br><button class="btn-white">Comi</button><br><br>Sopa de legumes + frango - 350 kcal<br><button class="btn-white">Comi</button></div>
-<div class="card"><b>💧 Sua Água de Hoje</b><br>Você precisa de 4550 ml por dia.<button class="btn-green">+ 1 copo - 250ml</button></div>
+<div class="card"><div class="titulo">🍳 Cardápio de Hoje - DIABÉTICO</div>Omelete + mamão - 320 kcal - 2 ovos, queijo, tomate, mamão, café<br><button class="btn-white">Comi</button><br><br>Frango grelhado + arroz + salada - 580 kcal<br><button class="btn-white">Comi</button><br><br>Banana + aveia - 180 kcal<br><button class="btn-white">Comi</button><br><br>Sopa de legumes + frango - 350 kcal<br><button class="btn-white">Comi</button></div>
+<div class="card"><div class="titulo">💧 Sua Água de Hoje</div>Você precisa de 4550 ml por dia. 19 copos de 250ml.<button class="btn-green">+ 1 copo - 250ml</button></div>
 </div>
 
-<div id="aba-treino">
-<div class="card"><b>Treino de Hoje</b><br><span id="txt-modo">Treino 60+ - Leve, na cadeira, devagar.</span><br><span id="txt-vendo">Você está vendo: Treino TIOZINHO 60+</span><br><br><button class="btn-purple" id="btn-modo" onclick="trocarModo()">👴 Sou 60+ / Quero exercício leve - Aperta aqui</button></div>
-
+<!-- ABA TREINO -->
+<div id="aba-treino" class="hidden">
+<div class="card"><div class="titulo">Treino de Hoje - Feito pra você</div><span id="txt-modo">Treino 60+ - Leve, na cadeira, devagar.</span><br><span id="txt-vendo">Você está vendo: Treino TIOZINHO 60+ - Velhinho na cadeira</span><br><br><button class="btn-purple" id="btn-modo" onclick="trocarModo()">👴 Sou 60+ / Quero exercício leve - Aperta aqui</button></div>
 <div id="treino-idoso">
-<div class="card"><div class="ex"><img data-nomes="homem-idoso-levanta.jpg,homem-idoso-levanta-joelho.jpg,homem-idoso-levanta_joelho.jpg,Homem-idoso-levanta.jpg"><div><b>Levanta da Cadeira</b><br><span>Senta e levanta segurando na cadeira.</span><br><span class="tag">3 x 8 - Devagar</span></div></div><button class="btn-yellow">▶ Ver como fazer - Grande</button><button class="btn-white">Marcar como feito</button></div>
-
-<div class="card"><div class="ex"><img data-nomes="homem-idoso-marcha.jpg,homem-idoso-marcha-baixa.jpg,homem-idoso-marcha-no-lugar.jpg,homem-idoso-marcha-baixo.jpg"><div><b>Marcha no Lugar</b><br><span>Marcha sem sair do lugar, segurando na cadeira.</span><br><span class="tag">2 min - Devagar</span></div></div><button class="btn-yellow">▶ Ver como fazer - Grande</button><button class="btn-white">Marcar como feito</button></div>
-
-<div class="card"><div class="ex"><img data-nomes="homem-idoso-braco.jpg,homem-idoso-braco-pra-cima.jpg,homem-idoso-braco-cima.jpg,homem-idoso-braco-para-cima.jpg"><div><b>Braço pra Cima Sentado</b><br><span>Sentado, levanta o braço devagar.</span><br><span class="tag">3 x 10</span></div></div><button class="btn-yellow">▶ Ver como fazer - Grande</button><button class="btn-white">Marcar como feito</button></div>
-
-<div class="card"><div class="ex"><img data-nomes="homem-idoso-perna-atras.jpg,homem-idoso-perna-tras.jpg,homem-idoso-perna.jpg,homem-idoso-perna-atras-joelho.jpg,homem-idoso-perna-traseira.jpg"><div><b>Estica a Perna Sentado</b><br><span>Sentado, estica uma perna de cada vez.</span><br><span class="tag">3 x 10 cada perna</span></div></div><button class="btn-yellow">▶ Ver como fazer - Grande</button><button class="btn-white">Marcar como feito</button></div>
-
-<div class="card"><div class="ex"><img data-nomes="homem-idoso-equilibrio.jpg,homem-idoso-equilibrio-cadeira.jpg,homem-idoso-equilibrio-pe.jpg"><div><b>Equilíbrio na Cadeira</b><br><span>Segura na cadeira, fica num pé só.</span><br><span class="tag">3 x 10 seg cada pé</span></div></div><button class="btn-yellow">▶ Ver como fazer - Grande</button><button class="btn-white">Marcar como feito</button></div>
-
-<div class="card"><div class="ex"><img data-nomes="homem-idoso-abraco.jpg,homem-idoso-abraco-respira.jpg,homem-idoso-abraco-peito.jpg"><div><b>Abraço e Respira</b><br><span>Se abraça, respira fundo e solta devagar.</span><br><span class="tag">3 x 10</span></div></div><button class="btn-yellow">▶ Ver como fazer - Grande</button><button class="btn-white">Marcar como feito</button></div>
-
-<div class="card"><div class="ex"><img data-nomes="homem-idoso-pe.jpg,homem-idoso-pe-gira.jpg,homem-idoso-gira-pe.jpg,homem-idoso-pe-sentado.jpg"><div><b>Gira o Pé Sentado</b><br><span>Sentado, gira o pé devagar.</span><br><span class="tag">3 x 10</span></div></div><button class="btn-yellow">▶ Ver como fazer - Grande</button><button class="btn-white">Marcar como feito</button></div>
-
-<div class="card"><b>Treino VELHINHA - Mulher Idosa</b>
-<div class="ex"><img data-nomes="mulher-idosa-levanta.jpg,Mulher-idosa-levanta.jpg,mulher-idosa-levanta-joelho.jpg"><div><b>Levanta da Cadeira</b><br><span class="tag">3 x 8</span></div></div>
-<div class="ex"><img data-nomes="mulher-idosa-mao.jpg,Mulher-idosa-mao.jpg"><div><b>Mão e Braço</b><br><span class="tag">3 x 10</span></div></div>
-<div class="ex"><img data-nomes="mulher-idosa-respira.jpg,Mulher-idosa-respira.jpg"><div><b>Respira</b><br><span class="tag">3 x 10</span></div></div>
-<div class="ex"><img data-nomes="mulher-idosa-pescoco.jpg,mulher-idosa-pescoco.jpg"><div><b>Pescoço</b><br><span class="tag">3 x 10</span></div></div>
-<div class="ex"><img data-nomes="mulher-idosa-perna.jpg,mulher-idosa-perna-atras.jpg"><div><b>Perna</b><br><span class="tag">3 x 10</span></div></div>
-<div class="ex"><img data-nomes="mulher-idosa-equilibrio.jpg"><div><b>Equilíbrio</b><br><span class="tag">3 x 10 seg</span></div></div>
-<div class="ex"><img data-nomes="mulher-idosa-agachamento.jpg"><div><b>Agachamento</b><br><span class="tag">3 x 8</span></div></div>
+<div class="card"><div class="ex"><img data-nomes="homem-idoso-levanta.jpg,homem-idoso-levanta-joelho.jpg"><div><b>Levanta da Cadeira</b><span>Senta e levanta segurando na cadeira.</span><span class="tag">3 x 8 - Devagar</span></div></div><button class="btn-yellow">▶ Ver como fazer - Grande</button><button class="btn-white">Marcar como feito</button></div>
+<div class="card"><div class="ex"><img data-nomes="homem-idoso-marcha.jpg,homem-idoso-marcha-baixa.jpg,homem-idoso-marcha-no-lugar.jpg"><div><b>Marcha no Lugar</b><span>Marcha sem sair do lugar, segurando na cadeira.</span><span class="tag">2 min - Devagar</span></div></div><button class="btn-yellow">▶ Ver como fazer - Grande</button><button class="btn-white">Marcar como feito</button></div>
+<div class="card"><div class="ex"><img data-nomes="homem-idoso-braco.jpg,homem-idoso-braco-pra-cima.jpg"><div><b>Braço pra Cima Sentado</b><span>Sentado, levanta o braço devagar.</span><span class="tag">3 x 10</span></div></div><button class="btn-yellow">▶ Ver como fazer - Grande</button><button class="btn-white">Marcar como feito</button></div>
+<div class="card"><div class="ex"><img data-nomes="homem-idoso-perna-atras.jpg,homem-idoso-perna-tras.jpg,homem-idoso-perna.jpg,homem-idoso-perna-tras-joelho.jpg,homem-idoso-perna-atras-joelho.jpg,homem-idoso-perna-estica.jpg,homem-idoso-perna-tras-sentado.jpg,homem-idoso-perna-traseira.jpg,homem-idoso-perna-atras.jpg,homem-idoso-perna-tras.jpg"><div><b>Estica a Perna Sentado</b><span>Sentado, estica uma perna de cada vez.</span><span class="tag">3 x 10 cada perna</span></div></div><button class="btn-yellow">▶ Ver como fazer - Grande</button><button class="btn-white">Marcar como feito</button></div>
+<div class="card"><div class="ex"><img data-nomes="homem-idoso-equilibrio.jpg"><div><b>Equilíbrio na Cadeira</b><span>Segura na cadeira, fica num pé só.</span><span class="tag">3 x 10 seg cada pé</span></div></div><button class="btn-yellow">▶ Ver como fazer - Grande</button><button class="btn-white">Marcar como feito</button></div>
+<div class="card"><div class="ex"><img data-nomes="homem-idoso-abraco.jpg"><div><b>Abraço e Respira</b><span>Se abraça, respira fundo e solta devagar.</span><span class="tag">3 x 10</span></div></div><button class="btn-yellow">▶ Ver como fazer - Grande</button><button class="btn-white">Marcar como feito</button></div>
+<div class="card"><div class="ex"><img data-nomes="homem-idoso-pe.jpg,homem-idoso-gira-pe.jpg"><div><b>Gira o Pé Sentado</b><span>Sentado, gira o pé devagar.</span><span class="tag">3 x 10</span></div></div><button class="btn-yellow">▶ Ver como fazer - Grande</button><button class="btn-white">Marcar como feito</button></div>
 </div>
-</div>
-
 <div id="treino-normal" class="hidden">
-<div class="card"><b>Treino MASCULINO</b>
-<div class="ex"><img data-nomes="homem-flexao.jpg,homem-flexao-braco.jpg"><div><b>Flexão</b><br><span class="tag">3 x 10</span></div></div>
-<div class="ex"><img data-nomes="homem-agachamento.jpg"><div><b>Agachamento</b><br><span class="tag">3 x 15</span></div></div>
-<div class="ex"><img data-nomes="homem-abdominal.jpg,Homem-abdominal.jpg"><div><b>Abdominal</b><br><span class="tag">3 x 15</span></div></div>
-<div class="ex"><img data-nomes="homem-prancha.jpg"><div><b>Prancha</b><br><span class="tag">3 x 30 seg</span></div></div>
-<div class="ex"><img data-nomes="homem-polichinelo.jpg,homem-polichinelo-pula.jpg"><div><b>Polichinelo</b><br><span class="tag">3 x 20</span></div></div>
-<div class="ex"><img data-nomes="homem-prancha-alta.jpg,homem-prancha.jpg"><div><b>Prancha Alta</b><br><span class="tag">3 x 30 seg</span></div></div>
+<div class="card"><b>Treino MASCULINO - Homemzinho</b><div class="ex"><img data-nomes="homem-flexao.jpg"><div><b>Flexão de braço</b><span>Desce devagar, sobe forte.</span><span class="tag">3 x 10</span></div></div><button class="btn-yellow">▶ Ver como fazer - Grande</button><button class="btn-white">Marcar como feito</button></div>
+<div class="card"><div class="ex"><img data-nomes="homem-agachamento.jpg"><div><b>Agachamento</b><span>Dobra o joelho como se fosse sentar.</span><span class="tag">3 x 15</span></div></div><button class="btn-yellow">▶ Ver como fazer - Grande</button><button class="btn-white">Marcar como feito</button></div>
+<div class="card"><div class="ex"><img data-nomes="homem-abdominal.jpg,Homem-abdominal.jpg"><div><b>Abdominal</b><span>Deitado, sobe o tronco.</span><span class="tag">3 x 15</span></div></div><button class="btn-yellow">▶ Ver como fazer - Grande</button><button class="btn-white">Marcar como feito</button></div>
+<div class="card"><div class="ex"><img data-nomes="homem-prancha.jpg"><div><b>Prancha</b><span>Fica retinho.</span><span class="tag">3 x 30 seg</span></div></div><button class="btn-yellow">▶ Ver como fazer - Grande</button><button class="btn-white">Marcar como feito</button></div>
+<div class="card"><div class="ex"><img data-nomes="homem-polichinelo.jpg"><div><b>Polichinelo</b><span>Abre braço e perna junto.</span><span class="tag">3 x 20</span></div></div><button class="btn-yellow">▶ Ver como fazer - Grande</button><button class="btn-white">Marcar como feito</button></div>
+<div class="card"><div class="ex"><img data-nomes="homem-prancha-alta.jpg"><div><b>Prancha Alta</b><span>Braço esticado, corpo reto.</span><span class="tag">3 x 30 seg</span></div></div><button class="btn-yellow">▶ Ver como fazer - Grande</button><button class="btn-white">Marcar como feito</button></div>
+<div class="card"><b>Treino FEMININO - Mulher</b><div class="ex"><img data-nomes="mulher-polichinelo.jpg,Mulher-polichinelo.jpg,mulher-polichinelo.webp,mulher-polichinelo.png"><div><b>Polichinelo</b><span class="tag">3 x 20</span></div></div><div class="ex"><img data-nomes="mulher-prancha.jpg,Mulher-prancha.jpg,mulher-prancha.webp"><div><b>Prancha</b><span class="tag">3 x 30 seg</span></div></div><div class="ex"><img data-nomes="mulher-agachamento.jpg"><div><b>Agachamento</b><span class="tag">3 x 15</span></div></div><div class="ex"><img data-nomes="mulher-abdominal.jpg,Mulher-abdominal.jpg,mulher-abdominal.webp"><div><b>Abdominal</b><span class="tag">3 x 15</span></div></div></div>
 </div>
-<div class="card"><b>Treino FEMININO</b>
-<div class="ex"><img data-nomes="mulher-polichinelo.jpg,Mulher-polichinelo.jpg"><div><b>Polichinelo</b><br><span class="tag">3 x 20</span></div></div>
-<div class="ex"><img data-nomes="mulher-prancha.jpg,Mulher-prancha.jpg"><div><b>Prancha</b><br><span class="tag">3 x 30 seg</span></div></div>
-<div class="ex"><img data-nomes="mulher-agachamento.jpg"><div><b>Agachamento</b><br><span class="tag">3 x 15</span></div></div>
-<div class="ex"><img data-nomes="mulher-abdominal.jpg,Mulher-abdominal.jpg,mulher-abdominal.jpg"><div><b>Abdominal</b><br><span class="tag">3 x 15</span></div></div>
-</div>
-</div>
-<button class="btn-green">🏆 Concluir treino +1 ponto</button>
+<div class="card"><button class="btn-green">🏆 Concluir treino +1 ponto</button></div>
 </div>
 
-<div id="aba-saude" class="hidden"><div class="card"><b>Saúde</b><br>Pressão, glicose, remédios.</div></div>
-<div id="aba-alertas" class="hidden"><div class="card"><b>Alertas</b><br>Lembrete de água, remédio e treino.</div></div>
-<div id="aba-receitas" class="hidden"><div class="card"><b>Receitas</b><br>Omelete, frango, sopa, banana com aveia.</div></div>
+<!-- ABA SAUDE -->
+<div id="aba-saude" class="hidden">
+<div class="card"><div class="titulo">❤️ Saúde</div>Pressão, glicose, remédios. Anote aqui todos os dias.</div>
+<div class="card">Pressão de hoje:<input placeholder="Ex: 120/80"><br>Glicose de hoje:<input placeholder="Ex: 110"><br>Remédio tomado?<button class="btn-green">✅ Tomei meu remédio</button><button class="btn-white">Anotar saúde de hoje</button></div>
+<div class="card">💊 Lembrete: Tome seu remédio no horário certo. Se sentir tontura, pare o treino.</div>
+</div>
 
-<div class="aviso">⚠️ ATENÇÃO - AVISO IMPORTANTE<br>Este aplicativo NÃO substitui avaliação médica. Se sentir tontura, dor no peito ou falta de ar, pare e procure atendimento médico.</div>
+<!-- ABA ALERTAS -->
+<div id="aba-alertas" class="hidden">
+<div class="card"><div class="titulo">🔔 Alertas</div>Lembrete de água, remédio e treino.</div>
+<div class="card">⏰ 07:00 - Beber água<br>⏰ 07:30 - Café<br>⏰ 08:00 - Treino<br>⏰ 13:00 - Almoço<br>⏰ 19:00 - Jantar<br><br><button class="btn-green">Ativar lembretes</button></div>
+</div>
 
-<nav><div class="on" onclick="mostra('hoje',this)">🏠<br>Hoje</div><div onclick="mostra('treino',this)">💪<br>Treino</div><div onclick="mostra('saude',this)">❤️<br>Saúde</div><div onclick="mostra('alertas',this)">🔔<br>Alertas</div><div onclick="mostra('receitas',this)">🍲<br>Receitas</div></nav>
+<!-- ABA RECEITAS -->
+<div id="aba-receitas" class="hidden">
+<div class="card"><div class="titulo">🍲 Receitas - DIABÉTICO</div></div>
+<div class="card"><b>Omelete + mamão - 320 kcal</b><br>2 ovos, queijo, tomate, mamão, café<br><button class="btn-yellow">Ver receita completa</button></div>
+<div class="card"><b>Frango grelhado + arroz + salada - 580 kcal</b><br>Frango, arroz, alface, tomate<br><button class="btn-yellow">Ver receita completa</button></div>
+<div class="card"><b>Banana + aveia - 180 kcal</b><br>1 banana, 2 colheres de aveia<br><button class="btn-yellow">Ver receita completa</button></div>
+<div class="card"><b>Sopa de legumes + frango - 350 kcal</b><br>Legumes, frango desfiado<br><button class="btn-yellow">Ver receita completa</button></div>
+</div>
+
+<div class="aviso">⚠️ ATENÇÃO - AVISO IMPORTANTE<br>Este aplicativo NÃO substitui avaliação médica, nutricional ou de um profissional de saúde. Se você é diabético, hipertenso, tem doença no coração, nos rins, está com dor ou falta de ar, procure seu médico antes de mudar sua alimentação ou começar a treinar. Se sentir tontura, dor no peito ou falta de ar na hora do treino, pare e procure atendimento médico.</div>
+
+<nav>
+<div class="on" onclick="mostra('hoje',this)">🏠<br>Hoje</div>
+<div onclick="mostra('treino',this)">💪<br>Treino</div>
+<div onclick="mostra('saude',this)">❤️<br>Saúde</div>
+<div onclick="mostra('alertas',this)">🔔<br>Alertas</div>
+<div onclick="mostra('receitas',this)">🍲<br>Receitas</div>
+</nav>
 
 <script>
-function mostra(id,el){['hoje','treino','saude','alertas','receitas'].forEach(a=>document.getElementById('aba-'+a).classList.add('hidden'));document.getElementById('aba-'+id).classList.remove('hidden');document.querySelectorAll('nav div').forEach(d=>d.classList.remove('on'));el.classList.add('on');}
+function mostra(id,el){
+['hoje','treino','saude','alertas','receitas'].forEach(a=>document.getElementById('aba-'+a).classList.add('hidden'));
+document.getElementById('aba-'+id).classList.remove('hidden');
+document.querySelectorAll('nav div').forEach(d=>d.classList.remove('on'));
+el.classList.add('on');
+window.scrollTo(0,0);
+}
 let idoso=true;
-function trocarModo(){idoso=!idoso;document.getElementById('treino-idoso').classList.toggle('hidden',!idoso);document.getElementById('treino-normal').classList.toggle('hidden',idoso);document.getElementById('btn-modo').innerText=idoso?'👴 Voltar pro treino normal':'👴 Sou 60+ / Quero exercício leve - Aperta aqui';document.getElementById('txt-modo').innerText=idoso?'Treino 60+ - Leve, na cadeira, devagar.':'Treino Normal - Homem';document.getElementById('txt-vendo').innerText=idoso?'Você está vendo: Treino TIOZINHO 60+':'Você está vendo: Treino MASCULINO';}
-// TENTA VARIOS NOMES ATE ACHAR A FOTO
+function trocarModo(){
+idoso=!idoso;
+document.getElementById('treino-idoso').classList.toggle('hidden',!idoso);
+document.getElementById('treino-normal').classList.toggle('hidden',idoso);
+document.getElementById('btn-modo').innerText=idoso?'👴 Voltar pro treino normal':'👴 Sou 60+ / Quero exercício leve - Aperta aqui';
+document.getElementById('txt-modo').innerText=idoso?'Treino 60+ - Leve, na cadeira, devagar.':'Treino Normal - Homem';
+document.getElementById('txt-vendo').innerText=idoso?'Você está vendo: Treino TIOZINHO 60+ - Velhinho na cadeira':'Você está vendo: Treino MASCULINO - Homemzinho';
+}
+// TENTA VARIOS NOMES + VARIAS EXTENSOES ATE ACHAR
 document.querySelectorAll('img[data-nomes]').forEach(img=>{
-  let nomes=img.getAttribute('data-nomes').split(',');
+  let base=img.getAttribute('data-nomes').split(',').map(s=>s.trim());
+  let tentativas=[];
+  base.forEach(n=>{ tentativas.push(n); if(n.endsWith('.jpg')){tentativas.push(n.replace('.jpg','.webp')); tentativas.push(n.replace('.jpg','.png')); tentativas.push(n.replace('.jpg','.jpeg'));} });
   let i=0;
-  function tenta(){
-    if(i>=nomes.length){img.style.display='none';return;}
-    img.src=nomes[i].trim();
-    i++;
-  }
-  img.onerror=tenta;
-  tenta();
+  function tenta(){ if(i>=tentativas.length){img.style.opacity='0.2';return;} img.src=tentativas[i]; i++; }
+  img.onerror=tenta; tenta();
 });
 </script>
 </body>
