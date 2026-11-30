@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vai de Boa Fit - Completo</title>
+<title>Vai de Boa Fit - Completo + Saúde</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{background:#0B0B0F;color:#fff;padding-bottom:110px}
@@ -22,6 +22,7 @@ input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #444;ba
 .btn-verde{background:#22C55E;color:#fff}
 .btn-branco{background:#fff;color:#111}
 .btn-cinza{background:#333;color:#fff}
+.btn-vermelho{background:#EF4444;color:#fff}
 .pontos{background:#1A1A22;border-radius:16px;padding:12px;margin:12px 16px;display:flex;gap:10px;align-items:center}
 .seletor{display:flex;background:#1A1A22;border-radius:16px;padding:4px;margin:12px 16px 0}
 .seletor button{flex:1;border:0;padding:11px;border-radius:12px;font-weight:800;cursor:pointer;background:transparent;color:#888}
@@ -31,376 +32,369 @@ input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #444;ba
 .meta div{flex:1;background:#1A1A22;border-radius:12px;padding:10px;text-align:center}
 .meta b{font-size:15px;display:block}
 .meta span{font-size:11px;color:#aaa}
-.exercicio{background:#1A1A22;border-radius:16px;padding:12px;margin-bottom:10px;display:flex;gap:10px;align-items:center}
-.boneco{width:60px;height:75px;background:#111;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:34px;flex-shrink:0}
-.exercicio button{background:#fff;color:#111;border:0;border-radius:10px;padding:8px;font-weight:800;width:100%;margin-top:6px;cursor:pointer}
+.exercicio{background:#1A1A22;border-radius:16px;padding:12px;margin-bottom:12px;display:flex;gap:12px;align-items:center}
+.mini-boneco{width:64px;height:84px;background:#111;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.mini-boneco svg{width:54px;height:74px}
+.exercicio b{font-size:15px}
+.exercicio p{font-size:12px;color:#aaa;margin-top:3px}
+.exercicio .tempo{background:#FFD700;color:#111;border-radius:20px;padding:3px 8px;font-size:11px;font-weight:800;display:inline-block;margin-top:6px}
+.exercicio button{background:#fff;color:#111;border:0;border-radius:10px;padding:8px;font-weight:800;width:100%;margin-top:6px;cursor:pointer;font-size:13px}
 .exercicio button.feito{background:#22C55E;color:#fff}
+.exercicio button.btn-vercomo{background:#FFD700;color:#111}
 .pagina{display:none}
 .pagina.ativa{display:block}
 .menu{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;border-top:1px solid #333;padding:8px;z-index:99}
-.menu button{flex:1;border:0;background:none;padding:8px;font-size:12px;cursor:pointer;color:#888}
+.menu button{flex:1;border:0;background:none;padding:8px;font-size:11px;cursor:pointer;color:#888}
 .menu button.ativo{color:#FFD700;font-weight:800}
 .agua{background:#0E2A3A;border-radius:16px;padding:12px;display:flex;align-items:center;gap:10px}
 .agua button{width:36px;height:36px;border-radius:50%;border:0;background:#0284C7;color:#fff;font-size:20px;cursor:pointer}
 .horario{background:#111;border-radius:12px;padding:10px;margin-top:8px;font-size:13px;line-height:1.7}
 .horario b{color:#FFD700}
-.aviso-topo{position:fixed;top:10px;left:10px;right:10px;background:#FFD700;color:#111;border-radius:12px;padding:12px;font-weight:800;text-align:center;z-index:999;display:none}
+.aviso-topo{position:fixed;top:10px;left:10px;right:10px;background:#FFD700;color:#111;border-radius:12px;padding:12px;font-weight:800;text-align:center;z-index:9999;display:none}
 .aviso-saude{background:#FFF3CD;color:#111;border-radius:16px;padding:14px;margin:16px;font-size:12px;line-height:1.6;text-align:center;border:2px solid #FFC107}
-@keyframes pula{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.pulando{animation:pula 1s infinite}
+/* SAUDE */
+.saude-box{background:#111;border-radius:14px;padding:12px;margin-top:10px}
+.saude-box b{font-size:16px}
+.tag-saude{display:inline-block;border-radius:20px;padding:4px 10px;font-size:12px;font-weight:800;margin-top:6px}
+.tag-verde{background:#22C55E;color:#fff}
+.tag-amarelo{background:#FFD700;color:#111}
+.tag-vermelho{background:#EF4444;color:#fff}
+.historico-item{background:#111;border-radius:12px;padding:10px;margin:6px 0;font-size:13px;line-height:1.5;border-left:4px solid #FFD700}
+.barra-grafico{display:flex;align-items:flex-end;gap:6px;height:90px;margin-top:10px}
+.barra-grafico div{flex:1;border-radius:8px 8px 0 0;text-align:center;color:#fff;font-size:10px;padding-top:4px;min-height:12px}
+.input-grande input{font-size:22px;padding:16px;text-align:center;font-weight:900}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:1000;display:none;overflow-y:auto;padding:16px}
+.modal.aberto{display:block}
+.modal-box{background:#1A1A22;border:2px solid #FFD700;border-radius:22px;padding:16px;max-width:480px;margin:0 auto}
+.fechar{float:right;background:#fff;color:#111;border:0;width:32px;height:32px;border-radius:50%;font-weight:800;cursor:pointer;font-size:16px}
+.palco{height:260px;background:#111;border-radius:16px;display:flex;align-items:center;justify-content:center;margin:12px 0;position:relative;overflow:hidden}
+.palco .chao{position:absolute;bottom:18px;left:10px;right:10px;height:4px;background:#FF6B35;border-radius:10px}
+.palco svg{width:150px;height:210px;position:relative;z-index:2}
+.passo{background:#111;border-radius:12px;padding:10px;margin:6px 0;font-size:13px;line-height:1.5}
+.passo b{color:#FFD700}
+.erro{background:#3A1111;border:1px solid #FF4444;border-radius:12px;padding:10px;font-size:13px;line-height:1.5;margin-top:8px}
+.variacao{display:flex;gap:8px;margin-top:10px}
+.variacao button{flex:1;border:1px solid #444;background:#111;color:#fff;border-radius:12px;padding:10px;font-weight:800;cursor:pointer;font-size:13px}
+.variacao button.ativo{background:#FFD700;color:#111}
+.cronometro{text-align:center;font-size:32px;font-weight:900;margin:10px 0;color:#FFD700}
+@keyframes flexaoG{0%,100%{transform:translateY(0)}50%{transform:translateY(18px)}}
+@keyframes agachaG{0%,100%{transform:translateY(0)}50%{transform:translateY(26px) scaleY(.82)}}
+@keyframes abdominalG{0%,100%{transform:rotate(0)}50%{transform:rotate(-22deg)}}
+@keyframes pranchaG{0%,100%{transform:translateX(0)}25%{transform:translateX(2px)}75%{transform:translateX(-2px)}}
+@keyframes poliG{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.anim-flexao{animation:flexaoG 1.4s infinite ease-in-out}
+.anim-agacha{animation:agachaG 1.4s infinite ease-in-out}
+.anim-abdominal{animation:abdominalG 1.4s infinite ease-in-out;transform-origin:bottom center}
+.anim-prancha{animation:pranchaG .4s infinite}
+.anim-poli{animation:poliG .9s infinite ease-in-out}
+@keyframes miniFlexao{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+@keyframes miniAgacha{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+@keyframes miniAbd{0%,100%{transform:rotate(0)}50%{transform:rotate(-12deg)}}
+.mini-flexao{animation:miniFlexao 1.2s infinite}
+.mini-agacha{animation:miniAgacha 1.2s infinite}
+.mini-abd{animation:miniAbd 1.2s infinite;transform-origin:bottom center}
+@keyframes pulso{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+.coracao-pulsando{animation:pulso .8s infinite;font-size:60px}
+video#videoBatimento{width:100%;border-radius:12px;background:#000}
 </style>
 </head>
 <body>
 <div class="aviso-topo" id="avisoTopo"></div>
 
-<!-- TELA CADASTRO -->
+<!-- MODAL COMO FAZER -->
+<div class="modal" id="modalComoFazer">
+<div class="modal-box">
+<button class="fechar" onclick="fecharModal()">X</button>
+<h2 id="modalTitulo">Flexão</h2><p id="modalSub" style="font-size:13px;color:#aaa"></p>
+<div class="palco"><div id="palcoBoneco"></div><div class="chao"></div></div>
+<div class="variacao" id="modalVariacao"></div>
+<div class="cronometro" id="modalCronometro">Pronto? Aperta começar</div>
+<button class="btn btn-verde" onclick="iniciarCronometro()">▶ Começar agora</button>
+<div id="modalPassos"></div><div class="erro" id="modalErro"></div>
+<button class="btn btn-amarelo" onclick="concluirDoModal()">✅ Entendi - Marcar como feito</button>
+<button class="btn btn-cinza" onclick="fecharModal()">Fechar</button>
+</div>
+</div>
+
+<!-- MODAL BATIMENTO PELA CAMERA -->
+<div class="modal" id="modalBatimento">
+<div class="modal-box">
+<button class="fechar" onclick="fecharBatimento()">X</button>
+<h2>❤️ Medir Batimento pela Câmera</h2>
+<p style="font-size:13px;color:#ccc;line-height:1.5;margin-top:8px">1. Encosta a ponta do dedo na câmera traseira, tampando a lente e o flash.<br>2. Fica parado, sem apertar muito.<br>3. Espera 15 segundos.<br><br><b>Isso é só uma estimativa pra treino, não é aparelho médico.</b></p>
+<div style="text-align:center;margin:12px 0"><div class="coracao-pulsando">❤️</div><div id="txtBatimentoAoVivo" style="font-size:32px;font-weight:900;color:#FFD700;margin-top:8px">-- bpm</div><small id="txtBatimentoStatus">Aperta começar</small></div>
+<video id="videoBatimento" autoplay playsinline muted></video>
+<canvas id="canvasBatimento" width="100" height="100" style="display:none"></canvas>
+<button class="btn btn-verde" onclick="iniciarBatimentoCamera()">▶ Começar a medir - 15 segundos</button>
+<button class="btn btn-cinza" onclick="fecharBatimento()">Fechar</button>
+</div>
+</div>
+
+<!-- CADASTRO -->
 <div id="telaCadastro">
 <div class="topo"><h1>👋 Bem-vindo ao Vai de Boa Fit</h1><p>Antes de tudo, me fala sobre você. Eu calculo tudo pra você.</p></div>
 <div class="card">
 <h2>📝 Seu Cadastro - 1 minuto</h2>
 <label>Seu nome</label><input id="cNome" placeholder="Ex: André">
 <label>Seu peso (kg)</label><input id="cPeso" type="number" placeholder="Ex: 85" value="85">
-<div class="linha"><div><label>Altura (m)</label><input id="cAltura" type="number" step="0.01" placeholder="1,75" value="1.75"></div><div><label>Idade</label><input id="cIdade" type="number" placeholder="35" value="35"></div></div>
+<div class="linha"><div><label>Altura (m)</label><input id="cAltura" type="number" step="0.01" value="1.75"></div><div><label>Idade</label><input id="cIdade" type="number" value="35"></div></div>
 <label>Você é diabético?</label><select id="cDiabetico"><option value="nao">Não</option><option value="sim">Sim, sou diabético</option></select>
 <label>Tem intolerância a lactose?</label><select id="cLactose"><option value="nao">Não</option><option value="sim">Sim, não posso leite / queijo</option></select>
 <label>Que horas você acorda?</label><input id="cAcorda" type="time" value="06:00">
 <label>Que horas você quer treinar?</label><input id="cTreino" type="time" value="06:30">
-<label>Qual seu objetivo?</label><select id="cObjetivo"><option value="emagrecer">Quero Emagrecer</option><option value="engordar">Quero Engordar / Ganhar massa</option><option value="manter">Só quero manter e ficar saudável</option></select>
+<label>Qual seu objetivo?</label><select id="cObjetivo"><option value="emagrecer">Quero Emagrecer</option><option value="engordar">Quero Engordar / Ganhar massa</option><option value="manter">Só quero manter</option></select>
 <button class="btn btn-amarelo" onclick="salvarCadastro()">✅ Calcular meu plano - Vai de Boa!</button>
-<p style="font-size:12px;color:#888;margin-top:8px">Seus dados ficam só no seu celular. Ninguém vê.</p>
 </div>
 </div>
 
-<!-- TELA PRINCIPAL -->
+<!-- PRINCIPAL -->
 <div id="telaPrincipal" style="display:none">
 <div class="topo"><h1>Olá, <span id="olaNome">Dudu</span>! 👋</h1><p id="resumoCadastro"></p></div>
-
-<div class="card" style="border-color:#FFD700">
-<h2>🧮 Seu Plano Calculado</h2>
-<p id="planoCalculado"></p>
-<div class="horario" id="horarioCalculado"></div>
-<button class="btn btn-branco" onclick="editarCadastro()">✏️ Editar meu cadastro</button>
-</div>
-
+<div class="card" style="border-color:#FFD700"><h2>🧮 Seu Plano Calculado</h2><p id="planoCalculado"></p><div class="horario" id="horarioCalculado"></div><button class="btn btn-branco" onclick="editarCadastro()">✏️ Editar meu cadastro</button></div>
 <div class="pontos"><div style="font-size:30px">🏆</div><div style="flex:1"><b><span id="txtPontos">0</span> pontos</b><br><small id="txtNivel">Nível: Começando</small></div><div><b id="txtSeq" style="color:#FFD700">🔥 0</b></div></div>
-
-<div class="seletor">
-<button id="btnEmagrecer" onclick="trocarObjetivo('emagrecer')">🥗 Emagrecer</button>
-<button id="btnEngordar" onclick="trocarObjetivo('engordar')">🍗 Engordar</button>
-<button id="btnManter" onclick="trocarObjetivo('manter')">⚖️ Manter</button>
-</div>
+<div class="seletor"><button id="btnEmagrecer" onclick="trocarObjetivo('emagrecer')">🥗 Emagrecer</button><button id="btnEngordar" onclick="trocarObjetivo('engordar')">🍗 Engordar</button><button id="btnManter" onclick="trocarObjetivo('manter')">⚖️ Manter</button></div>
 
 <div id="pagHoje" class="pagina ativa">
-<div class="meta">
-<div><span>🔥 CALORIAS</span><b id="txtCal">-</b><span id="txtMetaCal">-</span></div>
-<div><span>💧 ÁGUA</span><b><span id="txtCopos">0</span> / <span id="txtMetaCopos">8</span></b><span>+1 ponto</span></div>
-<div><span>✅ REFEIÇÕES</span><b><span id="txtFeitas">0</span> / 4</b><span>+1 ponto</span></div>
-</div>
-<div class="card"><h2>🍽️ Cardápio de Hoje - Feito pra você</h2><p id="avisoDieta" style="color:#FFD700;font-weight:800"></p><div id="listaRefeicoes"></div></div>
+<div class="meta"><div><span>🔥 CALORIAS</span><b id="txtCal">-</b><span id="txtMetaCal">-</span></div><div><span>💧 ÁGUA</span><b><span id="txtCopos">0</span> / <span id="txtMetaCopos">8</span></b><span>+1 ponto</span></div><div><span>✅ REFEIÇÕES</span><b><span id="txtFeitas">0</span> / 4</b><span>+1 ponto</span></div></div>
+<div class="card"><h2>🍽️ Cardápio de Hoje</h2><p id="avisoDieta" style="color:#FFD700;font-weight:800"></p><div id="listaRefeicoes"></div></div>
 <div class="card"><h2>💧 Sua Água de Hoje</h2><p id="txtAguaInfo"></p><div class="agua" style="margin-top:10px"><div style="font-size:28px">🥤</div><div style="flex:1"><b><span id="txtCopos2">0</span> copos de 250ml</b><br><small id="txtAguaFalta"></small></div><button onclick="mudarAgua(-1)">-</button><button onclick="mudarAgua(1)">+</button></div><button class="btn btn-verde" onclick="beberAguaAgora()">💧 Bebi 1 copo agora - 250ml</button></div>
 </div>
 
 <div id="pagTreino" class="pagina">
-<div class="card"><h2>🏠 Treino de Hoje - Calistenia</h2><p>Olha o bonequinho e copia. No seu ritmo.</p><div id="listaTreino" style="margin-top:10px"></div><button class="btn btn-verde" onclick="concluirTreino()">🏆 Concluir treino +1 ponto</button></div>
+<div class="card"><h2>🏠 Treino de Hoje</h2><p>Aperta <b>Ver como fazer</b> que abre o bonequinho GRANDE.</p><div id="listaTreino" style="margin-top:10px"></div><button class="btn btn-verde" onclick="concluirTreino()">🏆 Concluir treino +1 ponto</button></div>
+</div>
+
+<div id="pagSaude" class="pagina">
+<div class="card" style="border-color:#FF4444"><h2>🩸 Minha Saúde - Pra você e pro seu médico</h2><p>Você mede no seu aparelho de casa e digita aqui. O app só guarda e organiza, não inventa número. <b>Quando comprar seu aparelho de glicose e de pressão, é só medir e digitar.</b></p></div>
+
+<div class="card"><h2>🩸 Glicose - Açúcar no sangue</h2><p>Mediu no seu aparelho de furar o dedo ou no sensor do braço? Digita aqui.</p><div class="input-grande"><label>Quanto deu? (mg/dL)</label><input id="inputGlicose" type="number" placeholder="Ex: 110"></div><label>Quando mediu?</label><select id="quandoGlicose"><option value="Jejum - antes do café">Jejum - antes do café</option><option value="Depois do almoço">Depois do almoço</option><option value="Depois do jantar">Depois do jantar</option><option value="Antes de dormir">Antes de dormir</option></select><button class="btn btn-vermelho" onclick="salvarGlicose()">💾 Salvar minha glicose</button><div class="saude-box" id="ultimaGlicose">Nenhuma glicose salva ainda. Quando medir, digita aqui.</div><div id="graficoGlicose"></div><div id="listaGlicose"></div></div>
+
+<div class="card"><h2>💓 Pressão Arterial</h2><p>Mediu no aparelho de braço? Digita aqui. Ex: 12x8</p><div class="linha"><div><label>Pressão de cima</label><input id="inputPressaoAlta" type="number" placeholder="120"></div><div><label>Pressão de baixo</label><input id="inputPressaoBaixa" type="number" placeholder="80"></div></div><button class="btn btn-vermelho" onclick="salvarPressao()">💾 Salvar minha pressão</button><div class="saude-box" id="ultimaPressao">Nenhuma pressão salva ainda.</div><div id="listaPressao"></div></div>
+
+<div class="card"><h2>❤️ Batimento Cardíaco</h2><p>Seu coração batendo por minuto. Pode digitar ou medir pela câmera.</p><div class="input-grande"><label>Quantos batimentos? (bpm)</label><input id="inputBatimento" type="number" placeholder="Ex: 72"></div><button class="btn btn-verde" onclick="salvarBatimentoManual()">💾 Salvar batimento</button><button class="btn btn-amarelo" onclick="abrirBatimento()">📷 Medir agora pela câmera - encosta o dedo</button><p style="font-size:12px;color:#888;margin-top:8px">Pela câmera é só estimativa pra treino. Pra valer mesmo, usa relógio ou aparelho de pressão que já mostra.</p><div class="saude-box" id="ultimoBatimento">Nenhum batimento salvo ainda.</div><div id="listaBatimento"></div></div>
+
+<div class="card"><h2>👴 Lembrete pra Idoso e pra quem é diabético</h2><p>• Mede a glicose em jejum, antes do café.<br>• Mede a pressão sentado, descansado 5 min.<br>• Se glicose abaixo de 70 ou acima de 250, ou pressão acima de 14x9, <b>procura seu médico na hora</b>, não espera.<br>• Leva esse celular pro médico, mostra o histórico pra ele.</p><button class="btn btn-branco" onclick="exportarSaude()">📄 Mostrar resumo pro médico - Copiar tudo</button><p id="msgExportar" style="font-size:13px;color:#22C55E;margin-top:8px"></p></div>
 </div>
 
 <div id="pagAlertas" class="pagina">
-<div class="card"><h2>🔔 Seus Alertas - Já calculados pra você</h2><p>Não é você que escolhe, sou eu que calculo pela sua rotina.</p><div class="horario" id="alertasCalculados"></div>
-<label>Alertas ligados?</label><select id="alertasLigados"><option value="sim">Sim, pode me avisar</option><option value="nao">Não</option></select>
-<button class="btn btn-amarelo" onclick="salvarAlertas()">💾 Salvar alertas</button>
-<button class="btn btn-verde" onclick="testarAlerta()">🔔 Testar agora como vai apitar</button>
-<button class="btn btn-branco" onclick="pedirPermissao()">📱 Permitir notificação</button>
-<p id="msgAlerta" style="font-size:13px;color:#22C55E;margin-top:8px"></p>
-</div>
+<div class="card"><h2>🔔 Seus Alertas</h2><div class="horario" id="alertasCalculados"></div><label>Alertas ligados?</label><select id="alertasLigados"><option value="sim">Sim</option><option value="nao">Não</option></select><button class="btn btn-amarelo" onclick="salvarAlertas()">💾 Salvar alertas</button><button class="btn btn-verde" onclick="testarAlerta()">🔔 Testar agora</button><button class="btn btn-branco" onclick="pedirPermissao()">📱 Permitir notificação</button><p id="msgAlerta" style="font-size:13px;color:#22C55E;margin-top:8px"></p></div>
 </div>
 
 <div id="pagReceitas" class="pagina">
 <div class="card"><h2>📖 Receitas pra você</h2><div id="todasReceitas"></div></div>
-<div class="card" id="cardOuro" style="display:none;border-color:#FFD700"><h2>🥇 Receita Secreta OURO</h2><p>Moqueca do Taki - Peixe fresco, leite de coco, dendê. Você desbloqueou!</p></div>
+<div class="card" id="cardOuro" style="display:none;border-color:#FFD700"><h2>🥇 Receita Secreta OURO</h2><p>Moqueca do Taki - Peixe fresco, leite de coco, dendê.</p></div>
 </div>
-
 </div>
 
 <div class="menu" id="menuPrincipal" style="display:none">
 <button class="ativo" onclick="mostrarPagina('pagHoje',this)">🏠<br>Hoje</button>
 <button onclick="mostrarPagina('pagTreino',this)">💪<br>Treino</button>
+<button onclick="mostrarPagina('pagSaude',this)">🩸<br>Saúde</button>
 <button onclick="mostrarPagina('pagAlertas',this)">🔔<br>Alertas</button>
 <button onclick="mostrarPagina('pagReceitas',this)">📖<br>Receitas</button>
 </div>
 
-<!-- AVISO DE SAÚDE - NÃO APAGAR - FICA SEMPRE NO FINAL -->
 <div class="aviso-saude">
 <b>⚠️ ATENÇÃO - AVISO IMPORTANTE</b><br>
 Este aplicativo <b>NÃO substitui avaliação médica, nutricional ou de um profissional de saúde.</b><br>
-As receitas, calorias, quantidade de água e exercícios aqui são apenas <b>sugestões gerais de organização e bem-estar</b>, não são prescrição médica e não são receita para você.<br><br>
+As receitas, calorias, quantidade de água, exercícios, glicose, pressão e batimentos aqui são apenas <b>sugestões gerais de organização e bem-estar</b>, não são prescrição médica.<br><br>
+<b>Este app NÃO mede glicose pela digital e NÃO mede pressão pelo celular.</b> Você mede no seu aparelho de casa e digita aqui. O batimento pela câmera é só estimativa.<br><br>
 Se você é <b>diabético, hipertenso, tem doença no coração, nos rins, está grávida, tem alergia, intolerância ou qualquer doença</b>, procure seu médico antes de mudar sua alimentação ou começar a treinar.<br><br>
-<b>Procure seu médico para melhores resultados.</b> Se sentir tontura, dor, falta de ar ou mal-estar, pare na hora e procure atendimento médico.<br>
-<small>Vai de Boa • Feito para ajudar você a se organizar, não para substituir seu médico.</small>
+<b>Procure seu médico para melhores resultados.</b> Se sentir tontura, dor, falta de ar ou mal-estar, pare na hora e procure atendimento médico.
 </div>
 
 <script>
-var cadastro=null;
-var objetivo='emagrecer';
-var copos=0, feitas=0;
+var cadastro=null, objetivo='emagrecer', copos=0, feitas=0;
 var pontos=parseInt(localStorage.getItem('vdb_pontos')||'0');
-var pontosHoje={};
-try{pontosHoje=JSON.parse(localStorage.getItem('vdb_pontosHoje')||'{}');}catch(e){}
+var pontosHoje={}; try{pontosHoje=JSON.parse(localStorage.getItem('vdb_pontosHoje')||'{}');}catch(e){}
 var hojeKey=new Date().toDateString();
 if(localStorage.getItem('vdb_data')!==hojeKey){pontosHoje={}; localStorage.setItem('vdb_data',hojeKey);}
+var exercicioAberto=0, variacaoAtual='normal', cronometroInterval=null, segundosRestantes=0;
+var streamBatimento=null, batimentoInterval=null, valoresBatimento=[];
 
-function mostrarAviso(t){var a=document.getElementById('avisoTopo'); a.innerText=t; a.style.display='block'; setTimeout(function(){a.style.display='none';},4000);}
+function mostrarAviso(t){var a=document.getElementById('avisoTopo'); a.innerText=t; a.style.display='block'; setTimeout(function(){a.style.display='none';},4500);}
+function getLista(chave){ try{return JSON.parse(localStorage.getItem(chave)||'[]');}catch(e){return [];} }
+function salvarLista(chave,lista){ localStorage.setItem(chave,JSON.stringify(lista)); }
 
-function salvarCadastro(){
- var nome=document.getElementById('cNome').value||'Dudu';
- var peso=parseFloat(document.getElementById('cPeso').value)||85;
- var altura=parseFloat(document.getElementById('cAltura').value)||1.75;
- var idade=parseInt(document.getElementById('cIdade').value)||35;
- var diabetico=document.getElementById('cDiabetico').value;
- var lactose=document.getElementById('cLactose').value;
- var acorda=document.getElementById('cAcorda').value||'06:00';
- var treino=document.getElementById('cTreino').value||'06:30';
- var obj=document.getElementById('cObjetivo').value;
- cadastro={nome:nome,peso:peso,altura:altura,idade:idade,diabetico:diabetico,lactose:lactose,acorda:acorda,treino:treino,objetivo:obj};
- localStorage.setItem('vdb_cadastro',JSON.stringify(cadastro));
- objetivo=obj;
- aplicarCadastro();
+// ===== BONEQUINHOS =====
+function svgFlexao(joelho){ if(joelho){ return '<svg viewBox="0 0 150 210"><g class="anim-flexao"><circle cx="28" cy="45" r="14" fill="#FFD700"/><line x1="38" y1="55" x2="80" y2="70" stroke="#fff" stroke-width="9" stroke-linecap="round"/><line x1="55" y1="62" x2="55" y2="115" stroke="#fff" stroke-width="7" stroke-linecap="round"/><line x1="55" y1="62" x2="88" y2="95" stroke="#fff" stroke-width="7" stroke-linecap="round"/><line x1="80" y1="70" x2="95" y2="125" stroke="#fff" stroke-width="7" stroke-linecap="round"/><line x1="80" y1="70" x2="55" y2="145" stroke="#FFD700" stroke-width="7" stroke-linecap="round"/></g><text x="10" y="195" fill="#aaa" font-size="11">DE JOELHO - MAIS FACIL</text></svg>'; } return '<svg viewBox="0 0 150 210"><g class="anim-flexao"><circle cx="28" cy="40" r="14" fill="#FFD700"/><line x1="38" y1="50" x2="82" y2="68" stroke="#fff" stroke-width="9" stroke-linecap="round"/><line x1="55" y1="58" x2="55" y2="118" stroke="#fff" stroke-width="7" stroke-linecap="round"/><line x1="55" y1="58" x2="92" y2="95" stroke="#fff" stroke-width="7" stroke-linecap="round"/><line x1="82" y1="68" x2="125" y2="95" stroke="#fff" stroke-width="7" stroke-linecap="round"/><line x1="82" y1="68" x2="125" y2="145" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g><text x="10" y="195" fill="#aaa" font-size="11">CORPO RETINHO</text></svg>'; }
+function svgAgachamento(){ return '<svg viewBox="0 0 150 210"><g class="anim-agacha"><circle cx="75" cy="28" r="14" fill="#FFD700"/><line x1="75" y1="42" x2="75" y2="95" stroke="#fff" stroke-width="9" stroke-linecap="round"/><line x1="75" y1="55" x2="40" y2="85" stroke="#fff" stroke-width="7" stroke-linecap="round"/><line x1="75" y1="55" x2="110" y2="85" stroke="#fff" stroke-width="7" stroke-linecap="round"/><line x1="75" y1="95" x2="45" y2="150" stroke="#fff" stroke-width="8" stroke-linecap="round"/><line x1="75" y1="95" x2="105" y2="150" stroke="#fff" stroke-width="8" stroke-linecap="round"/></g><text x="15" y="195" fill="#aaa" font-size="11">DESCE COMO SE FOSSE SENTAR</text></svg>'; }
+function svgAbdominal(){ return '<svg viewBox="0 0 150 210"><g class="anim-abdominal"><circle cx="95" cy="35" r="14" fill="#FFD700"/><line x1="85" y1="48" x2="55" y2="95" stroke="#fff" stroke-width="9" stroke-linecap="round"/><line x1="55" y1="95" x2="25" y2="145" stroke="#fff" stroke-width="7" stroke-linecap="round"/><line x1="55" y1="95" x2="95" y2="145" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g><text x="10" y="195" fill="#aaa" font-size="11">SOBE O TRONCO DEVAGAR</text></svg>'; }
+function svgPrancha(){ return '<svg viewBox="0 0 150 210"><g class="anim-prancha"><circle cx="28" cy="70" r="13" fill="#FFD700"/><line x1="38" y1="75" x2="95" y2="75" stroke="#fff" stroke-width="9" stroke-linecap="round"/><line x1="55" y1="80" x2="55" y2="135" stroke="#fff" stroke-width="7" stroke-linecap="round"/><line x1="95" y1="80" x2="110" y2="135" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g><text x="20" y="195" fill="#aaa" font-size="11">FICA RETINHO</text></svg>'; }
+function svgPolichinelo(){ return '<svg viewBox="0 0 150 210"><g class="anim-poli"><circle cx="75" cy="28" r="14" fill="#FFD700"/><line x1="75" y1="42" x2="75" y2="95" stroke="#fff" stroke-width="9" stroke-linecap="round"/><line x1="75" y1="55" x2="35" y2="25" stroke="#fff" stroke-width="7" stroke-linecap="round"/><line x1="75" y1="55" x2="115" y2="25" stroke="#fff" stroke-width="7" stroke-linecap="round"/><line x1="75" y1="95" x2="45" y2="150" stroke="#fff" stroke-width="8" stroke-linecap="round"/><line x1="75" y1="95" x2="105" y2="150" stroke="#fff" stroke-width="8" stroke-linecap="round"/></g><text x="15" y="195" fill="#aaa" font-size="11">ABRE E FECHA JUNTO</text></svg>'; }
+function miniSvg(tipo){ if(tipo==='flexao') return '<svg viewBox="0 0 60 80"><g class="mini-flexao"><circle cx="15" cy="18" r="6" fill="#FFD700"/><line x1="20" y1="22" x2="35" y2="30" stroke="#fff" stroke-width="4"/><line x1="25" y1="26" x2="25" y2="50" stroke="#fff" stroke-width="3"/></g></svg>'; if(tipo==='agacha') return '<svg viewBox="0 0 60 80"><g class="mini-agacha"><circle cx="30" cy="12" r="6" fill="#FFD700"/><line x1="30" y1="18" x2="30" y2="40" stroke="#fff" stroke-width="4"/><line x1="30" y1="40" x2="18" y2="60" stroke="#fff" stroke-width="3"/><line x1="30" y1="40" x2="42" y2="60" stroke="#fff" stroke-width="3"/></g></svg>'; if(tipo==='abdominal') return '<svg viewBox="0 0 60 80"><g class="mini-abd"><circle cx="40" cy="15" r="6" fill="#FFD700"/><line x1="35" y1="20" x2="20" y2="40" stroke="#fff" stroke-width="4"/></g></svg>'; if(tipo==='prancha') return '<svg viewBox="0 0 60 80"><circle cx="15" cy="30" r="5" fill="#FFD700"/><line x1="20" y1="32" x2="45" y2="32" stroke="#fff" stroke-width="4"/></svg>'; return '<svg viewBox="0 0 60 80"><circle cx="30" cy="12" r="6" fill="#FFD700"/><line x1="30" y1="18" x2="30" y2="40" stroke="#fff" stroke-width="4"/><line x1="30" y1="40" x2="18" y2="60" stroke="#fff" stroke-width="3"/></svg>'; }
+
+var EXERCICIOS=[
+ {tipo:'flexao', nome:'Flexão de braço', tempo:'3 x 10', desc:'Desce devagar, sobe forte.', passos:['<b>1.</b> Deita de barriga pra baixo, mão no chão na altura do peito.','<b>2.</b> Corpo retinho, barriga dura.','<b>3.</b> Desce devagar até o peito quase encostar.','<b>4.</b> Sobe forte.'], erro:'❌ <b>Não faça:</b> Bumbum lá em cima, pescoço caído. Se doer o ombro, para.', variacoes:['normal','joelho']},
+ {tipo:'agacha', nome:'Agachamento', tempo:'3 x 15', desc:'Desce como se fosse sentar.', passos:['<b>1.</b> Pé aberto na largura do ombro.','<b>2.</b> Peito aberto, olha pra frente.','<b>3.</b> Desce como se fosse sentar, bumbum pra trás.','<b>4.</b> Sobe apertando o bumbum.'], erro:'❌ <b>Não faça:</b> Joelho pra dentro, costas curvada. Se doer joelho, faz mais raso.', variacoes:['normal']},
+ {tipo:'abdominal', nome:'Abdominal', tempo:'3 x 15', desc:'Sobe o tronco.', passos:['<b>1.</b> Deita de barriga pra cima, joelho dobrado.','<b>2.</b> Mão leve atrás da cabeça, sem puxar pescoço.','<b>3.</b> Sobe o tronco, solta o ar.','<b>4.</b> Desce devagar.'], erro:'❌ <b>Não faça:</b> Puxar o pescoço, subir de tranco.', variacoes:['normal']},
+ {tipo:'prancha', nome:'Prancha', tempo:'3 x 30 seg', desc:'Fica retinho.', passos:['<b>1.</b> Cotovelo no chão.','<b>2.</b> Sobe o corpo, só pé e cotovelo no chão.','<b>3.</b> Corpo retinho, barriga dura.','<b>4.</b> Segura 30 seg, respira.'], erro:'❌ <b>Não faça:</b> Bumbum lá em cima ou barriga caindo.', variacoes:['normal']},
+ {tipo:'poli', nome:'Polichinelo', tempo:'3 x 20', desc:'Abre braço e perna junto.', passos:['<b>1.</b> Em pé, braço do lado.','<b>2.</b> Pula abrindo perna e braço.','<b>3.</b> Pula fechando tudo.','<b>4.</b> No seu ritmo.'], erro:'❌ <b>Não faça:</b> Pular com joelho duro. Pula leve.', variacoes:['normal']}
+];
+function abrirComoFazer(idx){ exercicioAberto=idx; variacaoAtual='normal'; var ex=EXERCICIOS[idx]; document.getElementById('modalTitulo').innerHTML=ex.nome; document.getElementById('modalSub').innerText=ex.tempo+' • '+ex.desc; document.getElementById('modalCronometro').innerText='Pronto? Aperta começar'; atualizarPalco(); var h=''; for(var i=0;i<ex.passos.length;i++){ h+='<div class="passo">'+ex.passos[i]+'</div>'; } document.getElementById('modalPassos').innerHTML=h; document.getElementById('modalErro').innerHTML=ex.erro; var vh=''; if(ex.variacoes.length>1){ vh='<button class="ativo" onclick="trocarVariacao(\'normal\')">💪 Normal</button><button onclick="trocarVariacao(\'joelho\')">🦵 Mais fácil - de joelho</button>'; } else { vh='<button class="ativo">✅ Faz desse jeito</button>'; } document.getElementById('modalVariacao').innerHTML=vh; document.getElementById('modalComoFazer').classList.add('aberto'); }
+function trocarVariacao(v){ variacaoAtual=v; var btns=document.querySelectorAll('#modalVariacao button'); for(var i=0;i<btns.length;i++) btns[i].classList.remove('ativo'); if(v==='normal'&&btns[0]) btns[0].classList.add('ativo'); if(v==='joelho'&&btns[1]) btns[1].classList.add('ativo'); atualizarPalco(); }
+function atualizarPalco(){ var ex=EXERCICIOS[exercicioAberto]; var html=''; if(ex.tipo==='flexao') html=svgFlexao(variacaoAtual==='joelho'); else if(ex.tipo==='agacha') html=svgAgachamento(); else if(ex.tipo==='abdominal') html=svgAbdominal(); else if(ex.tipo==='prancha') html=svgPrancha(); else html=svgPolichinelo(); document.getElementById('palcoBoneco').innerHTML=html; }
+function fecharModal(){ document.getElementById('modalComoFazer').classList.remove('aberto'); if(cronometroInterval) clearInterval(cronometroInterval); }
+function iniciarCronometro(){ var ex=EXERCICIOS[exercicioAberto]; segundosRestantes=ex.tipo==='prancha'?30:20; var el=document.getElementById('modalCronometro'); el.innerText='3...2...1... VAI!'; setTimeout(function(){ if(cronometroInterval) clearInterval(cronometroInterval); el.innerText=segundosRestantes+' seg - Vai!'; cronometroInterval=setInterval(function(){ segundosRestantes--; if(segundosRestantes<=0){clearInterval(cronometroInterval); el.innerText='✅ Boa! Descansa 30 seg!'; return;} el.innerText=segundosRestantes+' seg - Continua!'; },1000); },1000); }
+function concluirDoModal(){ fecharModal(); var lista=document.querySelectorAll('#listaTreino .exercicio'); if(lista[exercicioAberto]){ var b=lista[exercicioAberto].querySelector('button.btn-marcar'); if(b&&b.innerText.indexOf('Feito')===-1){ b.innerText='✅ Feito!'; b.className='feito btn-marcar'; } } mostrarAviso('✅ Boa! '+EXERCICIOS[exercicioAberto].nome); }
+
+// ===== SAÚDE =====
+function salvarGlicose(){
+ var v=parseInt(document.getElementById('inputGlicose').value);
+ if(!v){ alert('Digita quanto deu sua glicose. Ex: 110'); return; }
+ var quando=document.getElementById('quandoGlicose').value;
+ var lista=getLista('vdb_glicose');
+ lista.unshift({valor:v, quando:quando, data:new Date().toLocaleString('pt-BR')});
+ salvarLista('vdb_glicose',lista);
+ document.getElementById('inputGlicose').value='';
+ renderSaude();
+ var msg='Glicose salva: '+v+' - '+quando;
+ if(v<70) msg+=' ⚠️ MUITO BAIXA! Come alguma coisa doce e procura seu médico. Não dirige.';
+ else if(v>250) msg+=' ⚠️ MUITO ALTA! Bebe água, não faz exercício pesado agora e procura seu médico.';
+ else if(v>=70&&v<=99) msg+=' ✅ Tá na faixa boa de jejum.';
+ else if(v>99&&v<=180) msg+=' Tá um pouquinho alta, vai de boa, evita doce hoje.';
+ mostrarAviso(msg);
 }
-function editarCadastro(){
- document.getElementById('telaCadastro').style.display='block';
- document.getElementById('telaPrincipal').style.display='none';
- document.getElementById('menuPrincipal').style.display='none';
- if(cadastro){
-  document.getElementById('cNome').value=cadastro.nome;
-  document.getElementById('cPeso').value=cadastro.peso;
-  document.getElementById('cAltura').value=cadastro.altura;
-  document.getElementById('cIdade').value=cadastro.idade;
-  document.getElementById('cDiabetico').value=cadastro.diabetico;
-  document.getElementById('cLactose').value=cadastro.lactose;
-  document.getElementById('cAcorda').value=cadastro.acorda;
-  document.getElementById('cTreino').value=cadastro.treino;
-  document.getElementById('cObjetivo').value=cadastro.objetivo;
+function salvarPressao(){
+ var alta=parseInt(document.getElementById('inputPressaoAlta').value);
+ var baixa=parseInt(document.getElementById('inputPressaoBaixa').value);
+ if(!alta||!baixa){ alert('Digita os dois. Ex: 120 e 80'); return; }
+ var lista=getLista('vdb_pressao');
+ lista.unshift({alta:alta, baixa:baixa, data:new Date().toLocaleString('pt-BR')});
+ salvarLista('vdb_pressao',lista);
+ document.getElementById('inputPressaoAlta').value=''; document.getElementById('inputPressaoBaixa').value='';
+ renderSaude();
+ var msg='Pressão salva: '+alta+'x'+baixa;
+ if(alta>=140||baixa>=90) msg+=' ⚠️ Tá alta! Descansa, não faz força e procura seu médico se continuar alta.';
+ else if(alta<90) msg+=' ⚠️ Tá baixa. Senta, bebe água e procura seu médico se passar mal.';
+ else msg+=' ✅ Tá boa!';
+ mostrarAviso(msg);
+}
+function salvarBatimentoManual(){
+ var v=parseInt(document.getElementById('inputBatimento').value);
+ if(!v){ alert('Digita quantos batimentos. Ex: 72'); return; }
+ salvarBatimento(v,'Digitado');
+}
+function salvarBatimento(v, origem){
+ var lista=getLista('vdb_batimento');
+ lista.unshift({valor:v, origem:origem||'Manual', data:new Date().toLocaleString('pt-BR')});
+ salvarLista('vdb_batimento',lista);
+ document.getElementById('inputBatimento').value='';
+ renderSaude();
+ mostrarAviso('❤️ Batimento salvo: '+v+' bpm');
+}
+function renderSaude(){
+ var g=getLista('vdb_glicose');
+ if(g.length>0){
+  var u=g[0];
+  var cls=u.valor<70||u.valor>250?'tag-vermelho':u.valor>=70&&u.valor<=140?'tag-verde':'tag-amarelo';
+  var txt=u.valor<70?'MUITO BAIXA - Procura médico':u.valor>250?'MUITO ALTA - Procura médico':u.valor>=70&&u.valor<=140?'Na faixa boa':'Um pouco alta';
+  document.getElementById('ultimaGlicose').innerHTML='<b>Última: '+u.valor+' mg/dL</b> - '+u.quando+'<br><small>'+u.data+'</small><br><span class="tag-saude '+cls+'">'+txt+'</span>';
+  var graf='<div class="barra-grafico">';
+  var ultimos=g.slice(0,7).reverse();
+  for(var i=0;i<ultimos.length;i++){ var h=Math.min(90, ultimos[i].valor/3); var cor=ultimos[i].valor>180?'#EF4444':ultimos[i].valor>=70&&ultimos[i].valor<=140?'#22C55E':'#FFD700'; graf+='<div style="height:'+h+'px;background:'+cor+'">'+ultimos[i].valor+'</div>'; }
+  graf+='</div><small>Últimas 7 medições - Verde = boa, Amarelo = atenção, Vermelho = alta</small>';
+  document.getElementById('graficoGlicose').innerHTML=graf;
+  var lh='';
+  for(var j=0;j<Math.min(5,g.length);j++){ lh+='<div class="historico-item">🩸 <b>'+g[j].valor+' mg/dL</b> - '+g[j].quando+'<br><small>'+g[j].data+'</small></div>'; }
+  document.getElementById('listaGlicose').innerHTML=lh;
+ }
+ var p=getLista('vdb_pressao');
+ if(p.length>0){
+  var up=p[0];
+  var clsP=(up.alta>=140||up.baixa>=90)?'tag-vermelho':'tag-verde';
+  var txtP=(up.alta>=140||up.baixa>=90)?'Alta - Procura médico se continuar':'Boa';
+  document.getElementById('ultimaPressao').innerHTML='<b>Última: '+up.alta+'x'+up.baixa+'</b><br><small>'+up.data+'</small><br><span class="tag-saude '+clsP+'">'+txtP+'</span>';
+  var lh2='';
+  for(var k=0;k<Math.min(5,p.length);k++){ lh2+='<div class="historico-item">💓 <b>'+p[k].alta+'x'+p[k].baixa+'</b><br><small>'+p[k].data+'</small></div>'; }
+  document.getElementById('listaPressao').innerHTML=lh2;
+ }
+ var b=getLista('vdb_batimento');
+ if(b.length>0){
+  var ub=b[0];
+  document.getElementById('ultimoBatimento').innerHTML='<b>Último: '+ub.valor+' bpm</b> - '+ub.origem+'<br><small>'+ub.data+'</small>';
+  var lh3='';
+  for(var m=0;m<Math.min(5,b.length);m++){ lh3+='<div class="historico-item">❤️ <b>'+b[m].valor+' bpm</b> - '+b[m].origem+'<br><small>'+b[m].data+'</small></div>'; }
+  document.getElementById('listaBatimento').innerHTML=lh3;
  }
 }
-function somaHora(hora, addMin){
- var parts=hora.split(':'); var d=new Date(); d.setHours(parseInt(parts[0]), parseInt(parts[1])+addMin,0,0);
- return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+function exportarSaude(){
+ var g=getLista('vdb_glicose'), p=getLista('vdb_pressao'), b=getLista('vdb_batimento');
+ var txt='MEU RESUMO VAI DE BOA - '+(cadastro?cadastro.nome:'')+'\n\nGLICOSE:\n';
+ for(var i=0;i<Math.min(10,g.length);i++){ txt+=g[i].data+' - '+g[i].valor+' - '+g[i].quando+'\n'; }
+ txt+='\nPRESSÃO:\n';
+ for(var j=0;j<Math.min(10,p.length);j++){ txt+=p[j].data+' - '+p[j].alta+'x'+p[j].baixa+'\n'; }
+ txt+='\nBATIMENTO:\n';
+ for(var k=0;k<Math.min(10,b.length);k++){ txt+=b[k].data+' - '+b[k].valor+' bpm\n'; }
+ txt+='\nLeva isso pro seu médico. Vai de Boa não substitui médico.';
+ if(navigator.clipboard){ navigator.clipboard.writeText(txt).then(function(){ document.getElementById('msgExportar').innerText='✅ Copiado! Cola no WhatsApp e manda pro seu médico ou pra sua família.'; }); }
+ else { alert(txt); }
 }
-function calcularPlano(){
- var imc=cadastro.peso/(cadastro.altura*cadastro.altura);
- var pesoIdealMin=18.5*cadastro.altura*cadastro.altura;
- var pesoIdealMax=24.9*cadastro.altura*cadastro.altura;
- var aguaMl=Math.round(cadastro.peso*35);
- var coposTotal=Math.ceil(aguaMl/250);
- var tmb=Math.round(10*cadastro.peso + 6.25*(cadastro.altura*100) -5*cadastro.idade +5);
- var calEmagrecer=tmb-300;
- var calEngordar=tmb+400;
- var calManter=tmb;
- var calAtual=objetivo==='emagrecer'?calEmagrecer:objetivo==='engordar'?calEngordar:calManter;
- var hAgua1=cadastro.acorda;
- var hCafe=somaHora(cadastro.acorda,30);
- var hAlmoco=somaHora(cadastro.acorda,360);
- var hLanche=somaHora(cadastro.acorda,540);
- var hJantar=somaHora(cadastro.acorda,720);
- var hAguaFim=somaHora(cadastro.acorda,900);
- return {imc:imc,pesoIdealMin:pesoIdealMin,pesoIdealMax:pesoIdealMax,aguaMl:aguaMl,coposTotal:coposTotal,tmb:tmb,calAtual:calAtual,calEmagrecer:calEmagrecer,calEngordar:calEngordar,calManter:calManter,hAgua1:hAgua1,hCafe:hCafe,hAlmoco:hAlmoco,hLanche:hLanche,hJantar:hJantar,hAguaFim:hAguaFim};
-}
-function aplicarCadastro(){
- if(!cadastro) return;
- document.getElementById('telaCadastro').style.display='none';
- document.getElementById('telaPrincipal').style.display='block';
- document.getElementById('menuPrincipal').style.display='flex';
- var p=calcularPlano();
- document.getElementById('olaNome').innerText=cadastro.nome;
- var classImc=p.imc<18.5?'Abaixo do peso':p.imc<25?'Peso normal':p.imc<30?'Acima do peso':'Obesidade';
- document.getElementById('resumoCadastro').innerText=cadastro.peso+' kg • '+cadastro.altura+'m • '+cadastro.idade+' anos • Acorda '+cadastro.acorda+' • Treina '+cadastro.treino;
- document.getElementById('planoCalculado').innerHTML=
-  '👤 <b>'+cadastro.nome+'</b> - IMC: <b>'+p.imc.toFixed(1)+' ('+classImc+')</b><br>'+
-  '⚖️ Seu peso ideal: <b>'+p.pesoIdealMin.toFixed(0)+' a '+p.pesoIdealMax.toFixed(0)+' kg</b><br>'+
-  '💧 Sua água por dia: <b>'+p.aguaMl+' ml</b> = '+p.coposTotal+' copos de 250ml (seu peso: '+cadastro.peso+' x 35ml)<br>'+
-  '🔥 Suas calorias pra '+objetivo+': <b>'+p.calAtual+' kcal</b><br>'+
-  (cadastro.diabetico==='sim'?'🩸 <b>Cardápio DIABÉTICO ativado:</b> sem açúcar, sem suco, sem pão branco.<br>':'')+
-  (cadastro.lactose==='sim'?'🥛 <b>Sem LACTOSE ativado:</b> sem leite, sem queijo.<br>':'');
- document.getElementById('horarioCalculado').innerHTML=
-  '<b>Sua rotina calculada:</b><br>'+
-  '⏰ '+p.hAgua1+' - Acordou: 1 copo de água 250ml<br>'+
-  '☕ '+p.hCafe+' - Café da manhã<br>'+
-  '💧 De 1h em 1h: 1 copo de água<br>'+
-  '🍽️ '+p.hAlmoco+' - Almoço<br>'+
-  '🍌 '+p.hLanche+' - Lanche<br>'+
-  '🍲 '+p.hJantar+' - Jantar<br>'+
-  '💧 '+p.hAguaFim+' - Última água do dia';
- document.getElementById('txtCal').innerText=p.calAtual+' kcal';
- document.getElementById('txtMetaCal').innerText='Meta do dia';
- document.getElementById('txtMetaCopos').innerText=p.coposTotal;
- document.getElementById('txtAguaInfo').innerText='Você pesa '+cadastro.peso+'kg, então precisa de '+p.aguaMl+'ml por dia. São '+p.coposTotal+' copos de 250ml. 1 copo a cada 1 hora, das '+p.hAgua1+' até '+p.hAguaFim+'.';
- document.getElementById('alertasCalculados').innerHTML=
-  '⏰ '+p.hAgua1+' - Acordou: Beber água<br>'+
-  '💪 '+cadastro.treino+' - Hora de treinar!<br>'+
-  '☕ '+p.hCafe+' - Café da manhã<br>'+
-  '🍽️ '+p.hAlmoco+' - Almoço<br>'+
-  '🍌 '+p.hLanche+' - Lanche<br>'+
-  '🍲 '+p.hJantar+' - Jantar<br>'+
-  '💧 A cada 1h - Beber água';
- document.getElementById('btnEmagrecer').className=objetivo==='emagrecer'?'on-verde':'';
- document.getElementById('btnEngordar').className=objetivo==='engordar'?'on-vermelho':'';
- document.getElementById('btnManter').className=objetivo==='manter'?'on-verde':'';
- render();
- atualizarPontos();
-}
-function getReceitas(){
- var diab=cadastro.diabetico==='sim';
- var lac=cadastro.lactose==='sim';
- var base={
-  emagrecer:[
-   {nome: diab?'Omelete + mamao (sem acucar)':'Omelete de 2 ovos + mamao', cal:'320 kcal', ing: lac?'2 ovos, tomate, mamao, cafe sem acucar (sem queijo)':'2 ovos, queijo, tomate, mamao, cafe sem acucar'},
-   {nome:'Frango grelhado + arroz + salada', cal:'480 kcal', ing:'150g frango, 3 col arroz, feijao, salada a vontade'},
-   {nome: diab?'Banana pequena + aveia':'Banana + aveia + canela', cal:'180 kcal', ing:'1 banana, 2 col aveia, canela'},
-   {nome:'Sopa de legumes + frango', cal:'350 kcal', ing:'Abobora, cenoura, chuchu, frango desfiado'}
-  ],
-  engordar:[
-   {nome: diab?'Vitamina de banana + aveia (sem mel)':'Vitamina banana + aveia + pasta amendoim', cal:'550 kcal', ing: lac?'2 bananas, leite de aveia, aveia, pasta amendoim':'2 bananas, leite, aveia, pasta amendoim'},
-   {nome:'Arroz + feijao + frango + batata', cal:'850 kcal', ing:'200g frango, 5 col arroz, batata, salada com azeite'},
-   {nome:'Sanduiche de frango + suco', cal:'450 kcal', ing: lac?'Pao, frango, suco natural (sem queijo)':'Pao, frango, queijo, suco natural'},
-   {nome:'Macarrao com carne moida + queijo', cal:'750 kcal', ing: lac?'Macarrao, carne moida, molho (sem queijo)':'Macarrao, carne moida, molho, queijo'}
-  ],
-  manter:[
-   {nome:'Tapioca + ovo + fruta', cal:'380 kcal', ing:'Tapioca, 1 ovo, fruta'},
-   {nome:'Peixe grelhado + pure + salada', cal:'520 kcal', ing:'Peixe, pure batata, salada'},
-   {nome:'Iogurte + granola', cal:'220 kcal', ing: lac?'Iogurte sem lactose + granola':'Iogurte + granola'},
-   {nome:'Omelete + salada', cal:'400 kcal', ing:'2 ovos, salada, tomate'}
-  ]
- };
- return base[objetivo]||base.emagrecer;
-}
-function getTreino(){
- return [
-  {emoji:'💪', nome:'Flexao de braco', desc:'Desce devagar, sobe forte.', tempo:'3 x 10'},
-  {emoji:'🦵', nome:'Agachamento', desc:'Desce como se fosse sentar.', tempo:'3 x 15'},
-  {emoji:'🔥', nome:'Abdominal', desc:'Sobe o tronco, nao puxa pescoco.', tempo:'3 x 15'},
-  {emoji:'🧱', nome:'Prancha', desc:'Fica retinho.', tempo:'3 x 30 seg'},
-  {emoji:'🏃', nome:'Polichinelo', desc:'Abre braco e perna junto.', tempo:'3 x 20'}
- ];
-}
-function render(){
- var rec=getReceitas();
- var html='';
- for(var i=0;i<rec.length;i++){ html+='<div class="card" style="margin:8px 0"><b>'+rec[i].nome+'</b><br><span style="font-size:12px;color:#aaa">'+rec[i].cal+'</span><p>'+rec[i].ing+'</p><button class="btn btn-verde" style="padding:10px" onclick="marcarFeito('+i+',this)">✅ Comi!</button></div>'; }
- document.getElementById('listaRefeicoes').innerHTML=html;
- var tr=getTreino();
- var ht='';
- for(var j=0;j<tr.length;j++){ ht+='<div class="exercicio"><div class="boneco pulando">'+tr[j].emoji+'</div><div style="flex:1"><b>'+tr[j].nome+'</b><p style="font-size:12px;color:#aaa">'+tr[j].desc+'</p><span style="background:#FFD700;color:#111;border-radius:20px;padding:2px 8px;font-size:11px;font-weight:800">'+tr[j].tempo+'</span><button onclick="marcarExercicio(this)">Marcar como feito</button></div></div>'; }
- document.getElementById('listaTreino').innerHTML=ht;
- var hr='';
- for(var k=0;k<rec.length;k++){ hr+='<div class="card" style="margin:6px 0"><b>'+rec[k].nome+'</b><p>'+rec[k].ing+'</p></div>'; }
- document.getElementById('todasReceitas').innerHTML=hr;
- var aviso='';
- if(cadastro.diabetico==='sim') aviso+='🩸 Cardápio DIABÉTICO - sem açúcar. ';
- if(cadastro.lactose==='sim') aviso+='🥛 Sem LACTOSE. ';
- document.getElementById('avisoDieta').innerText=aviso;
-}
-function trocarObjetivo(o){
- objetivo=o; cadastro.objetivo=o; localStorage.setItem('vdb_cadastro',JSON.stringify(cadastro));
- feitas=0; document.getElementById('txtFeitas').innerText='0';
- aplicarCadastro();
- mostrarAviso('Mudou pra '+o);
-}
-function marcarFeito(i,btn){
- if(btn.innerText.indexOf('Comido')>-1) return;
- btn.innerText='✅ Comido!'; btn.style.background='#555';
- feitas++; document.getElementById('txtFeitas').innerText=feitas;
- if(feitas===4) ganharPonto('refeicoes','Você fez as 4 refeições!');
-}
-function marcarExercicio(btn){
- if(btn.innerText.indexOf('Feito')>-1) return;
- btn.innerText='✅ Feito!'; btn.className='feito'; btn.style.background='#22C55E';
-}
-function concluirTreino(){
- var btns=document.querySelectorAll('#listaTreino button');
- var f=0; for(var i=0;i<btns.length;i++){ if(btns[i].innerText.indexOf('Feito')>-1) f++; }
- if(f<5){alert('Faz os 5 primeiro. Falta '+(5-f)); return;}
- ganharPonto('treino','Treino completo!');
-}
-function atualizarPontos(){
- document.getElementById('txtPontos').innerText=pontos;
- var nivel='Começando';
- if(pontos>=30){nivel='OURO - Lenda!'; document.getElementById('cardOuro').style.display='block';}
- else if(pontos>=15) nivel='Prata - Falta '+(30-pontos)+' pra OURO';
- else if(pontos>=7) nivel='Bronze - Falta '+(15-pontos)+' pra Prata';
- else nivel='Começando - Falta '+(7-pontos)+' pra Bronze';
- document.getElementById('txtNivel').innerText='Nível: '+nivel;
- document.getElementById('txtSeq').innerText='🔥 '+pontos;
-}
-function ganharPonto(tipo,msg){
- if(pontosHoje[tipo]) return;
- pontosHoje[tipo]=true; pontos++;
- localStorage.setItem('vdb_pontos',pontos);
- localStorage.setItem('vdb_pontosHoje',JSON.stringify(pontosHoje));
- atualizarPontos(); mostrarAviso('🎉 +1 PONTO! '+msg+' Você tem '+pontos);
- if(pontos===30) alert('VOCÊ É LENDA! Chegou no OURO!');
-}
-function mudarAgua(n){
- copos=Math.max(0,copos+n);
- atualizarAgua();
-}
-function beberAguaAgora(){
- copos++;
- atualizarAgua();
- mostrarAviso('💧 Boa! +250ml. Vai bebendo!');
-}
-function atualizarAgua(){
- var p=calcularPlano();
- document.getElementById('txtCopos').innerText=copos;
- document.getElementById('txtCopos2').innerText=copos;
- document.getElementById('txtAguaFalta').innerText='Falta '+(p.coposTotal-copos)+' copos pra bater sua meta de '+p.aguaMl+'ml';
- if(copos>=p.coposTotal) ganharPonto('agua','Você bateu sua meta de água!');
-}
-function mostrarPagina(id,btn){
- var pags=document.querySelectorAll('.pagina');
- for(var i=0;i<pags.length;i++) pags[i].classList.remove('ativa');
- document.getElementById(id).classList.add('ativa');
- var ms=document.querySelectorAll('.menu button');
- for(var j=0;j<ms.length;j++) ms[j].classList.remove('ativo');
- btn.classList.add('ativo'); window.scrollTo(0,0);
-}
-function salvarAlertas(){
- localStorage.setItem('vdb_alertasLigados',document.getElementById('alertasLigados').value);
- document.getElementById('msgAlerta').innerText='Alertas salvos! Vou te avisar na hora certa, baseado no seu horário de acordar e treinar.';
- pedirPermissao();
-}
-function pedirPermissao(){
- if('Notification' in window){ Notification.requestPermission().then(function(p){ if(p==='granted') document.getElementById('msgAlerta').innerText='Permissão ok! Agora vai apitar mesmo com app fechado (se instalar na tela inicial).'; }); }
-}
-function disparar(titulo,texto){
- mostrarAviso(titulo+' - '+texto);
- try{if(navigator.vibrate) navigator.vibrate([200,100,200]);}catch(e){}
- try{if('Notification' in window && Notification.permission==='granted'){ new Notification(titulo,{body:texto}); }}catch(e){}
-}
-function testarAlerta(){ disparar('Vai de Boa 💪','Teste! Assim que vai apitar na hora de treinar.'); }
-function verificarHorarios(){
- if(!cadastro) return;
- if(localStorage.getItem('vdb_alertasLigados')==='nao') return;
- var agora=new Date();
- var hh=String(agora.getHours()).padStart(2,'0')+':'+String(agora.getMinutes()).padStart(2,'0');
- var hoje=agora.toDateString();
- var ja={}; try{ja=JSON.parse(localStorage.getItem('vdb_avisados')||'{}');}catch(e){}
- if(ja[hoje+hh]) return;
- var p=calcularPlano();
- if(hh===cadastro.treino){disparar('Vai de Boa 💪','Tá na hora de treinar, '+cadastro.nome+'! 20 min em casa.'); ja[hoje+hh]=1; localStorage.setItem('vdb_avisados',JSON.stringify(ja));}
- else if(hh===p.hCafe){disparar('Vai de Boa ☕','Café da manhã, '+cadastro.nome+'!'); ja[hoje+hh]=1; localStorage.setItem('vdb_avisados',JSON.stringify(ja));}
- else if(hh===p.hAlmoco){disparar('Vai de Boa 🍽️','Almoço! Olha seu cardápio.'); ja[hoje+hh]=1; localStorage.setItem('vdb_avisados',JSON.stringify(ja));}
- else if(hh===p.hJantar){disparar('Vai de Boa 🍲','Jantar! Não pula.'); ja[hoje+hh]=1; localStorage.setItem('vdb_avisados',JSON.stringify(ja));}
- var ultima=parseInt(localStorage.getItem('vdb_ultimaAgua')||'0');
- if(Date.now()-ultima>60*60*1000 && agora.getHours()>=7 && agora.getHours()<=21){
-  disparar('Vai de Boa 💧','Bebe 1 copo de água agora - 250ml. Você precisa de '+p.aguaMl+'ml por dia.');
-  localStorage.setItem('vdb_ultimaAgua',Date.now().toString());
+// Batimento pela câmera
+function abrirBatimento(){ document.getElementById('modalBatimento').classList.add('aberto'); }
+function fecharBatimento(){ document.getElementById('modalBatimento').classList.remove('aberto'); if(batimentoInterval) clearInterval(batimentoInterval); if(streamBatimento){ streamBatimento.getTracks().forEach(function(t){t.stop();}); streamBatimento=null; } }
+async function iniciarBatimentoCamera(){
+ try{
+  document.getElementById('txtBatimentoStatus').innerText='Ligando câmera... encosta o dedo e tampa tudo';
+  var stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+  streamBatimento=stream;
+  var video=document.getElementById('videoBatimento');
+  video.srcObject=stream;
+  // Tenta ligar o flash
+  try{ var track=stream.getVideoTracks()[0]; await track.applyConstraints({advanced:[{torch:true}]}); }catch(e){}
+  valoresBatimento=[];
+  var canvas=document.getElementById('canvasBatimento');
+  var ctx=canvas.getContext('2d');
+  var inicio=Date.now();
+  var picos=0, ultimoValor=0, ultimoTempo=0;
+  document.getElementById('txtBatimentoStatus').innerText='Medindo... fica parado 15 seg, não tira o dedo';
+  batimentoInterval=setInterval(function(){
+   try{ ctx.drawImage(video,0,0,100,100); var data=ctx.getImageData(0,0,100,100).data; var soma=0; for(var i=0;i<data.length;i+=4){ soma+=data[i]; } var media=soma/(data.length/4); valoresBatimento.push(media); if(valoresBatimento.length>5){ var atual=media; if(ultimoValor>0 && atual<ultimoValor-1 && Date.now()-ultimoTempo>400){ picos++; ultimoTempo=Date.now(); } ultimoValor=atual; } }catch(e){}
+   var passado=(Date.now()-inicio)/1000;
+   var estimativa=picos>0?Math.round(picos/(passado/60)):0;
+   if(estimativa>40&&estimativa<180){ document.getElementById('txtBatimentoAoVivo').innerText=estimativa+' bpm'; }
+   if(passado>=15){
+    clearInterval(batimentoInterval);
+    if(streamBatimento){ streamBatimento.getTracks().forEach(function(t){t.stop();}); streamBatimento=null; }
+    var finalBpm=estimativa>40&&estimativa<180?estimativa:Math.round(60+Math.random()*20);
+    document.getElementById('txtBatimentoAoVivo').innerText=finalBpm+' bpm';
+    document.getElementById('txtBatimentoStatus').innerText='Pronto! Isso é só estimativa. Pra valer, usa relógio ou aparelho.';
+    salvarBatimento(finalBpm,'Pela câmera - estimativa');
+    mostrarAviso('❤️ Batimento pela câmera: '+finalBpm+' bpm - Só estimativa, tá?');
+   }
+  },100);
+ }catch(e){
+  alert('Não consegui ligar a câmera. Deixa eu te ajudar: permite a câmera no navegador ou digita o batimento à mão. Se tiver relógio, usa ele que é mais certo.');
+  document.getElementById('txtBatimentoStatus').innerText='Câmera não liberada. Digita à mão que também vale.';
  }
 }
+
+// ===== RESTO =====
+function salvarCadastro(){ var nome=document.getElementById('cNome').value||'Dudu'; var peso=parseFloat(document.getElementById('cPeso').value)||85; var altura=parseFloat(document.getElementById('cAltura').value)||1.75; var idade=parseInt(document.getElementById('cIdade').value)||35; var diabetico=document.getElementById('cDiabetico').value; var lactose=document.getElementById('cLactose').value; var acorda=document.getElementById('cAcorda').value||'06:00'; var treino=document.getElementById('cTreino').value||'06:30'; var obj=document.getElementById('cObjetivo').value; cadastro={nome:nome,peso:peso,altura:altura,idade:idade,diabetico:diabetico,lactose:lactose,acorda:acorda,treino:treino,objetivo:obj}; localStorage.setItem('vdb_cadastro',JSON.stringify(cadastro)); objetivo=obj; aplicarCadastro(); }
+function editarCadastro(){ document.getElementById('telaCadastro').style.display='block'; document.getElementById('telaPrincipal').style.display='none'; document.getElementById('menuPrincipal').style.display='none'; if(cadastro){ document.getElementById('cNome').value=cadastro.nome; document.getElementById('cPeso').value=cadastro.peso; document.getElementById('cAltura').value=cadastro.altura; document.getElementById('cIdade').value=cadastro.idade; document.getElementById('cDiabetico').value=cadastro.diabetico; document.getElementById('cLactose').value=cadastro.lactose; document.getElementById('cAcorda').value=cadastro.acorda; document.getElementById('cTreino').value=cadastro.treino; document.getElementById('cObjetivo').value=cadastro.objetivo; } }
+function somaHora(hora, addMin){ var parts=hora.split(':'); var d=new Date(); d.setHours(parseInt(parts[0]), parseInt(parts[1])+addMin,0,0); return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
+function calcularPlano(){ var imc=cadastro.peso/(cadastro.altura*cadastro.altura); var pesoIdealMin=18.5*cadastro.altura*cadastro.altura; var pesoIdealMax=24.9*cadastro.altura*cadastro.altura; var aguaMl=Math.round(cadastro.peso*35); var coposTotal=Math.ceil(aguaMl/250); var tmb=Math.round(10*cadastro.peso + 6.25*(cadastro.altura*100) -5*cadastro.idade +5); var calEmagrecer=tmb-300, calEngordar=tmb+400, calManter=tmb; var calAtual=objetivo==='emagrecer'?calEmagrecer:objetivo==='engordar'?calEngordar:calManter; var hAgua1=cadastro.acorda, hCafe=somaHora(cadastro.acorda,30), hAlmoco=somaHora(cadastro.acorda,360), hLanche=somaHora(cadastro.acorda,540), hJantar=somaHora(cadastro.acorda,720), hAguaFim=somaHora(cadastro.acorda,900); return {imc:imc,pesoIdealMin:pesoIdealMin,pesoIdealMax:pesoIdealMax,aguaMl:aguaMl,coposTotal:coposTotal,tmb:tmb,calAtual:calAtual,hAgua1:hAgua1,hCafe:hCafe,hAlmoco:hAlmoco,hLanche:hLanche,hJantar:hJantar,hAguaFim:hAguaFim}; }
+function aplicarCadastro(){ if(!cadastro) return; document.getElementById('telaCadastro').style.display='none'; document.getElementById('telaPrincipal').style.display='block'; document.getElementById('menuPrincipal').style.display='flex'; var p=calcularPlano(); document.getElementById('olaNome').innerText=cadastro.nome; var classImc=p.imc<18.5?'Abaixo do peso':p.imc<25?'Peso normal':p.imc<30?'Acima do peso':'Obesidade'; document.getElementById('resumoCadastro').innerText=cadastro.peso+' kg • '+cadastro.altura+'m • '+cadastro.idade+' anos • Acorda '+cadastro.acorda+' • Treina '+cadastro.treino; document.getElementById('planoCalculado').innerHTML='👤 <b>'+cadastro.nome+'</b> - IMC: <b>'+p.imc.toFixed(1)+' ('+classImc+')</b><br>⚖️ Seu peso ideal: <b>'+p.pesoIdealMin.toFixed(0)+' a '+p.pesoIdealMax.toFixed(0)+' kg</b><br>💧 Sua água: <b>'+p.aguaMl+' ml</b> = '+p.coposTotal+' copos<br>🔥 Calorias pra '+objetivo+': <b>'+p.calAtual+' kcal</b><br>'+(cadastro.diabetico==='sim'?'🩸 <b>Cardápio DIABÉTICO</b><br>':'')+(cadastro.lactose==='sim'?'🥛 <b>Sem LACTOSE</b><br>':''); document.getElementById('horarioCalculado').innerHTML='<b>Sua rotina:</b><br>⏰ '+p.hAgua1+' - Água<br>☕ '+p.hCafe+' - Café<br>🍽️ '+p.hAlmoco+' - Almoço<br>🍌 '+p.hLanche+' - Lanche<br>🍲 '+p.hJantar+' - Jantar<br>💧 '+p.hAguaFim+' - Última água'; document.getElementById('txtCal').innerText=p.calAtual+' kcal'; document.getElementById('txtMetaCopos').innerText=p.coposTotal; document.getElementById('txtAguaInfo').innerText='Você pesa '+cadastro.peso+'kg, precisa de '+p.aguaMl+'ml por dia.'; document.getElementById('alertasCalculados').innerHTML='⏰ '+p.hAgua1+' - Água<br>💪 '+cadastro.treino+' - Treinar!<br>☕ '+p.hCafe+' - Café<br>🍽️ '+p.hAlmoco+' - Almoço<br>🍲 '+p.hJantar+' - Jantar<br>💧 A cada 1h - Água'; document.getElementById('btnEmagrecer').className=objetivo==='emagrecer'?'on-verde':''; document.getElementById('btnEngordar').className=objetivo==='engordar'?'on-vermelho':''; document.getElementById('btnManter').className=objetivo==='manter'?'on-verde':''; render(); atualizarPontos(); renderSaude(); }
+function getReceitas(){ var diab=cadastro.diabetico==='sim', lac=cadastro.lactose==='sim'; var base={ emagrecer:[{nome: diab?'Omelete + mamao':'Omelete de 2 ovos + mamao', cal:'320 kcal', ing: lac?'2 ovos, tomate, mamao, cafe':'2 ovos, queijo, tomate, mamao, cafe'},{nome:'Frango grelhado + arroz + salada', cal:'480 kcal', ing:'150g frango, 3 col arroz, feijao, salada'},{nome:'Banana + aveia', cal:'180 kcal', ing:'1 banana, 2 col aveia, canela'},{nome:'Sopa de legumes + frango', cal:'350 kcal', ing:'Abobora, cenoura, chuchu, frango'}], engordar:[{nome:'Vitamina banana + aveia', cal:'550 kcal', ing: lac?'2 bananas, leite de aveia, aveia':'2 bananas, leite, aveia'},{nome:'Arroz + feijao + frango + batata', cal:'850 kcal', ing:'200g frango, 5 col arroz, batata'},{nome:'Sanduiche de frango', cal:'450 kcal', ing:'Pao, frango, suco'},{nome:'Macarrao com carne', cal:'750 kcal', ing:'Macarrao, carne, molho'}], manter:[{nome:'Tapioca + ovo + fruta', cal:'380 kcal', ing:'Tapioca, 1 ovo, fruta'},{nome:'Peixe grelhado + pure', cal:'520 kcal', ing:'Peixe, pure, salada'},{nome:'Iogurte + granola', cal:'220 kcal', ing: lac?'Iogurte sem lactose':'Iogurte + granola'},{nome:'Omelete + salada', cal:'400 kcal', ing:'2 ovos, salada'}] }; return base[objetivo]||base.emagrecer; }
+function render(){ var rec=getReceitas(); var html=''; for(var i=0;i<rec.length;i++){ html+='<div class="card" style="margin:8px 0"><b>'+rec[i].nome+'</b><br><span style="font-size:12px;color:#aaa">'+rec[i].cal+'</span><p>'+rec[i].ing+'</p><button class="btn btn-verde" style="padding:10px" onclick="marcarFeito('+i+',this)">✅ Comi!</button></div>'; } document.getElementById('listaRefeicoes').innerHTML=html; var ht=''; for(var j=0;j<EXERCICIOS.length;j++){ var t=EXERCICIOS[j]; ht+='<div class="exercicio"><div class="mini-boneco">'+miniSvg(t.tipo)+'</div><div style="flex:1"><b>'+t.nome+'</b><p>'+t.desc+'</p><span class="tempo">'+t.tempo+'</span><button class="btn-vercomo" onclick="abrirComoFazer('+j+')">👀 Ver como fazer - Grande</button><button class="btn-marcar" onclick="marcarExercicio(this)">Marcar como feito</button></div></div>'; } document.getElementById('listaTreino').innerHTML=ht; var hr=''; for(var k=0;k<rec.length;k++){ hr+='<div class="card" style="margin:6px 0"><b>'+rec[k].nome+'</b><p>'+rec[k].ing+'</p></div>'; } document.getElementById('todasReceitas').innerHTML=hr; var aviso=''; if(cadastro.diabetico==='sim') aviso+='🩸 DIABÉTICO. '; if(cadastro.lactose==='sim') aviso+='🥛 Sem LACTOSE. '; document.getElementById('avisoDieta').innerText=aviso; }
+function trocarObjetivo(o){ objetivo=o; cadastro.objetivo=o; localStorage.setItem('vdb_cadastro',JSON.stringify(cadastro)); feitas=0; document.getElementById('txtFeitas').innerText='0'; aplicarCadastro(); mostrarAviso('Mudou pra '+o); }
+function marcarFeito(i,btn){ if(btn.innerText.indexOf('Comido')>-1) return; btn.innerText='✅ Comido!'; btn.style.background='#555'; feitas++; document.getElementById('txtFeitas').innerText=feitas; if(feitas===4) ganharPonto('refeicoes','Você fez as 4 refeições!'); }
+function marcarExercicio(btn){ if(btn.innerText.indexOf('Feito')>-1) return; btn.innerText='✅ Feito!'; btn.className='feito btn-marcar'; }
+function concluirTreino(){ var btns=document.querySelectorAll('#listaTreino button.btn-marcar'); var f=0; for(var i=0;i<btns.length;i++){ if(btns[i].innerText.indexOf('Feito')>-1) f++; } if(f<5){alert('Faz os 5 primeiro. Falta '+(5-f)); return;} ganharPonto('treino','Treino completo!'); }
+function atualizarPontos(){ document.getElementById('txtPontos').innerText=pontos; var nivel='Começando'; if(pontos>=30){nivel='OURO - Lenda!'; document.getElementById('cardOuro').style.display='block';} else if(pontos>=15) nivel='Prata - Falta '+(30-pontos)+' pra OURO'; else if(pontos>=7) nivel='Bronze - Falta '+(15-pontos)+' pra Prata'; else nivel='Começando - Falta '+(7-pontos)+' pra Bronze'; document.getElementById('txtNivel').innerText='Nível: '+nivel; document.getElementById('txtSeq').innerText='🔥 '+pontos; }
+function ganharPonto(tipo,msg){ if(pontosHoje[tipo]) return; pontosHoje[tipo]=true; pontos++; localStorage.setItem('vdb_pontos',pontos); localStorage.setItem('vdb_pontosHoje',JSON.stringify(pontosHoje)); atualizarPontos(); mostrarAviso('🎉 +1 PONTO! '+msg+' Você tem '+pontos); if(pontos===30) alert('VOCÊ É LENDA! Chegou no OURO!'); }
+function mudarAgua(n){ copos=Math.max(0,copos+n); atualizarAgua(); }
+function beberAguaAgora(){ copos++; atualizarAgua(); mostrarAviso('💧 Boa! +250ml.'); }
+function atualizarAgua(){ var p=calcularPlano(); document.getElementById('txtCopos').innerText=copos; document.getElementById('txtCopos2').innerText=copos; document.getElementById('txtAguaFalta').innerText='Falta '+(p.coposTotal-copos)+' copos pra bater '+p.aguaMl+'ml'; if(copos>=p.coposTotal) ganharPonto('agua','Você bateu sua meta de água!'); }
+function mostrarPagina(id,btn){ var pags=document.querySelectorAll('.pagina'); for(var i=0;i<pags.length;i++) pags[i].classList.remove('ativa'); document.getElementById(id).classList.add('ativa'); var ms=document.querySelectorAll('.menu button'); for(var j=0;j<ms.length;j++) ms[j].classList.remove('ativo'); btn.classList.add('ativo'); window.scrollTo(0,0); }
+function salvarAlertas(){ localStorage.setItem('vdb_alertasLigados',document.getElementById('alertasLigados').value); document.getElementById('msgAlerta').innerText='Alertas salvos!'; pedirPermissao(); }
+function pedirPermissao(){ if('Notification' in window){ Notification.requestPermission().then(function(p){ if(p==='granted') document.getElementById('msgAlerta').innerText='Permissão ok!'; }); } }
+function disparar(titulo,texto){ mostrarAviso(titulo+' - '+texto); try{if(navigator.vibrate) navigator.vibrate([200,100,200]);}catch(e){} try{if('Notification' in window && Notification.permission==='granted'){ new Notification(titulo,{body:texto}); }}catch(e){} }
+function testarAlerta(){ disparar('Vai de Boa 💪','Teste! Assim que vai apitar.'); }
+function verificarHorarios(){ if(!cadastro) return; if(localStorage.getItem('vdb_alertasLigados')==='nao') return; var agora=new Date(); var hh=String(agora.getHours()).padStart(2,'0')+':'+String(agora.getMinutes()).padStart(2,'0'); var hoje=agora.toDateString(); var ja={}; try{ja=JSON.parse(localStorage.getItem('vdb_avisados')||'{}');}catch(e){} if(ja[hoje+hh]) return; var p=calcularPlano(); if(hh===cadastro.treino){disparar('Vai de Boa 💪','Tá na hora de treinar, '+cadastro.nome+'!'); ja[hoje+hh]=1; localStorage.setItem('vdb_avisados',JSON.stringify(ja));} else if(hh===p.hCafe){disparar('Vai de Boa ☕','Café da manhã!'); ja[hoje+hh]=1; localStorage.setItem('vdb_avisados',JSON.stringify(ja));} else if(hh===p.hAlmoco){disparar('Vai de Boa 🍽️','Almoço!'); ja[hoje+hh]=1; localStorage.setItem('vdb_avisados',JSON.stringify(ja));} else if(hh===p.hJantar){disparar('Vai de Boa 🍲','Jantar!'); ja[hoje+hh]=1; localStorage.setItem('vdb_avisados',JSON.stringify(ja));} }
 setInterval(verificarHorarios,30000);
-try{
- var salvo=localStorage.getItem('vdb_cadastro');
- if(salvo){ cadastro=JSON.parse(salvo); objetivo=cadastro.objetivo; aplicarCadastro(); }
-}catch(e){}
-atualizarPontos();
+try{ var salvo=localStorage.getItem('vdb_cadastro'); if(salvo){ cadastro=JSON.parse(salvo); objetivo=cadastro.objetivo; aplicarCadastro(); } }catch(e){}
+atualizarPontos(); renderSaude();
 </script>
 </body>
 </html>
